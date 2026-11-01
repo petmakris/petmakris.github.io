@@ -11,6 +11,7 @@ import cards
 import icons
 import render
 import topdf
+import verbes
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TITLE = "Vocabulaire illustré"
@@ -39,12 +40,13 @@ def _check_strict(selected):
 # pronunciation front matter (how the letters sound before any of them mean
 # anything), tiers 1-3 the illustrated word cards, tier 4 the phrase cards
 # migrated from the old deck. They live in two directories; the sort merges
-# them.
+# them. The irregular verbs follow every tier as their own section, with their
+# own layout (verbes.py).
 PHRASES = os.path.join(HERE, "data", "phrases")
 
 
 def build(cards_dir, out_dir, tiers=(0, 1, 2, 3, 4), title=TITLE, strict=False,
-          phrases_dir=None):
+          phrases_dir=None, verbs_dir=None):
     os.makedirs(out_dir, exist_ok=True)
     loaded = cards.load_all(cards_dir)
     if phrases_dir and os.path.isdir(phrases_dir):
@@ -60,7 +62,9 @@ def build(cards_dir, out_dir, tiers=(0, 1, 2, 3, 4), title=TITLE, strict=False,
     html_path = os.path.join(out_dir, "livre.html")
     pdf_path = os.path.join(out_dir, "livre.pdf")
     open(html_path, "w", encoding="utf-8").write(
-        render.document_html(selected, title))
+        render.document_html(
+            selected, title,
+            tail=verbes.section_html(verbs_dir) if verbs_dir else ""))
     topdf.render(html_path, pdf_path)
 
     items = sum(len(c["items"]) for c in selected)
@@ -85,8 +89,10 @@ if __name__ == "__main__":
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
     ap.add_argument("--tiers", default="0,1,2,3,4")
     ap.add_argument("--phrases", default=PHRASES)
+    ap.add_argument("--verbs", default=verbes.DATA,
+                    help="the irregular-verb section's data; '' leaves it out")
     ap.add_argument("--strict", action="store_true",
                      help="fail the build if a hand-picked icon is missing")
     a = ap.parse_args()
     build(a.cards, a.out, tuple(int(t) for t in a.tiers.split(",")),
-          strict=a.strict, phrases_dir=a.phrases)
+          strict=a.strict, phrases_dir=a.phrases, verbs_dir=a.verbs or None)

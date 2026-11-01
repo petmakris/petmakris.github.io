@@ -162,7 +162,9 @@ def _font_face():
     return "".join(out)
 
 
-def document_html(cards, title, subtitle="εικονογραφημένο λεξιλόγιο"):
+def document_html(cards, title, subtitle="εικονογραφημένο λεξιλόγιο", tail=""):
+    """The whole book. `tail` is HTML that follows the cards: the verb
+    section, which lays itself out (see verbes.py)."""
     with open(os.path.join(HERE, "style.css"), encoding="utf-8") as f:
         css = f.read()
     body = "".join(card_html(c) for c in cards)
@@ -172,5 +174,5 @@ def document_html(cards, title, subtitle="εικονογραφημένο λεξ�
         f"<style>{_font_face()}{css}</style></head><body>"
         f'<header class="doc-head"><h1>{_html.escape(title)}</h1>'
         f'<span class="sub">{_html.escape(subtitle)}</span></header>'
-        f"{body}</body></html>"
+        f"{body}{tail}</body></html>"
     )

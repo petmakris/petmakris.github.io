@@ -16,16 +16,30 @@ async def _render(html_path, pdf_path):
     async with async_playwright() as p:
         browser = await p.chromium.launch()
         page = await browser.new_page()
+        # The viewport is the printed width (A4 less the 12mm margins), so
+        # anything measured before printing is measured as it will print.
+        await page.set_viewport_size({"width": A4_CONTENT_PX, "height": 1100})
         await page.goto(f"file://{os.path.abspath(html_path)}")
         await page.emulate_media(media="print")
+        await page.evaluate("document.fonts.ready")
+        layout = await page.evaluate(
+            "window.paginateVerbs ? window.paginateVerbs() : null")
         await page.pdf(path=pdf_path, format="A4",
                        print_background=True, prefer_css_page_size=True)
         await browser.close()
+        return layout
+
+
+# 186mm (210mm A4 less 2 x 12mm margins) at CSS's 96 px per inch.
+A4_CONTENT_PX = round(186 / 25.4 * 96)
 
 
 def render(html_path, pdf_path):
-    """Render one HTML file to A4 PDF. Overwrites pdf_path."""
-    asyncio.run(_render(html_path, pdf_path))
+    """Render one HTML file to A4 PDF. Overwrites pdf_path.
+
+    Returns the verb section's page packing (see verbes.PAGINATE_JS), or None
+    for a document without one."""
+    return asyncio.run(_render(html_path, pdf_path))
 
 
 def page_count(pdf_path):

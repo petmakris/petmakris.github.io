@@ -34,7 +34,7 @@ FULLY_ILLUSTRATED = {
 # words. No icon set has a picture of `dont`, and inventing one would teach a
 # wrong word. These render as plain word lists on purpose.
 GRAMMAR = {
-    "squelette", "indefinis", "questions", "conjonctions", "relatifs",
+    "indefinis", "questions", "conjonctions", "relatifs",
 }
 
 
@@ -74,7 +74,9 @@ def test_most_of_the_book_is_illustrated():
 def test_every_hand_picked_icon_is_shipped():
     """An `icon` naming an SVG that is not in assets/ falls back silently to
     a different picture or to none — a typo with no error message."""
-    for path in glob.glob(os.path.join(HERE, "data", "*", "*.json")):
+    paths = (glob.glob(os.path.join(HERE, "data", "cards", "*.json"))
+             + glob.glob(os.path.join(HERE, "data", "phrases", "*.json")))
+    for path in paths:
         with open(path, encoding="utf-8") as f:
             card = json.load(f)
         for item in card["items"]:
