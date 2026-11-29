@@ -1,9 +1,12 @@
 # Vocabulaire illustré — build the textbook.
 .DEFAULT_GOAL := help
-.PHONY: livre verbes check clean publish help
+.PHONY: livre large verbes check clean publish help
 
 livre:   ## build out/livre.html and out/livre.pdf
 	python3 build.py
+
+large:   ## build the large-print book: out/livre-large.html and out/livre-large.pdf
+	python3 build.py --edition large
 
 verbes:  ## regenerate data/verbes/conjugaisons.json (needs: pip install verbecc)
 	python3 scripts/gen-verbes.py

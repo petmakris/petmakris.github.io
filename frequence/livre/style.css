@@ -137,6 +137,7 @@ body {
 .verbs.paged .vpage { height: 270mm; display: flex; flex-direction: column;
                       break-before: page; break-inside: avoid; overflow: hidden; }
 .verbs.paged .vpage:first-child { break-before: auto; }
+.verbs.paged .vpage.free { height: auto; overflow: visible; break-inside: auto; }
 .verbs.paged .notes {
   flex: 1 1 auto; min-height: 6mm; margin: 2mm 0;
   background: repeating-linear-gradient(to bottom,

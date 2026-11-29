@@ -46,7 +46,7 @@ PHRASES = os.path.join(HERE, "data", "phrases")
 
 
 def build(cards_dir, out_dir, tiers=(0, 1, 2, 3, 4), title=TITLE, strict=False,
-          phrases_dir=None, verbs_dir=None):
+          phrases_dir=None, verbs_dir=None, edition="standard"):
     os.makedirs(out_dir, exist_ok=True)
     loaded = cards.load_all(cards_dir)
     if phrases_dir and os.path.isdir(phrases_dir):
@@ -59,12 +59,14 @@ def build(cards_dir, out_dir, tiers=(0, 1, 2, 3, 4), title=TITLE, strict=False,
     if strict:
         _check_strict(selected)
 
-    html_path = os.path.join(out_dir, "livre.html")
-    pdf_path = os.path.join(out_dir, "livre.pdf")
+    name = "livre" if edition == "standard" else f"livre-{edition}"
+    html_path = os.path.join(out_dir, f"{name}.html")
+    pdf_path = os.path.join(out_dir, f"{name}.pdf")
     open(html_path, "w", encoding="utf-8").write(
         render.document_html(
             selected, title,
-            tail=verbes.section_html(verbs_dir) if verbs_dir else ""))
+            tail=verbes.section_html(verbs_dir) if verbs_dir else "",
+            edition=edition))
     topdf.render(html_path, pdf_path)
 
     items = sum(len(c["items"]) for c in selected)
@@ -93,6 +95,9 @@ if __name__ == "__main__":
                     help="the irregular-verb section's data; '' leaves it out")
     ap.add_argument("--strict", action="store_true",
                      help="fail the build if a hand-picked icon is missing")
+    ap.add_argument("--edition", choices=render.EDITIONS, default="standard",
+                    help="large: the large-print book, out/livre-large.pdf")
     a = ap.parse_args()
     build(a.cards, a.out, tuple(int(t) for t in a.tiers.split(",")),
-          strict=a.strict, phrases_dir=a.phrases, verbs_dir=a.verbs or None)
+          strict=a.strict, phrases_dir=a.phrases, verbs_dir=a.verbs or None,
+          edition=a.edition)
