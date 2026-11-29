@@ -247,3 +247,45 @@ def test_a_form_splits_into_its_columns():
         ("", "j'", "", "ai", "v", "u", "", "", False)
     assert _parts("prendre", "indicatif/passé-composé", 0) == \
         ("", "j'", "", "ai", "pris", "", "", "", True)
+
+
+def test_a_clipped_tense_header_fails_the_overflow_check():
+    """The check reads the .th headers too: with an absurdly large Greek gloss
+    every header is cut by its box, and the report must say so."""
+    import topdf
+    with tempfile.TemporaryDirectory() as d:
+        cd = os.path.join(d, "cards"); os.makedirs(cd)
+        json.dump({"id": "c", "tier": 1, "order": 1, "title_fr": "Groupe",
+                   "title_el": "ομάδα", "accent": "#B5531F",
+                   "items": [{"fr": "mot", "el": "λέξη", "key": "on_box"}]},
+                  open(os.path.join(cd, "c.json"), "w", encoding="utf-8"),
+                  ensure_ascii=False)
+        html_path, _ = build.build(cd, os.path.join(d, "out"),
+                                   verbs_dir=verbes.DATA)
+        html = open(html_path, encoding="utf-8").read().replace(
+            "</style>", ".th .gr{font-size:30pt}</style>", 1)
+        open(html_path, "w", encoding="utf-8").write(html)
+        lay = topdf.render(html_path, os.path.join(d, "x.pdf"))
+    assert lay["overflow"], "a clipped header went unnoticed"
+
+
+def test_the_index_prints_page_numbers_of_the_head_verbs():
+    """Two-pass render: the index number is the printed page, not the verb's."""
+    import re
+    import topdf
+    with tempfile.TemporaryDirectory() as d:
+        cd = os.path.join(d, "cards"); os.makedirs(cd)
+        json.dump({"id": "c", "tier": 1, "order": 1, "title_fr": "Groupe",
+                   "title_el": "ομάδα", "accent": "#B5531F",
+                   "items": [{"fr": "mot", "el": "λέξη", "key": "on_box"}]},
+                  open(os.path.join(cd, "c.json"), "w", encoding="utf-8"),
+                  ensure_ascii=False)
+        _, pdf = build.build(cd, os.path.join(d, "out"), verbs_dir=verbes.DATA)
+        import subprocess
+        total = topdf.page_count(pdf)
+        text = subprocess.run(["pdftotext", "-layout", "-f", str(total), "-l", str(total),
+                               pdf, "-"], capture_output=True, text=True).stdout
+    assert "ο αριθμός είναι η σελίδα" in text
+    assert re.search(r"abattre\s+γκρεμίζω\s+(\d+)", text)
+    first = int(re.search(r"abattre\s+γκρεμίζω\s+(\d+)", text).group(1))
+    assert 1 < first < total, first   # a page of this book, not a verb number

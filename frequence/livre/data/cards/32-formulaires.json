@@ -22,8 +22,8 @@
     {"fr": "le canton",            "el": "το καντόνι, η ελβετική περιφέρεια — εδώ Vaud (VD)",                                                            "key": "canton"},
     {"fr": "la commune d'origine", "el": "ο δήμος καταγωγής — ελβετική ιδιαιτερότητα: ΔΕΝ είναι εκεί που μένεις ούτε εκεί που γεννήθηκες, είναι ο δήμος της οικογένειας· οι ξένοι γράφουν τη χώρα καταγωγής", "key": "origin"},
     {"fr": "le numéro AVS",        "el": "ο αριθμός κοινωνικής ασφάλισης — 13 ψηφία, αρχίζει πάντα με 756",                                              "key": "social security number", "icon": "1F522"},
-    {"fr": "le permis B",          "el": "η άδεια διαμονής B — προσωρινή, ανανεώνεται κάθε χρόνο",                                                       "key": "residence permit", "icon": "1FAAA"},
-    {"fr": "le permis C",          "el": "η άδεια εγκατάστασης C — μόνιμη, μετά από πολλά χρόνια διαμονής",                                              "key": "settlement permit", "icon": "1FAAA"},
+    {"fr": "le permis B",          "el": "η άδεια διαμονής B — προσωρινή· για πολίτες της ΕΕ συνήθως 5 χρόνια",                                                       "key": "residence permit", "icon": "1FAAA"},
+    {"fr": "le permis C",          "el": "η άδεια εγκατάστασης C — μόνιμη, συνήθως μετά από 5 χρόνια (πολίτες ΕΕ) ή 10 χρόνια",                                              "key": "settlement permit", "icon": "1FAAA"},
     {"fr": "la case",              "el": "το τετραγωνάκι που σημειώνεις με Χ",                                                                           "key": "check mark button"},
     {"fr": "la signature",         "el": "η υπογραφή",                                                                                                   "key": "writing hand"},
     {"fr": "à remplir en majuscules", "el": "να συμπληρωθεί με ΚΕΦΑΛΑΙΑ γράμματα",                                                                       "key": "capital letters"}

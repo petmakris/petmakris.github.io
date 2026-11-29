@@ -14,6 +14,14 @@ FONTS = os.path.join(HERE, "assets", "fonts")
 ARTICLES = ("les ", "le ", "la ", "l'")
 
 
+def nbsp_fr(text):
+    """French sets a space before ? ! : ; and the closing guillemet, and that
+    space must not break: otherwise the mark is left alone on the next line.
+    Applied to the French of word rows, phrase rows and examples, not to the
+    verb section (verbes.py does not use it)."""
+    return re.sub(r" ([?!:;»])", "\u00a0\\1", text)
+
+
 def split_article(fr):
     """('la main') -> ('la', 'main'). No article -> ('', fr)."""
     for art in ARTICLES:
@@ -51,7 +59,7 @@ def row_html(item, accent, gutter=True):
     the word list it actually is, and it costs horizontal space the text wants.
     """
     svg, kind = icons.resolve(item, accent)
-    art, noun = split_article(item["fr"])
+    art, noun = split_article(nbsp_fr(item["fr"]))
 
     # A row with no icon at all gets an empty gutter, not the dashed
     # placeholder: icons.resolve() still returns that placeholder SVG (kept
@@ -96,9 +104,27 @@ def _columns(n):
     return 2 if n < 7 else 3
 
 
+def _grid_rows(card, gutter):
+    """The rows of a card's grid. An item with `"newrow": true` starts a new
+    grid row: the cells before it are padded with empty ones (the calendar's
+    weekdays, months and seasons then read as groups, not run on)."""
+    n = len(card["items"])
+    cols = card.get("cols") or _columns(n)
+    out, pos = [], 0
+    for i in card["items"]:
+        if i.get("newrow") and pos % cols:
+            pad = cols - pos % cols
+            out.append('<div class="wd gap"></div>' * pad)
+            pos += pad
+        out.append(row_html(i, card["accent"], gutter))
+        pos += 1
+    return "".join(out), cols
+
+
 def _example_html(text):
     """`**word**` -> `<strong>word</strong>`."""
-    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", _html.escape(text))
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>",
+                  _html.escape(nbsp_fr(text)))
 
 
 # Above this share of iconless rows, a card drops its icon gutter and renders
@@ -120,8 +146,7 @@ def _wants_gutter(card):
 def card_html(card):
     accent = card["accent"]
     gutter = _wants_gutter(card)
-    rows = "".join(row_html(i, accent, gutter) for i in card["items"])
-    cols = _columns(len(card["items"]))
+    rows, cols = _grid_rows(card, gutter)
 
     ex = ""
     if card.get("example"):
@@ -132,6 +157,8 @@ def card_html(card):
     # there is nothing to see whole, and forbidding the break left roughly a
     # third of every phrase page empty.
     flow = "" if card["tier"] < 4 else " flows"
+    if card["tier"] == 0:
+        flow += " tier0"   # sounds and letters, not words: the count stays bare
 
     return (
         f'<section class="card{flow}" style="--accent:{accent}">'

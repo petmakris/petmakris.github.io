@@ -3,7 +3,7 @@
   "tier": 4,
   "order": 21,
   "title_fr": "Les questions",
-  "title_el": "οι ερωτήσεις",
+  "title_el": "Οι ερωτήσεις",
   "accent": "#2166B0",
   "example": null,
   "items": [
@@ -29,7 +29,7 @@
     },
     {
       "fr": "Qu'est-ce que vous faites ?",
-      "el": "Τι κάνετε; — τι κάνετε αυτή τη στιγμή, όχι ο χαιρετισμός",
+      "el": "Τι κάνετε τώρα;",
       "key": ""
     },
     {

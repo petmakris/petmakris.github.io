@@ -20,7 +20,7 @@
     {"fr": "ne … rien",      "el": "τίποτα (δεν … τίποτα)",                                             "key": "nothing"},
     {"fr": "ne … personne",  "el": "κανένας, κανείς — μόνο για πρόσωπα",                                "key": "nobody"},
     {"fr": "ne … aucun",     "el": "κανένας, καμία — πάντα μαζί με ουσιαστικό: aucun train = κανένα τρένο", "key": "none"},
-    {"fr": "ne … que",       "el": "μόνο — άρνηση στη μορφή, περιορισμός στο νόημα: je n'ai que dix euros = έχω μόνο δέκα ευρώ", "key": "only"},
+    {"fr": "ne … que",       "el": "μόνο — άρνηση στη μορφή, περιορισμός στο νόημα: je n'ai que dix francs = έχω μόνο δέκα φράγκα", "key": "only"},
     {"fr": "pas encore",     "el": "όχι ακόμα",                                                         "key": "not yet"},
     {"fr": "je sais pas",    "el": "δεν ξέρω — στον προφορικό λόγο το ne χάνεται· γράφουμε je ne sais pas, λέμε je sais pas", "key": "spoken"},
     {"fr": "si",             "el": "ναι — αλλά μόνο ως απάντηση σε αρνητική ερώτηση: «Tu ne viens pas ?» «Si !» (όχι oui)", "key": "yes"}

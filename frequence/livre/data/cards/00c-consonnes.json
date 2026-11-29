@@ -14,11 +14,13 @@
     {"fr": "gn",               "el": "νι — gagner = γκανιέ, montagne = μõτάνι",                          "key": "phon_ni"},
     {"fr": "ill",             "el": "ιγι, όπως το γι στο «γιατί» — famille = φαμίγι, fille = φιγι· ΟΜΩΣ ville = βιλ, mille = μιλ",      "key": "phon_gi"},
     {"fr": "qu",               "el": "κ· το u δεν ακούγεται — qui = κι, quatre = κατρ",                 "key": "phon_k"},
+    {"fr": "gu + e, i",        "el": "γκ· το u δεν ακούγεται — guerre = γκερ, guitare = γκιτάρ",         "key": "phon_g"},
     {"fr": "ph",               "el": "φ — photo = φοτό, pharmacie = φαρμασί",                           "key": "phon_f"},
     {"fr": "th",               "el": "τ, ποτέ θ — thé = τε, théâtre = τεάτρ",                           "key": "phon_t"},
     {"fr": "s entre deux voyelles", "el": "ζ — maison = μεζõ, chose = σοζ, cuisine = κüιζίν",           "key": "phon_z"},
     {"fr": "ss",               "el": "σ — poisson = πουασõ, aussi = οσί",                               "key": "phon_s"},
-    {"fr": "r",                "el": "το γαλλικό ρ: βγαίνει από τον λαιμό, σαν μαλακό χ — Paris = παχί, merci = μεχσί", "key": "phon_r"},
+    {"fr": "-tion",             "el": "σιõ — attention = ατα̃σιõ, nation = νασιõ",                         "key": "phon_s"},
+    {"fr": "r",                "el": "το γαλλικό ρ: βγαίνει από τον λαιμό, σαν μαλακό χ — Paris = παρί, merci = μερσί", "key": "phon_r"},
     {"fr": "h",                "el": "ποτέ δεν ακούγεται, πουθενά — hôtel = οτέλ, heure = ερ",          "key": "mute_h"}
   ]
 }

@@ -3,7 +3,7 @@
   "tier": 4,
   "order": 1012,
   "title_fr": "Donner son avis",
-  "title_el": "να πεις τη γνώμη σου",
+  "title_el": "Η γνώμη μου",
   "accent": "#1E7A5A",
   "example": null,
   "items": [
@@ -109,7 +109,7 @@
     },
     {
       "fr": "Je ne crois pas",
-      "el": "Δεν μου φαίνεται",
+      "el": "Δεν πιστεύω",
       "key": ""
     },
     {

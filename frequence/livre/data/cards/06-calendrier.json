@@ -15,7 +15,7 @@
     {"fr": "samedi",           "el": "το Σάββατο",      "key": "day_6"},
     {"fr": "dimanche",         "el": "η Κυριακή",       "key": "day_7"},
 
-    {"fr": "janvier",          "el": "ο Ιανουάριος",    "key": "month_1"},
+    {"fr": "janvier", "newrow": true,          "el": "ο Ιανουάριος",    "key": "month_1"},
     {"fr": "février",          "el": "ο Φεβρουάριος",   "key": "month_2"},
     {"fr": "mars",             "el": "ο Μάρτιος",       "key": "month_3"},
     {"fr": "avril",            "el": "ο Απρίλιος",      "key": "month_4"},
@@ -33,13 +33,13 @@
     {"fr": "en automne",       "el": "το φθινόπωρο",    "key": "maple leaf"},
     {"fr": "en hiver",         "el": "τον χειμώνα",     "key": "skier"},
 
-    {"fr": "avant-hier",       "el": "προχθές",         "key": "cal_m2"},
+    {"fr": "avant-hier", "newrow": true,       "el": "προχθές",         "key": "cal_m2"},
     {"fr": "hier",             "el": "χθες",            "key": "cal_m1"},
     {"fr": "aujourd'hui",      "el": "σήμερα",          "key": "cal_0"},
     {"fr": "demain",           "el": "αύριο",           "key": "cal_p1"},
     {"fr": "après-demain",     "el": "μεθαύριο",        "key": "cal_p2"},
 
-    {"fr": "la semaine",       "el": "η εβδομάδα",      "key": "cal_week"},
+    {"fr": "la semaine", "newrow": true,       "el": "η εβδομάδα",      "key": "cal_week"},
     {"fr": "le week-end",      "el": "το σαββατοκύριακο", "key": "cal_weekend"},
     {"fr": "le mois",          "el": "ο μήνας",         "key": "cal_month"},
     {"fr": "l'année",          "el": "η χρονιά (και: ο χρόνος — ίδιο πράγμα)", "key": "cal_year", "g": "f"}

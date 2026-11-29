@@ -8,7 +8,7 @@
     {"fr": "le chat",       "el": "η γάτα",                                            "key": "cat"},
     {"fr": "le cheval",     "el": "το άλογο",                                          "key": "horse"},
     {"fr": "la vache",      "el": "η αγελάδα",                                         "key": "cow"},
-    {"fr": "le mouton",     "el": "το πρόβατο (το ζώο)· το κρέας του: αρνί",            "key": "ram"},
+    {"fr": "le mouton",     "el": "το πρόβατο (το ζώο)· το κρέας του: πρόβειο (το αρνί = l'agneau)",            "key": "ram"},
     {"fr": "la chèvre",     "el": "η κατσίκα",                                         "key": "goat"},
     {"fr": "le cochon",     "el": "το γουρούνι",                                       "key": "pig"},
     {"fr": "la poule",      "el": "η κότα (το ζωντανό)· το κρέας: κοτόπουλο",           "key": "chicken"},

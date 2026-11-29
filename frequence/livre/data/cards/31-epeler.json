@@ -23,6 +23,6 @@
     {"fr": "le numéro de téléphone","el": "ο αριθμός τηλεφώνου",                                            "key": "telephone"},
     {"fr": "deux par deux",         "el": "δύο-δύο· στην Ελβετία τα ψηφία λέγονται σε ζευγάρια: zéro septante-neuf, vingt-trois…", "key": "abacus"},
     {"fr": "le NPA",                "el": "ο ταχυδρομικός κώδικας (numéro postal d'acheminement) — 1003",   "key": "input numbers"},
-    {"fr": "la localité",           "el": "η πόλη ή το χωριό· λέγεται ΜΕΤΑ τον NPA — «1003 Lausanne»",      "key": "houses"}
+    {"fr": "la localité",           "el": "η πόλη ή το χωριό· γράφεται ΜΕΤΑ τον NPA — «1003 Lausanne»",      "key": "houses"}
   ]
 }

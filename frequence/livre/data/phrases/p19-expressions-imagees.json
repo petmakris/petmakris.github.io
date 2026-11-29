@@ -49,7 +49,7 @@
     },
     {
       "fr": "tourner autour du pot",
-      "el": "μασάω τα λόγια μου",
+      "el": "γυρίζω γύρω-γύρω από το θέμα",
       "key": ""
     },
     {
@@ -73,7 +73,7 @@
       "key": ""
     },
     {
-      "fr": "en mettre sa main au feu",
+      "fr": "j'en mettrais ma main au feu",
       "el": "βάζω το χέρι μου στη φωτιά",
       "key": ""
     },
@@ -105,6 +105,16 @@
     {
       "fr": "ne pas y aller par quatre chemins",
       "el": "μπαίνω κατευθείαν στο ψητό",
+      "key": ""
+    },
+    {
+      "fr": "casser du sucre sur le dos de quelqu'un",
+      "el": "κακολογώ κάποιον πίσω από την πλάτη του",
+      "key": ""
+    },
+    {
+      "fr": "être au bout du rouleau",
+      "el": "έχω φτάσει στα όριά μου",
       "key": ""
     }
   ]
