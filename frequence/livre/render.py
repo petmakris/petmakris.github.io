@@ -189,14 +189,27 @@ def _font_face():
     return "".join(out)
 
 
-def document_html(cards, title, subtitle="εικονογραφημένο λεξιλόγιο", tail=""):
+EDITIONS = ("standard", "large")
+
+
+def document_html(cards, title, subtitle="εικονογραφημένο λεξιλόγιο", tail="",
+                  edition="standard"):
     """The whole book. `tail` is HTML that follows the cards: the verb
-    section, which lays itself out (see verbes.py)."""
+    section, which lays itself out (see verbes.py).
+
+    `edition` "large" is the large-print book: style-large.css goes on top of
+    style.css, and <html class="large"> tells the verb pagination to give
+    every verb its own page."""
+    if edition not in EDITIONS:
+        raise ValueError(f"edition must be one of {EDITIONS}, not {edition!r}")
     with open(os.path.join(HERE, "style.css"), encoding="utf-8") as f:
         css = f.read()
+    if edition == "large":
+        with open(os.path.join(HERE, "style-large.css"), encoding="utf-8") as f:
+            css += f.read()
     body = "".join(card_html(c) for c in cards)
     return (
-        '<!doctype html><html lang="fr"><head><meta charset="utf-8">'
+        f'<!doctype html><html lang="fr" class="{edition}"><head><meta charset="utf-8">'
         f"<title>{_html.escape(title)}</title>"
         f"<style>{_font_face()}{css}</style></head><body>"
         f'<header class="doc-head"><h1>{_html.escape(title)}</h1>'

@@ -45,9 +45,11 @@ def render(html_path, pdf_path):
     layout = asyncio.run(_render(html_path, pdf_path))
     if layout and layout.get("pages"):
         # Second pass: the verb section is the last thing in the book, so its
-        # first page is the total less its own pages. The index then prints
+        # first page is the total less its own printed pages (a block taller
+        # than a page, like the large index, counts every page it fills). The index then prints
         # real page numbers; they cannot change the page count.
-        start = page_count(pdf_path) - len(layout["pages"]) + 1
+        own = sum(layout.get("physical") or [1] * len(layout["pages"]))
+        start = page_count(pdf_path) - own + 1
         layout = asyncio.run(_render(html_path, pdf_path, verb_start=start))
     return layout
 

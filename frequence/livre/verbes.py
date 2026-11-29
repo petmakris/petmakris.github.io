@@ -269,23 +269,30 @@ window.paginateVerbs = function () {
     d.style.height = mm + 'mm'; document.body.appendChild(d);
     const h = d.getBoundingClientRect().height; d.remove(); return h; };
   const H = px(270), GAP = px(6);
+  // The large-print edition gives every block its own page.
+  const ONE = document.documentElement.classList.contains('large');
   const blocks = [...sec.querySelectorAll(':scope > .vblock')];
   const pages = []; let cur = [], used = 0;
   for (const b of blocks) {
     const h = b.getBoundingClientRect().height;
     const need = h + (cur.length ? GAP : 0);
-    if (cur.length && used + need > H) { pages.push(cur); cur = []; used = 0; }
+    if (cur.length && (ONE || used + need > H)) { pages.push(cur); cur = []; used = 0; }
     used += cur.length ? h + GAP : h; cur.push(b);
   }
   if (cur.length) pages.push(cur);
-  const report = [];
+  const report = [], physical = [];
   for (const pg of pages) {
     const p = document.createElement('div'); p.className = 'vpage';
+    // A block taller than a page (the large index) flows over as many
+    // printed pages as it needs instead of being cut at the page height.
+    const tall = pg.length === 1 && pg[0].getBoundingClientRect().height > H;
+    if (tall) p.classList.add('free');
+    physical.push(tall ? Math.ceil(pg[0].getBoundingClientRect().height / H) : 1);
     pg.forEach((b, i) => {
       if (i) { const n = document.createElement('div'); n.className = 'notes'; p.appendChild(n); }
       p.appendChild(b);
     });
-    if (pg.length === 1) { const n = document.createElement('div'); n.className = 'notes'; p.appendChild(n); }
+    if (pg.length === 1 && !tall) { const n = document.createElement('div'); n.className = 'notes'; p.appendChild(n); }
     sec.appendChild(p);
     report.push(pg.map(b => b.getBoundingClientRect().height));
   }
@@ -294,7 +301,8 @@ window.paginateVerbs = function () {
   // points at the printed page, not at the verb's number.
   if (typeof window.VERB_START === 'number') {
     const at = {};
-    pages.forEach((pg, i) => pg.forEach(b => { if (b.id) at[b.id] = window.VERB_START + i; }));
+    let pn = window.VERB_START;
+    pages.forEach((pg, i) => { pg.forEach(b => { if (b.id) at[b.id] = pn; }); pn += physical[i]; });
     sec.querySelectorAll('.vindex li').forEach(li => {
       const n = li.querySelector('.n'), pn = at['v-' + li.dataset.v];
       if (n && pn) n.textContent = pn;
@@ -308,6 +316,6 @@ window.paginateVerbs = function () {
     .filter(t => t.scrollWidth > t.clientWidth + 1 ||
                  t.querySelector('.th').scrollWidth > t.querySelector('.th').clientWidth + 1)
     .map(t => t.closest('.vblock').id + ' ' + t.querySelector('.nm').textContent);
-  return {page: H, gap: GAP, pages: report, overflow};
+  return {page: H, gap: GAP, pages: report, physical, overflow};
 };
 """
