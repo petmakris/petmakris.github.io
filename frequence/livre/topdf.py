@@ -16,7 +16,7 @@ async def _render(html_path, pdf_path):
     async with async_playwright() as p:
         browser = await p.chromium.launch()
         page = await browser.new_page()
-        # The viewport is the printed width (A4 less the 12mm margins), so
+        # The viewport is the printed width (A4 less the 22mm side margins), so
         # anything measured before printing is measured as it will print.
         await page.set_viewport_size({"width": A4_CONTENT_PX, "height": 1100})
         await page.goto(f"file://{os.path.abspath(html_path)}")
@@ -30,8 +30,9 @@ async def _render(html_path, pdf_path):
         return layout
 
 
-# 186mm (210mm A4 less 2 x 12mm margins) at CSS's 96 px per inch.
-A4_CONTENT_PX = round(186 / 25.4 * 96)
+# 166mm (210mm A4 less 2 x 22mm side margins, see @page in style.css) at
+# CSS's 96 px per inch.
+A4_CONTENT_PX = round(166 / 25.4 * 96)
 
 
 def render(html_path, pdf_path):

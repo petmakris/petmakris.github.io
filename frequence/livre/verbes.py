@@ -59,7 +59,9 @@ USES = {
     "imperatif":                  "εντολή — prends ! prenons ! prenez !",
 }
 
-FIT_CHARS = 27
+# The longest form, in characters, that fits a tense box at 10pt. Set for the
+# 166mm text width (style.css @page); a longer form shrinks to fit.
+FIT_CHARS = 23
 
 MOOD = {"indicatif": "ind", "conditionnel": "cond", "subjonctif": "subj",
         "imperatif": "imp", "participes": "imp"}

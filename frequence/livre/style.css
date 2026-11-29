@@ -1,6 +1,7 @@
 /* Vocabulaire illustré — the C2 layout.
    Rail 18%, three-column grid, cards never split. Density target >=50/A4. */
-@page { size: A4; margin: 12mm 12mm 10mm; }
+/* 22mm left and right leave room to stitch the printed pages into a book. */
+@page { size: A4; margin: 10mm 22mm 8mm; }
 
 :root {
   --ink:   #1A1A18;
