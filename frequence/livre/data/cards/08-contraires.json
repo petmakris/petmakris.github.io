@@ -4,7 +4,7 @@
   "accent": "#1E7A5A",
   "example": "Mon café est **chaud** et mon verre est déjà **vide** ; c'est très **bon** et pas **cher**.",
   "items": [
-    {"fr": "grand",      "el": "μεγάλος",                              "key": "cmp_big"},
+    {"fr": "grand",      "el": "μεγάλος· ψηλός (για άνθρωπο)",                           "key": "cmp_big"},
     {"fr": "petit",      "el": "μικρός",                               "key": "cmp_small"},
     {"fr": "chaud",      "el": "ζεστός",                               "key": "hot face"},
     {"fr": "froid",      "el": "κρύος",                                "key": "cold face"},

@@ -33,7 +33,7 @@ CELLS = [
     ("indicatif/imparfait",        "Imparfait",            "παρατατικός"),
     ("indicatif/futur-simple",     "Futur simple",         "μέλλοντας"),
     ("conditionnel/présent",       "Conditionnel présent", "υποθετική"),
-    ("indicatif/passé-composé",    "Passé composé",        "αόριστος (σύνθετος)"),
+    ("indicatif/passé-composé",    "Passé composé",        "αόριστος (σύνθ.)"),
     ("indicatif/plus-que-parfait", "Plus-que-parfait",     "υπερσυντέλικος"),
     ("indicatif/futur-antérieur",  "Futur antérieur",      "συντελ. μέλλοντας"),
     ("conditionnel/passé",         "Conditionnel passé",   "υποθ. παρελθ."),
@@ -47,14 +47,14 @@ CELLS = [
 USES = {
     "indicatif/présent":          "τώρα, συνήθειες — je prends",
     "indicatif/imparfait":        "διαρκές ή επαναλαμβανόμενο στο παρελθόν, περιγραφή — je prenais",
-    "indicatif/futur-simple":     "θα + μέλλον — je prendrai",
-    "conditionnel/présent":       "θα + -α, ευγένεια — je voudrais",
-    "indicatif/passé-composé":    "τελειωμένη πράξη· ο βασικός παρελθοντικός του λόγου — j'ai pris",
-    "indicatif/plus-que-parfait": "είχα κάνει — j'avais pris",
-    "indicatif/futur-antérieur":  "θα έχω κάνει — j'aurai pris",
-    "conditionnel/passé":         "θα είχα κάνει — j'aurais pris",
+    "indicatif/futur-simple":     "θα πάρω — je prendrai",
+    "conditionnel/présent":       "θα ήθελα, ευγένεια — je voudrais",
+    "indicatif/passé-composé":    "τελειωμένη πράξη· ο συνηθισμένος χρόνος του παρελθόντος στον προφορικό λόγο — j'ai pris",
+    "indicatif/plus-que-parfait": "είχα πάρει — j'avais pris",
+    "indicatif/futur-antérieur":  "θα έχω πάρει — j'aurai pris",
+    "conditionnel/passé":         "θα είχα πάρει — j'aurais pris",
     "subjonctif/présent":         "να…, μετά από il faut que, je veux que — que je prenne",
-    "subjonctif/passé":           "να έχω κάνει — que j'aie pris",
+    "subjonctif/passé":           "να έχω πάρει — que j'aie pris",
     "indicatif/passé-simple":     "μόνο σε βιβλία και παραμύθια· αρκεί να το αναγνωρίζεις — il prit",
     "imperatif":                  "εντολή — prends ! prenons ! prenez !",
 }
@@ -91,14 +91,16 @@ def _rows_html(parts, key, aux):
             if k == "aux" and p[k]:
                 out.append(f'<span class="vc aux {aux}{pl}"><i>{_e(p[k])}</i></span>')
             else:
-                out.append(f'<span class="vc {k}{pl}">{_e(p[k])}</span>')
+                # j' / qu' sit against the verb: the column stays, the gap goes.
+                el = " elid" if p[k].endswith("'") else ""
+                out.append(f'<span class="vc {k}{pl}{el}">{_e(p[k])}</span>')
         st = f'<span class="st{" irr" if p["irr"] else ""}">{_e(p["stem"])}</span>'
         en = f'<span class="en">{_e(p["end"])}</span>' if p["end"] else ""
         ag = f'<span class="ag">{_e(p["agr"])}</span>' if p["agr"] else ""
         tl = f'<span class="tl">{_e(p["tail"])}</span>' if p["tail"] else ""
         out.append(f'<span class="vc v{pl}">{st}{en}{ag}{tl}</span>')
     if not parts:
-        out.append('<span class="vc v none">—</span>')
+        out.append('<span class="vc v none">δεν υπάρχει</span>')
         cols = []
     tmpl = " ".join(["auto"] * len(cols) + ["1fr"])
     # A box holds about 27 characters at 10pt. The longest forms
@@ -137,7 +139,7 @@ def verb_html(n, verb, conj):
 
     like = ""
     if verb.get("like"):
-        like = ('<div class="vlike"><span class="lab">ίδια κλίση</span>'
+        like = ('<div class="vlike"><span class="lab" lang="el">ίδια κλίση</span>'
                 + "".join(f'<span class="lk"><b>{_e(x["fr"])}</b> '
                           f'<span class="el">{_e(x["el"])}</span></span>'
                           for x in verb["like"]) + "</div>")
@@ -205,13 +207,18 @@ def opener_html(n_verbs):
         '<span class="el">τα ανώμαλα ρήματα</span></div>'
         '<div class="vintro">'
         f'<p>Τα {n_verbs} πιο συχνά ανώμαλα ρήματα, με σειρά συχνότητας: '
-        'το 1 είναι το πιο συχνό. Στο τέλος, ένα ευρετήριο με αλφαβητική σειρά.</p>'
+        f'το 1 είναι το πιο συχνό. Τα δύο απρόσωπα (falloir, pleuvoir) είναι στο τέλος, στο {n_verbs - 1}. '
+        'Ακολουθεί ένα ευρετήριο με αλφαβητική σειρά.</p>'
         '<p>Κάθε ρήμα έχει 12 κουτιά, πάντα στην ίδια θέση. Η πρώτη σειρά έχει '
         'τους απλούς χρόνους. Η δεύτερη έχει τους σύνθετους, ο καθένας κάτω από '
-        'τον χρόνο που του δίνει το βοηθητικό: <b>j\'ai</b> → <b>j\'ai pris</b>.</p>'
+        'τον χρόνο που του δίνει το βοηθητικό: <b>j\'ai</b> → <b>j\'ai pris</b>. '
+        'Η τρίτη σειρά έχει όσα έμειναν: την υποτακτική (απλή και σύνθετη), '
+        'τον γραπτό αόριστο και την προστακτική.</p>'
         '<p><b>(e)</b>: με βοηθητικό <b>être</b> η μετοχή συμφωνεί με το '
         'υποκείμενο — <b>je suis allé</b> (άντρας), <b>je suis allée</b> (γυναίκα).</p>'
         '<p><b>ίδια κλίση</b>: ρήματα που κλίνονται ακριβώς όπως το κύριο ρήμα.</p>'
+        '<p><b>p. passé</b> = participe passé (μετοχή παρακειμένου: <b>j\'ai été</b>), '
+        '<b>p. présent</b> = participe présent (-ant: <b>en étant</b>).</p>'
         '</div>'
         f'{key}<div class="vgrid legend">{legend}</div></div>'
     )
@@ -229,13 +236,13 @@ def index_html(src):
     key = lambda e: e[0].removeprefix("s'").replace("é", "e").replace("ê", "e") \
         .replace("î", "i").replace("â", "a")
     rows = "".join(
-        f'<li{" class=head" if head else ""}><b>{_e(fr)}</b> '
+        f'<li data-v="{n}"{" class=head" if head else ""}><b>{_e(fr)}</b> '
         f'<span class="el">{_e(el)}</span><span class="n">{n}</span></li>'
         for fr, el, n, head in sorted(entries, key=key))
     return (
         '<div class="vblock vindex">'
         '<div class="vhead"><h3>Index des verbes</h3>'
-        '<span class="el">ευρετήριο — ο αριθμός είναι το ρήμα, όχι η σελίδα</span></div>'
+        '<span class="el">ευρετήριο — ο αριθμός είναι το ρήμα· με έντονο μπλε το κύριο ρήμα</span></div>'
         f'<ul>{rows}</ul></div>'
     )
 
@@ -261,7 +268,7 @@ window.paginateVerbs = function () {
   const px = mm => { const d = document.createElement('div');
     d.style.height = mm + 'mm'; document.body.appendChild(d);
     const h = d.getBoundingClientRect().height; d.remove(); return h; };
-  const H = px(274), GAP = px(6);
+  const H = px(270), GAP = px(6);
   const blocks = [...sec.querySelectorAll(':scope > .vblock')];
   const pages = []; let cur = [], used = 0;
   for (const b of blocks) {
@@ -283,9 +290,23 @@ window.paginateVerbs = function () {
     report.push(pg.map(b => b.getBoundingClientRect().height));
   }
   sec.classList.add('paged');
-  // A form wider than its tense box is cut off by the box's rounded border.
+  // Once the book's page numbers are known (topdf's second pass), the index
+  // points at the printed page, not at the verb's number.
+  if (typeof window.VERB_START === 'number') {
+    const at = {};
+    pages.forEach((pg, i) => pg.forEach(b => { if (b.id) at[b.id] = window.VERB_START + i; }));
+    sec.querySelectorAll('.vindex li').forEach(li => {
+      const n = li.querySelector('.n'), pn = at['v-' + li.dataset.v];
+      if (n && pn) n.textContent = pn;
+    });
+    const sub = sec.querySelector('.vindex .vhead .el');
+    if (sub) sub.textContent = 'ευρετήριο — ο αριθμός είναι η σελίδα· με έντονο μπλε το κύριο ρήμα';
+  }
+  // A form wider than its tense box, or a tense header wider than its box, is
+  // cut off by the box's rounded border.
   const overflow = [...sec.querySelectorAll('.tc')]
-    .filter(t => t.scrollWidth > t.clientWidth + 1)
+    .filter(t => t.scrollWidth > t.clientWidth + 1 ||
+                 t.querySelector('.th').scrollWidth > t.querySelector('.th').clientWidth + 1)
     .map(t => t.closest('.vblock').id + ' ' + t.querySelector('.nm').textContent);
   return {page: H, gap: GAP, pages: report, overflow};
 };

@@ -11,7 +11,7 @@ import re
 import sys
 
 
-async def _render(html_path, pdf_path):
+async def _render(html_path, pdf_path, verb_start=None):
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
         browser = await p.chromium.launch()
@@ -22,6 +22,8 @@ async def _render(html_path, pdf_path):
         await page.goto(f"file://{os.path.abspath(html_path)}")
         await page.emulate_media(media="print")
         await page.evaluate("document.fonts.ready")
+        if verb_start is not None:
+            await page.evaluate(f"window.VERB_START = {int(verb_start)}")
         layout = await page.evaluate(
             "window.paginateVerbs ? window.paginateVerbs() : null")
         await page.pdf(path=pdf_path, format="A4",
@@ -40,7 +42,14 @@ def render(html_path, pdf_path):
 
     Returns the verb section's page packing (see verbes.PAGINATE_JS), or None
     for a document without one."""
-    return asyncio.run(_render(html_path, pdf_path))
+    layout = asyncio.run(_render(html_path, pdf_path))
+    if layout and layout.get("pages"):
+        # Second pass: the verb section is the last thing in the book, so its
+        # first page is the total less its own pages. The index then prints
+        # real page numbers; they cannot change the page count.
+        start = page_count(pdf_path) - len(layout["pages"]) + 1
+        layout = asyncio.run(_render(html_path, pdf_path, verb_start=start))
+    return layout
 
 
 def page_count(pdf_path):

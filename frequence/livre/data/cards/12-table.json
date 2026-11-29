@@ -10,7 +10,7 @@
     {"fr": "la fourchette",   "el": "το πιρούνι",                                            "key": "fork", "icon": "1F374"},
     {"fr": "la cuillère",     "el": "το κουτάλι",                                            "key": "spoon"},
     {"fr": "la tasse",        "el": "το φλιτζάνι",                                           "key": "cup",     "icon": "2615"},
-    {"fr": "le bol",          "el": "το μπολ, το βαθύ πιάτο",                                "key": "bowl", "icon": "1F963"},
+    {"fr": "le bol",          "el": "το μπολ, η κούπα χωρίς χερούλι (για καφέ με γάλα, δημητριακά)",                                "key": "bowl", "icon": "1F963"},
     {"fr": "la serviette",    "el": "η πετσέτα — του τραπεζιού, αλλά και του μπάνιου",       "key": "napkin"},
     {"fr": "la table",        "el": "το τραπέζι",                                            "key": "table"},
     {"fr": "la chaise",       "el": "η καρέκλα",                                             "key": "chair"},

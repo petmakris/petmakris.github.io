@@ -19,7 +19,7 @@
     {"fr": "l'alu",                 "el": "το αλουμίνιο — κουτάκια και ταψάκια (αρσενικό)", "key": "aluminium", "icon": "1F96B", "g": "m"},
     {"fr": "le compost",            "el": "τα οργανικά — φλούδες και υπολείμματα φαγητού", "key": "seedling"},
     {"fr": "la Coop",               "el": "η Coop, η μία από τις δύο μεγάλες αλυσίδες σούπερ μάρκετ", "key": "convenience store"},
-    {"fr": "la Migros",             "el": "η Migros, η άλλη μεγάλη αλυσίδα — δεν πουλάει αλκοόλ", "key": "convenience store"},
+    {"fr": "la Migros",             "el": "η Migros, η άλλη μεγάλη αλυσίδα σούπερ μάρκετ", "key": "convenience store"},
     {"fr": "la Poste",              "el": "το ταχυδρομείο — και τράπεζα μαζί (PostFinance)", "key": "post office", "icon": "1F3E4"},
     {"fr": "les CFF",               "el": "οι ελβετικοί σιδηρόδρομοι (Chemins de fer fédéraux)· γερμανικά SBB", "key": "train", "icon": "1F686", "g": "m"},
     {"fr": "le demi-tarif",         "el": "η κάρτα μισού εισιτηρίου των CFF — κάθε εισιτήριο στη μισή τιμή", "key": "ticket", "icon": "1F3AB"},

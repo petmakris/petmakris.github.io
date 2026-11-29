@@ -13,9 +13,9 @@
     {"fr": "entre",       "el": "ανάμεσα σε δύο",       "key": "between_box"},
     {"fr": "à côté de",   "el": "δίπλα σε",             "key": "beside_box"},
     {"fr": "autour de",   "el": "γύρω από",             "key": "around_box"},
-    {"fr": "contre",      "el": "ακουμπά σε",           "key": "against_box"},
-    {"fr": "au-dessus",   "el": "ψηλότερα, χωρίς επαφή", "key": "above_gap"},
-    {"fr": "au-dessous",  "el": "χαμηλότερα, χωρίς επαφή", "key": "below_gap"},
+    {"fr": "contre",      "el": "ακουμπώντας σε",           "key": "against_box"},
+    {"fr": "au-dessus de", "el": "πάνω από, χωρίς επαφή", "key": "above_gap"},
+    {"fr": "au-dessous de", "el": "κάτω από, χωρίς επαφή", "key": "below_gap"},
     {"fr": "à travers",   "el": "μέσα από",             "key": "through_box"},
     {"fr": "vers",        "el": "προς",                 "key": "toward_box"}
   ]

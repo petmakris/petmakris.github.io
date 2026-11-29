@@ -750,7 +750,7 @@ _PHONEMES = {
     "phon_crfl": "CRFL",
     # an/en before a vowel or a doubled n is NOT nasal: une, bonne, année.
     "phon_an_split": "αν",
-    "nasal_a": "α\u0303", "nasal_o": "ο\u0303", "nasal_e": "ε\u0303",
+    "nasal_a": "α\u0303", "nasal_o": "õ", "nasal_e": "ε\u0303",
     "nasal_ie": "ιε\u0303",
 }
 for _name, _s in _PHONEMES.items():
@@ -768,9 +768,12 @@ def _mutetile(a, s):
     nothing legible at 26px. The letter has to be READ for the strike to mean
     anything, so here the tile goes pale and the letter goes dark."""
     size = _fit(s)
+    size = min(size + 1, 13)
+    letter = _text(12, 12 - 0.35 * size, s, "#2B2F35", size).replace(
+        'text-anchor', 'stroke="#E0E3E8" stroke-width="2.4" paint-order="stroke" text-anchor')
     return (_rrect(2, 4.5, 20, 15, 3.4, "#E0E3E8")
-            + _text(12, 12 - 0.35 * size, s, "#5E636A", size)
-            + _line(3.2, 5.6, 20.8, 18.4, a, 2.3))
+            + _line(3.2, 5.6, 20.8, 18.4, a, 1.8)
+            + letter)
 
 
 for _name, _s in (("mute_e", "e"), ("mute_s", "s"), ("mute_t", "t"),

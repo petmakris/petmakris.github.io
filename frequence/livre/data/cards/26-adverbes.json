@@ -32,7 +32,7 @@
     {"fr": "après",        "el": "μετά· après le café = μετά τον καφέ",                 "key": "after"},
     {"fr": "avant",        "el": "πριν· avant midi = πριν το μεσημέρι",                 "key": "before"},
     {"fr": "enfin",        "el": "τέλος, στο τέλος· και «επιτέλους»",                   "key": "seq_4"},
-    {"fr": "pendant",      "el": "όσο, κατά τη διάρκεια· pendant une heure = για μία ώρα", "key": "during"},
+    {"fr": "pendant",      "el": "κατά τη διάρκεια· pendant une heure = για μία ώρα", "key": "during"},
 
     {"fr": "vite",         "el": "γρήγορα",                                            "key": "dashing away"},
     {"fr": "lentement",    "el": "αργά",                                               "key": "snail"},

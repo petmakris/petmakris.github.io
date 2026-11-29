@@ -98,3 +98,8 @@ def test_greek_is_11pt():
 
 def test_card_never_splits_across_a_page():
     assert "break-inside: avoid;" in _css()
+
+
+def test_greek_colour_is_the_darker_sage_at_4_5_to_1():
+    css = open(render.os.path.join(render.HERE, "style.css"), encoding="utf-8").read()
+    assert "--el:    #6B7B60;" in css and "4.5:1" in css

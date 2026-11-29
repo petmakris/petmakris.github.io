@@ -3,7 +3,7 @@
   "tier": 4,
   "order": 329,
   "title_fr": "Les transports",
-  "title_el": "τα μέσα μεταφοράς",
+  "title_el": "Τα μέσα μεταφοράς",
   "accent": "#B84066",
   "example": null,
   "items": [
@@ -78,12 +78,12 @@
       "key": ""
     },
     {
-      "fr": "Le train part de quel quai ?",
+      "fr": "Le train part de quelle voie ?",
       "el": "Από ποια αποβάθρα φεύγει το τρένο;",
       "key": ""
     },
     {
-      "fr": "C'est sur quel quai ?",
+      "fr": "C'est sur quelle voie ?",
       "el": "Σε ποια αποβάθρα είναι;",
       "key": ""
     },

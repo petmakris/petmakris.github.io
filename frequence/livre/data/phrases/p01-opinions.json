@@ -2,8 +2,8 @@
   "id": "opinions",
   "tier": 4,
   "order": 53,
-  "title_fr": "Avis, liaisons et réactions",
-  "title_el": "γνώμη, συνδετικά και αντιδράσεις",
+  "title_fr": "Avis, connecteurs et réactions",
+  "title_el": "Γνώμη, συνδετικές λέξεις και αντιδράσεις",
   "accent": "#B84066",
   "example": null,
   "items": [
@@ -49,7 +49,7 @@
     },
     {
       "fr": "C'est bon",
-      "el": "Είναι καλό· και «εντάξει, φτάνει»",
+      "el": "Είναι καλό· ή «εντάξει, φτάνει»",
       "key": ""
     },
     {

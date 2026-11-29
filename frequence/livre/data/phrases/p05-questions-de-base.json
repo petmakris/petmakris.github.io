@@ -3,7 +3,7 @@
   "tier": 4,
   "order": 281,
   "title_fr": "Les questions de base",
-  "title_el": "βασικές ερωτήσεις",
+  "title_el": "Βασικές ερωτήσεις",
   "accent": "#B5531F",
   "example": null,
   "items": [
@@ -49,7 +49,7 @@
     },
     {
       "fr": "On est quel jour aujourd'hui ?",
-      "el": "Πόσο του μηνός είμαστε σήμερα;",
+      "el": "Τι μέρα είμαστε σήμερα;",
       "key": ""
     },
     {
@@ -84,7 +84,7 @@
     },
     {
       "fr": "Et alors ?",
-      "el": "Και λοιπόν;",
+      "el": "Και τι έγινε;",
       "key": ""
     },
     {

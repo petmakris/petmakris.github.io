@@ -3,7 +3,7 @@
   "tier": 4,
   "order": 981,
   "title_fr": "Émotions et humeur",
-  "title_el": "συναισθήματα και διάθεση",
+  "title_el": "Συναισθήματα και διάθεση",
   "accent": "#2166B0",
   "example": null,
   "items": [
@@ -109,7 +109,7 @@
     },
     {
       "fr": "Je suis à plat",
-      "el": "Είμαι πτώμα",
+      "el": "Δεν έχω καθόλου δυνάμεις",
       "key": ""
     },
     {
@@ -133,7 +133,7 @@
       "key": ""
     },
     {
-      "fr": "Je suis excité",
+      "fr": "Je suis enthousiaste",
       "el": "Είμαι ενθουσιασμένος",
       "key": ""
     },

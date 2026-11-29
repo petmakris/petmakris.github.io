@@ -111,3 +111,31 @@ def test_elision_leaves_no_space_but_a_full_article_keeps_one():
     full = render.row_html({"fr": "le billet", "el": "το εισιτήριο",
                             "key": "ticket"}, ACCENT)
     assert ">le</span> <b>billet</b>" in full
+
+
+def test_a_space_before_question_mark_does_not_break():
+    html = render.row_html({"fr": "Vous avez un menu ?", "el": None, "key": "x"}, ACCENT)
+    assert "menu ?" in html and "menu ?" not in html
+
+def test_the_no_break_space_reaches_the_example_too():
+    html = render._example_html("Tu viens ? Oui : **bien** !")
+    assert "viens ?" in html and "Oui :" in html and "bien</strong> !" in html
+
+def test_a_newrow_item_starts_a_grid_row():
+    card = {"accent": ACCENT, "items": [
+        {"fr": f"m{i}", "el": None, "key": "x"} for i in range(7)] + [
+        {"fr": "z", "el": None, "key": "x", "newrow": True}]}
+    rows, cols = render._grid_rows(card, True)
+    assert cols == 3 and rows.count('class="wd gap"') == 2
+
+def test_the_cols_field_overrides_the_column_count():
+    card = {"accent": ACCENT, "cols": 4, "tier": 2, "id": "c", "order": 1,
+            "title_fr": "T", "title_el": "τ", "example": None,
+            "items": [{"fr": f"m{i}", "el": None, "key": "x"} for i in range(16)]}
+    assert "cols-4" in render.card_html(card)
+
+def test_pronunciation_cards_keep_a_bare_count():
+    card = {"accent": ACCENT, "tier": 0, "id": "c", "order": 1, "title_fr": "T",
+            "title_el": "τ", "example": None,
+            "items": [{"fr": "a", "el": None, "key": "x"}]}
+    assert "tier0" in render.card_html(card)

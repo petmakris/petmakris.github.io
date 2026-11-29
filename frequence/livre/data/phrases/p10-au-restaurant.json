@@ -3,7 +3,7 @@
   "tier": 4,
   "order": 638,
   "title_fr": "Au restaurant",
-  "title_el": "στο εστιατόριο",
+  "title_el": "Στο εστιατόριο",
   "accent": "#B5531F",
   "example": null,
   "items": [
@@ -58,8 +58,8 @@
       "key": ""
     },
     {
-      "fr": "À point, s'il vous plaît.",
-      "el": "Μέτρια ψημένο, παρακαλώ.",
+      "fr": "Une entrecôte à point, s'il vous plaît.",
+      "el": "Μια μπριζόλα μέτρια ψημένη, παρακαλώ.",
       "key": ""
     },
     {
@@ -119,7 +119,7 @@
     },
     {
       "fr": "Je suis allergique aux arachides.",
-      "el": "Έχω αλλεργία στις αραχίδες.",
+      "el": "Έχω αλλεργία στα αράπικα φιστίκια.",
       "key": ""
     },
     {

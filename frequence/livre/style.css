@@ -1,17 +1,19 @@
 /* Vocabulaire illustré — the C2 layout.
    Rail 18%, three-column grid, cards never split. Density target >=50/A4. */
 /* 22mm left and right leave room to stitch the printed pages into a book. */
-@page { size: A4; margin: 10mm 22mm 8mm; }
+@page { size: A4; margin: 10mm 22mm 12mm;
+        @bottom-center { content: counter(page); font: 9pt "Alegreya Sans", sans-serif;
+                         color: #57544F; } }
 
 :root {
   --ink:   #1A1A18;
   --grey:  #57544F;
-  --el:    #93A087;   /* the Greek gloss: sage, 2.8:1 on white against the
+  --el:    #6B7B60;   /* the Greek gloss: sage, 4.5:1 on white against the
                           French's 17.4:1, so it reads as the second layer.
                           One constant colour book-wide — the reader learns
                           this colour means Greek, so it never varies by card
                           and must not collide with any of the six accents. */
-  --faint: #C9C7C2;
+  --faint: #B3B0AA;
   --le:    #2166B0;
   --la:    #B84066;
   --neut:  #6B6B6B;
@@ -46,22 +48,25 @@ body {
   padding: 1.2mm 0 1.4mm;
   break-inside: avoid; break-after: avoid;
 }
-.rail h2 { font-size: 12.5pt; margin: 0; color: var(--accent); }
+.rail h2 { font-size: 14pt; margin: 0; color: var(--accent); }
 .rail .el-sub { font-size: 9pt; color: var(--grey); }
 .rail .count { margin-left: auto; padding: 0 5px;
                border: 1px solid var(--faint); border-radius: 7px;
-               font-size: 7pt; color: var(--grey); }
+               font-size: 7.5pt; color: var(--grey); }
+.card:not(.tier0) .rail .count::after { content: " mots"; }
+.card.flows .rail .count::after { content: " phrases"; }
 
 .body { }
 
 .grid { display: grid; gap: 0.2mm 4mm; }
 .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
 .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
 
 /* One row. flex-wrap is what lets a long Greek gloss drop under its French
    on that row alone, instead of forcing the whole card down to two columns. */
 .wd { display: flex; flex-wrap: wrap; align-items: center;
-      gap: 0 4px; min-height: 7mm; padding: 0.2mm 0; }
+      align-content: flex-start; gap: 0 4px; min-height: 7mm; padding: 0.2mm 0; }
 .wd .ic { width: 26px; height: 26px; flex: 0 0 26px; }
 .wd .ic svg { width: 26px; height: 26px; display: block; }
 .wd b  { font-size: 14pt; font-weight: 700; }
@@ -84,9 +89,11 @@ body {
    instead of eating 3mm of every line's text width. Without it the padding
    costs three pages, most of them on the phrase cards, which wear no pill at
    all and would have paid for it anyway. */
-.wd .fr { display: inline; padding: 0.15mm 1.5mm; margin: 0 -1.5mm;
+.wd .fr { min-width: 0; max-width: calc(100% - 30px);
+          display: inline; padding: 0.15mm 1.5mm; margin: 0 -1.5mm;
           border-radius: 2.6mm;
           -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.grid.nogut .wd .fr { max-width: 100%; }
 .wd .fr.m { background: color-mix(in srgb, var(--le) 14%, #fff); }
 .wd .fr.f { background: color-mix(in srgb, var(--la) 13%, #fff); }
 /* Give back on the right only what the pill's outward bleed took, and only
@@ -127,13 +134,13 @@ body {
           border-top: 2.5px solid var(--accent); margin-bottom: 6mm; }
 .vblock.verb { border-top: 0; }
 .verbs.paged .vblock { margin-bottom: 0; }
-.verbs.paged .vpage { height: 274mm; display: flex; flex-direction: column;
+.verbs.paged .vpage { height: 270mm; display: flex; flex-direction: column;
                       break-before: page; break-inside: avoid; overflow: hidden; }
 .verbs.paged .vpage:first-child { break-before: auto; }
 .verbs.paged .notes {
   flex: 1 1 auto; min-height: 6mm; margin: 2mm 0;
   background: repeating-linear-gradient(to bottom,
-    transparent 0, transparent 7.4mm, #E4E2DD 7.4mm, #E4E2DD 7.6mm);
+    transparent 0, transparent 7.4mm, #B8B5AE 7.4mm, #B8B5AE 7.65mm);
   background-position: 0 1.5mm;
 }
 
@@ -165,15 +172,15 @@ body {
 .vgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6mm 2.4mm;
          margin-top: 1.4mm; }
 .tc { --m: var(--ind); min-width: 0; border-radius: 2.2mm; overflow: hidden;
-      border: 1px solid color-mix(in srgb, var(--m) 30%, #fff); }
+      border: 1px solid color-mix(in srgb, var(--m) 45%, #fff); }
 .tc.m-cond { --m: var(--cond); } .tc.m-subj { --m: var(--subj); }
 .tc.m-imp { --m: var(--imp); }
 .tc.lit { border-style: dashed; }   /* passé simple: written French only */
-.th { display: flex; align-items: baseline; gap: 1.4mm; white-space: nowrap;
-      overflow: hidden; padding: 0.7mm 1.8mm;
+.th { display: flex; align-items: baseline; gap: 0.8mm; white-space: nowrap;
+      overflow: hidden; padding: 0.7mm 1mm;
       background: color-mix(in srgb, var(--m) 13%, #fff); }
-.th .nm { font-size: 8.4pt; font-weight: 700; color: var(--m); }
-.th .gr { font-size: 7.6pt; color: var(--el); }
+.th .nm { font-size: 7.8pt; font-weight: 700; color: var(--m); }
+.th .gr { font-size: 7pt; color: var(--el); }
 
 /* One tense: a grid whose columns are the parts of a form. */
 .rows { display: grid; column-gap: 1.1mm; align-items: baseline;
@@ -182,6 +189,7 @@ body {
 .rows .vc { font-size: inherit; }   /* a long box sets its own size (verbes.py) */
 .vc.que, .vc.pron, .vc.refl { color: var(--grey); }
 .vc.v { font-weight: 700; }
+.vc.elid { text-align: right; margin-right: -1.1mm; }   /* j' qu' against the verb */
 .vc.none { color: var(--grey); font-weight: 400; }
 .vc.pl { border-top: 1px dotted color-mix(in srgb, var(--m) 35%, #fff);
          padding-top: 0.4mm; margin-top: 0.4mm; }   /* singular | plural */
@@ -215,9 +223,9 @@ body {
              column-count: 3; column-gap: 5mm; }
 .vindex li { font-size: 9.5pt; line-height: 1.38; break-inside: avoid;
              display: flex; gap: 1.2mm; align-items: baseline; }
-.vindex li .el { color: var(--el); font-size: 8.5pt; overflow: hidden;
-                 white-space: nowrap; text-overflow: ellipsis; flex: 1; }
-.vindex li .n { color: var(--grey); font-size: 8.5pt; }
+.vindex li .el { color: var(--el); font-size: 8.5pt; line-height: 1.15;
+                 white-space: normal; min-width: 0; flex: 1; }
+.vindex li .n { color: var(--ink); font-size: 8.5pt; font-weight: 700; }
 .vindex li.head b { color: var(--accent); }
 
 @media screen and (max-width: 720px) {

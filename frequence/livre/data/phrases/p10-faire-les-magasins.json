@@ -3,7 +3,7 @@
   "tier": 4,
   "order": 671,
   "title_fr": "Faire les magasins",
-  "title_el": "για ψώνια",
+  "title_el": "Ψώνια",
   "accent": "#1E7A5A",
   "example": null,
   "items": [
@@ -14,7 +14,7 @@
     },
     {
       "fr": "Je jette juste un coup d'œil.",
-      "el": "Μια ματιά ρίχνω μόνο.",
+      "el": "Ρίχνω απλώς μια ματιά.",
       "key": ""
     },
     {
@@ -29,12 +29,12 @@
     },
     {
       "fr": "Je fais du 40.",
-      "el": "Φοράω 40.",
+      "el": "Φοράω νούμερο 40 (ρούχα).",
       "key": ""
     },
     {
       "fr": "Je chausse du 42.",
-      "el": "Φοράω 42 νούμερο παπούτσι.",
+      "el": "Φοράω παπούτσια νούμερο 42.",
       "key": ""
     },
     {
@@ -118,7 +118,7 @@
       "key": ""
     },
     {
-      "fr": "Je vais payer, s'il vous plaît.",
+      "fr": "Je voudrais payer, s'il vous plaît.",
       "el": "Θα ήθελα να πληρώσω, παρακαλώ.",
       "key": ""
     },
