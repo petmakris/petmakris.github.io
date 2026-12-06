@@ -214,31 +214,62 @@ function windows(H){
   }
 }
 
-/* the sky: three depths of stars; scrolling moves the near ones faster, and fast scrolling stretches them */
+/* the sky: three depths of stars. Scrolling moves the near ones faster and fast scrolling stretches
+   them. At rest they still live: each one floats on its own slow loop, trembles a little, twinkles,
+   and the whole field drifts upward. Stars near the pointer shy away from it, and now and then a
+   shooting star crosses. With reduced motion the sky stays still. */
 const sky = document.getElementById("sky"), g = sky.getContext("2d");
-const STARS = Array.from({length: 520}, () => {
+const STARS = Array.from({length: 560}, () => {
   const d = Math.random();
   return {x: Math.random(), y: Math.random(), d, s: .35 + d * 1.5, tw: Math.random() * 7,
+          ph: Math.random() * 6.28, fx: 6 + Math.random() * 14, fy: 4 + Math.random() * 10, per: 5000 + Math.random() * 7000,
+          trem: Math.random() < .25 ? .6 + Math.random() * .9 : 0, ox: 0, oy: 0,
           c: Math.random() < .12 ? "255,214,170" : Math.random() < .4 ? "160,220,255" : "235,245,255"};
 });
 const neb = [...document.querySelectorAll(".nebula")];
-let lastY = scrollY, vel = 0;
+let lastY = scrollY, vel = 0, mx = -9999, my = -9999, shoot = null, nextShoot = performance.now() + 3000;
+addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; }, {passive: true});
+addEventListener("pointerleave", () => { mx = my = -9999; });
+document.addEventListener("mouseleave", () => { mx = my = -9999; });
 function stars(now, W, H){
   const dpr = devicePixelRatio || 1;
   if (sky.width !== Math.round(W * dpr) || sky.height !== Math.round(H * dpr)){ sky.width = Math.round(W * dpr); sky.height = Math.round(H * dpr); }
   g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-  const y0 = scrollY, stretch = clamp(Math.abs(vel) * 0.9, 0, 60) * Math.sign(vel);
+  const live = reduce ? 0 : 1, y0 = scrollY + now * 0.006 * live, stretch = clamp(Math.abs(vel) * 0.9, 0, 60) * Math.sign(vel);
   for (const p of STARS){
-    const speed = 0.05 + p.d * 0.45;
-    const y = (((p.y * H - y0 * speed) % H) + H) % H, x = p.x * W;
-    const a = (0.35 + p.d * 0.6) * (0.75 + 0.25 * Math.sin(now / 900 + p.tw));
+    const speed = 0.05 + p.d * 0.45, k = now / p.per * 6.28 + p.ph;
+    let x = p.x * W + live * (Math.sin(k) * p.fx * (0.4 + p.d));
+    let y = (((p.y * H - y0 * speed) % H) + H) % H + live * Math.cos(k * 0.8) * p.fy * (0.4 + p.d);
+    if (p.trem && live){ x += Math.sin(now / 47 + p.ph * 9) * p.trem; y += Math.cos(now / 53 + p.ph * 7) * p.trem; }
+    // shy of the pointer: pushed gently away, then easing back
+    const dx = x + p.ox - mx, dy = y + p.oy - my, r2 = dx * dx + dy * dy, R = 130;
+    if (live && r2 < R * R){ const f = (1 - Math.sqrt(r2) / R) * 3.2 * (0.4 + p.d); const m = Math.sqrt(r2) || 1; p.ox += dx / m * f; p.oy += dy / m * f; }
+    p.ox *= 0.94; p.oy *= 0.94; x += p.ox; y += p.oy;
+    const a = (0.3 + p.d * 0.65) * (0.6 + 0.4 * Math.sin(now / (500 + p.tw * 140) + p.tw));
     g.strokeStyle = g.fillStyle = `rgba(${p.c},${a})`;
     const len = stretch * speed;
     if (Math.abs(len) > 1.2){ g.lineWidth = p.s; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + len); g.stroke(); }
     else { g.beginPath(); g.arc(x, y, p.s, 0, 7); g.fill(); }
   }
-  neb[0].style.transform = `translateY(${-y0 * 0.08}px)`;
-  neb[1].style.transform = `translateY(${-y0 * 0.15}px)`;
+  // a shooting star every few seconds, across the upper half
+  if (live){
+    if (!shoot && now > nextShoot){
+      const fromLeft = Math.random() < .5;
+      shoot = {x: fromLeft ? Math.random() * W * .5 : W * .5 + Math.random() * W * .5, y: Math.random() * H * .45,
+               vx: (fromLeft ? 1 : -1) * (7 + Math.random() * 5), vy: 2.5 + Math.random() * 2.5, life: 0};
+    }
+    if (shoot){
+      shoot.x += shoot.vx; shoot.y += shoot.vy; shoot.life++;
+      const fade = Math.min(1, shoot.life / 8) * Math.max(0, 1 - shoot.life / 70);
+      const grad = g.createLinearGradient(shoot.x, shoot.y, shoot.x - shoot.vx * 14, shoot.y - shoot.vy * 14);
+      grad.addColorStop(0, `rgba(235,248,255,${0.9 * fade})`); grad.addColorStop(1, "rgba(160,220,255,0)");
+      g.strokeStyle = grad; g.lineWidth = 1.8; g.lineCap = "round";
+      g.beginPath(); g.moveTo(shoot.x, shoot.y); g.lineTo(shoot.x - shoot.vx * 14, shoot.y - shoot.vy * 14); g.stroke();
+      if (shoot.life > 70 || shoot.x < -200 || shoot.x > W + 200 || shoot.y > H + 200){ shoot = null; nextShoot = now + 4000 + Math.random() * 7000; }
+    }
+  }
+  neb[0].style.transform = `translate(${live * Math.sin(now / 13000) * 30}px,${-scrollY * 0.08 + live * Math.cos(now / 11000) * 24}px)`;
+  neb[1].style.transform = `translate(${live * Math.cos(now / 15000) * 36}px,${-scrollY * 0.15 + live * Math.sin(now / 12000) * 28}px)`;
 }
 
 function frame(now){
