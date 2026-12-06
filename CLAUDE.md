@@ -18,3 +18,8 @@ history is in git if the content is ever needed. The diet guides at
 
 Vocabulaire illustré (the printed French vocabulary book, once `livre/` and `frequence/livre/`)
 is never published here. Since 2026-12-06 it lives only on the Mac, in `~/projects/vocabulaire-illustre`.
+
+`frequence/audio/fr/` holds an Azure recording of every French word (fr-FR-DeniseNeural, made by
+`frequence/record_audio.py`, listed in `frequence/audio/fr/index.json`). Never delete or rewrite
+these clips, even if Fréquence stops using them: Tuna Tutor (lomem `apps/tunatutor`) may reuse
+them (Petros, 6 December 2026: "Don't lose them. It's important.").

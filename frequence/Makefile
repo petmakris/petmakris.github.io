@@ -3,10 +3,13 @@
 BAND ?= 1
 
 .DEFAULT_GOAL := help
-.PHONY: game build slice clean help
+.PHONY: game record build slice clean help
 
 game:    ## bake the web game -> ../index.html (the GitHub Pages root)
 	python3 build_game.py
+
+record:  ## record every word not yet recorded with Azure -> audio/<lang>/*.mp3
+	python3 record_audio.py
 
 build:   ## render French PDF sheet BAND (default 1) -> out/french_XXXX-YYYY.pdf
 	python3 build_pdf.py --band $(BAND)
