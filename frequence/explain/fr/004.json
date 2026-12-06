@@ -1,0 +1,1304 @@
+[
+ {
+  "rank": 401,
+  "word": "hier",
+  "usage": "The word \"hier\" means \"yesterday\" and is used in everyday contexts. A common gotcha for English speakers is that the letter 'h' is mute, but it is a \"h aspiré\" (though it doesn't prevent elision in some rare cases, for \"hier\" you say \"d'hier\").",
+  "examples": [
+   {
+    "fr": "Hier, je suis allé au cinéma.",
+    "en": "Yesterday, I went to the movies."
+   },
+   {
+    "fr": "Qu'as-tu fait hier ?",
+    "en": "What did you do yesterday?"
+   },
+   {
+    "fr": "Il faisait très beau hier.",
+    "en": "The weather was very nice yesterday."
+   },
+   {
+    "fr": "Je l'ai rencontré hier soir.",
+    "en": "I met him yesterday evening."
+   },
+   {
+    "fr": "Ce n'était pas le cas hier.",
+    "en": "That was not the case yesterday."
+   },
+   {
+    "fr": "J'ai reçu ta lettre d'hier.",
+    "en": "I received your letter from yesterday."
+   }
+  ]
+ },
+ {
+  "rank": 402,
+  "word": "possible",
+  "usage": "The word 'possible' is identical in French and English in spelling and meaning. It is commonly used with 'il est' to express possibility, often followed by 'que' and the subjunctive mood.",
+  "examples": [
+   {
+    "fr": "C'est possible.",
+    "en": "It is possible."
+   },
+   {
+    "fr": "Est-ce possible ?",
+    "en": "Is that possible?"
+   },
+   {
+    "fr": "Le plus tôt possible.",
+    "en": "As soon as possible."
+   },
+   {
+    "fr": "Il est possible qu'il vienne.",
+    "en": "It is possible that he will come."
+   },
+   {
+    "fr": "Faites de votre mieux possible.",
+    "en": "Do your very best possible."
+   },
+   {
+    "fr": "Tout est possible.",
+    "en": "Everything is possible."
+   }
+  ]
+ },
+ {
+  "rank": 403,
+  "word": "jouer",
+  "usage": "The verb 'jouer' means 'to play' and is used for sports, games, and musical instruments. Note that when used with sports or games, it is followed by the preposition 'à' (e.g., jouer au tennis), but with musical instruments, it is followed by 'de' (e.g., jouer du piano).",
+  "examples": [
+   {
+    "fr": "Je joue au football avec mes amis.",
+    "en": "I play soccer with my friends."
+   },
+   {
+    "fr": "Elle joue du piano tous les jours.",
+    "en": "She plays the piano every day."
+   },
+   {
+    "fr": "Les enfants jouent dans le jardin.",
+    "en": "The children are playing in the garden."
+   },
+   {
+    "fr": "Tu veux jouer aux cartes ?",
+    "en": "Do you want to play cards?"
+   },
+   {
+    "fr": "Il joue un rôle important dans l'entreprise.",
+    "en": "He plays an important role in the company."
+   },
+   {
+    "fr": "Nous jouons de la guitare ensemble.",
+    "en": "We play the guitar together."
+   }
+  ]
+ },
+ {
+  "rank": 404,
+  "word": "demander",
+  "usage": "Demander means 'to ask' (for something or a question). Note that it is followed directly by the noun or infinitive without 'to', but uses 'à' before a person when asking them something.",
+  "examples": [
+   {
+    "fr": "Je demande une question.",
+    "en": "I am asking a question."
+   },
+   {
+    "fr": "Il demande de l'aide.",
+    "en": "He is asking for help."
+   },
+   {
+    "fr": "Elle demande à partir.",
+    "en": "She is asking to leave."
+   },
+   {
+    "fr": "Je demande pardon.",
+    "en": "I ask for forgiveness."
+   },
+   {
+    "fr": "Tu demandes ton chemin.",
+    "en": "You are asking for your way."
+   },
+   {
+    "fr": "Nous demandons le prix.",
+    "en": "We are asking for the price."
+   }
+  ]
+ },
+ {
+  "rank": 405,
+  "word": "celui",
+  "usage": "Use \"celui\" (masculine singular) to mean \"the one\" to avoid repeating a noun. It changes form based on gender and number (celle, ceux, celles) and often takes a suffix like -ci or -là.",
+  "examples": [
+   {
+    "fr": "Je préfère ce livre à celui que tu as lu.",
+    "en": "I prefer this book to the one you read."
+   },
+   {
+    "fr": "Quel manteau veux-tu ? Celui-ci ou celui-là ?",
+    "en": "Which coat do you want? This one or that one?"
+   },
+   {
+    "fr": "Mon stylo est rouge, celui de Marie est bleu.",
+    "en": "My pen is red, Marie's (the one of Marie) is blue."
+   },
+   {
+    "fr": "Celui qui arrive en retard paiera le café.",
+    "en": "The one who arrives late will pay for the coffee."
+   },
+   {
+    "fr": "Tu prends quelle voiture ? Celle de gauche.",
+    "en": "Which car are you taking? The one on the left."
+   },
+   {
+    "fr": "Ce problème est plus simple que celui d'hier.",
+    "en": "This problem is simpler than yesterday's (the one from yesterday)."
+   }
+  ]
+ },
+ {
+  "rank": 406,
+  "word": "voulait",
+  "usage": "Voulait is the third-person singular imperfect form of vouloir (to want), used for background wishes or past states. It is a standard, everyday register, but remember it describes an ongoing or repeated desire rather than a sudden decision.",
+  "examples": [
+   {
+    "fr": "Elle voulait un café.",
+    "en": "She wanted a coffee."
+   },
+   {
+    "fr": "Il voulait partir tôt.",
+    "en": "He wanted to leave early."
+   },
+   {
+    "fr": "Mon chat voulait sortir.",
+    "en": "My cat wanted to go out."
+   },
+   {
+    "fr": "Qu'est-ce qu'elle voulait dire ?",
+    "en": "What did she mean to say?"
+   },
+   {
+    "fr": "Il ne voulait pas répondre.",
+    "en": "He didn't want to answer."
+   },
+   {
+    "fr": "Elle voulait apprendre le français.",
+    "en": "She wanted to learn French."
+   }
+  ]
+ },
+ {
+  "rank": 407,
+  "word": "beau",
+  "usage": "Beau means 'handsome' or 'beautiful' and is standard/common in register. Watch out for its irregular masculine singular forms (bel before a vowel sound) and plural form (beaux).",
+  "examples": [
+   {
+    "fr": "Il est très beau.",
+    "en": "He is very handsome."
+   },
+   {
+    "fr": "C'est un beau garçon.",
+    "en": "He is a handsome boy."
+   },
+   {
+    "fr": "C'est un bel homme.",
+    "en": "He is a handsome man."
+   },
+   {
+    "fr": "Regarde ces beaux tableaux.",
+    "en": "Look at these beautiful paintings."
+   },
+   {
+    "fr": "Il fait beau aujourd'hui.",
+    "en": "The weather is nice today."
+   },
+   {
+    "fr": "Quel beau chapeau !",
+    "en": "What a nice hat!"
+   }
+  ]
+ },
+ {
+  "rank": 408,
+  "word": "jeune",
+  "usage": "Jeune means 'young' and can be used as an adjective before a noun or as a noun meaning 'young person'. It is a standard, everyday word with no special register restrictions.",
+  "examples": [
+   {
+    "fr": "Elle est très jeune.",
+    "en": "She is very young."
+   },
+   {
+    "fr": "C'est un jeune homme.",
+    "en": "He is a young man."
+   },
+   {
+    "fr": "Les jeunes aiment cette musique.",
+    "en": "Young people like this music."
+   },
+   {
+    "fr": "Mon jeune frère habite ici.",
+    "en": "My younger brother lives here."
+   },
+   {
+    "fr": "Dans ma jeunesse, j'voyageais.",
+    "en": "In my youth, I used to travel."
+   },
+   {
+    "fr": "Ce vin est encore jeune.",
+    "en": "This wine is still young."
+   }
+  ]
+ },
+ {
+  "rank": 409,
+  "word": "euh",
+  "usage": "The filler word 'euh' is the French equivalent of 'um' or 'uh', used to hesitate or pause while speaking. It is very common in informal and spoken French, but should be avoided in formal writing.",
+  "examples": [
+   {
+    "fr": "Euh, je ne sais pas quoi dire.",
+    "en": "Um, I don't know what to say."
+   },
+   {
+    "fr": "C'est, euh, une excellente idée.",
+    "en": "That's, uh, an excellent idea."
+   },
+   {
+    "fr": "J'ai besoin de, euh, trois minutes.",
+    "en": "I need, um, three minutes."
+   },
+   {
+    "fr": "Euh, tu peux répéter s'il te plaît ?",
+    "en": "Uh, can you repeat please?"
+   },
+   {
+    "fr": "Où est la, euh, clé de la voiture ?",
+    "en": "Where is the, um, car key?"
+   },
+   {
+    "fr": "Il est né en, euh, 1992.",
+    "en": "He was born in, uh, 1992."
+   }
+  ]
+ },
+ {
+  "rank": 410,
+  "word": "dehors",
+  "usage": "Dehors means 'outside' and is used to indicate position or movement to the exterior. It is standard in register, and a common mistake is confusing it with 'à l'extérieur' (which can sound more formal) or forgetting that it does not take 'de' unless followed by a noun phrase as 'en dehors de'.",
+  "examples": [
+   {
+    "fr": "Il fait très froid dehors.",
+    "en": "It is very cold outside."
+   },
+   {
+    "fr": "Les enfants jouent dehors.",
+    "en": "The children are playing outside."
+   },
+   {
+    "fr": "Attendez-moi dehors, s'il vous plaît.",
+    "en": "Wait for me outside, please."
+   },
+   {
+    "fr": "Le chat veut aller dehors.",
+    "en": "The cat wants to go outside."
+   },
+   {
+    "fr": "Restez dehors pendant que j'ouvre.",
+    "en": "Stay outside while I open up."
+   },
+   {
+    "fr": "Regarde ce qui se passe dehors.",
+    "en": "Look at what is happening outside."
+   }
+  ]
+ },
+ {
+  "rank": 411,
+  "word": "docteur",
+  "usage": "Docteur refers to a medical doctor and is also a common polite title when addressing physicians. Note that 'médecin' is the general profession, while 'docteur' is the specific title used for the practitioner.",
+  "examples": [
+   {
+    "fr": "Le docteur m'a examiné ce matin.",
+    "en": "The doctor examined me this morning."
+   },
+   {
+    "fr": "Je dois prendre rendez-vous chez le docteur.",
+    "en": "I need to make an appointment with the doctor."
+   },
+   {
+    "fr": "Bonjour, docteur.",
+    "en": "Hello, doctor."
+   },
+   {
+    "fr": "Le docteur a prescrit des médicaments.",
+    "en": "The doctor prescribed some medication."
+   },
+   {
+    "fr": "Elle veut devenir docteur.",
+    "en": "She wants to become a doctor."
+   },
+   {
+    "fr": "Le docteur est en retard aujourd'hui.",
+    "en": "The doctor is running late today."
+   }
+  ]
+ },
+ {
+  "rank": 412,
+  "word": "confiance",
+  "usage": "Confiance means trust or confidence and is feminine. A common false friend is 'avoir confiance', which means to trust, whereas 'être confiant' means to be confident.",
+  "examples": [
+   {
+    "fr": "J'ai confiance en toi.",
+    "en": "I trust you."
+   },
+   {
+    "fr": "La confiance se gagne lentement.",
+    "en": "Trust is earned slowly."
+   },
+   {
+    "fr": "Il a perdu confiance en son équipe.",
+    "en": "He lost confidence in his team."
+   },
+   {
+    "fr": "C'est une question de confiance.",
+    "en": "It is a matter of trust."
+   },
+   {
+    "fr": "Elle agit avec beaucoup de confiance.",
+    "en": "She acts with a lot of confidence."
+   },
+   {
+    "fr": "Vous pouvez avoir total confiance en lui.",
+    "en": "You can have total trust in him."
+   }
+  ]
+ },
+ {
+  "rank": 413,
+  "word": "appeler",
+  "usage": "Appeler means 'to call' and is used for phone calls, shouting out, or naming someone. A key reflexive gotcha is 's'appeler', which means 'to be named' or 'to call oneself'.",
+  "examples": [
+   {
+    "fr": "Je vais t'appeler ce soir.",
+    "en": "I will call you tonight."
+   },
+   {
+    "fr": "Comment vous appelez-vous ?",
+    "en": "What is your name? (formal)"
+   },
+   {
+    "fr": "Il appelle son chat.",
+    "en": "He is calling his cat."
+   },
+   {
+    "fr": "On m'appelle Paul.",
+    "en": "They call me Paul."
+   },
+   {
+    "fr": "Elle a appelé la police.",
+    "en": "She called the police."
+   },
+   {
+    "fr": "N'oublie pas d'appeler ta mère.",
+    "en": "Don't forget to call your mother."
+   }
+  ]
+ },
+ {
+  "rank": 414,
+  "word": "années",
+  "usage": "The noun 'années' means 'years' and is feminine. Note that French often uses 'ans' for age and duration, but 'années' emphasizes the passage of time or duration as a whole.",
+  "examples": [
+   {
+    "fr": "J'ai passé deux années à Paris.",
+    "en": "I spent two years in Paris."
+   },
+   {
+    "fr": "Les années passent vite.",
+    "en": "The years go by quickly."
+   },
+   {
+    "fr": "Elle a étudié pendant trois années.",
+    "en": "She studied for three years."
+   },
+   {
+    "fr": "C'était les meilleures années de ma vie.",
+    "en": "These were the best years of my life."
+   },
+   {
+    "fr": "Au fil des années, il a changé.",
+    "en": "Over the years, he has changed."
+   },
+   {
+    "fr": "Ces dernières années ont été difficiles.",
+    "en": "These past few years have been difficult."
+   }
+  ]
+ },
+ {
+  "rank": 415,
+  "word": "vérité",
+  "usage": "Verite means truth and is a feminine noun. It is commonly used in general conversation as well as idioms like 'a vrai dire' (to tell the truth).",
+  "examples": [
+   {
+    "fr": "C'est la pure verite.",
+    "en": "It is the absolute truth."
+   },
+   {
+    "fr": "Il a dit la verite.",
+    "en": "He told the truth."
+   },
+   {
+    "fr": "La verite blesse parfois.",
+    "en": "The truth hurts sometimes."
+   },
+   {
+    "fr": "Je cherche la verite.",
+    "en": "I am looking for the truth."
+   },
+   {
+    "fr": "Chacun a sa verite.",
+    "en": "Everyone has their own truth."
+   },
+   {
+    "fr": "La verite finit toujours par se savoir.",
+    "en": "The truth always comes out in the end."
+   }
+  ]
+ },
+ {
+  "rank": 416,
+  "word": "école",
+  "usage": "Ecole refers to a school and is a feminine noun (l'école). Note that unlike in English, it is generally not capitalized when referring to specific institutions unless it is part of a proper title.",
+  "examples": [
+   {
+    "fr": "Je vais à l'école.",
+    "en": "I am going to school."
+   },
+   {
+    "fr": "Les enfants sont à l'école.",
+    "en": "The children are at school."
+   },
+   {
+    "fr": "Cette école est très ancienne.",
+    "en": "This school is very old."
+   },
+   {
+    "fr": "Elle travaille dans une école.",
+    "en": "She works in a school."
+   },
+   {
+    "fr": "L'école commence en septembre.",
+    "en": "School starts in September."
+   },
+   {
+    "fr": "Il a raté l'école aujourd'hui.",
+    "en": "He missed school today."
+   }
+  ]
+ },
+ {
+  "rank": 417,
+  "word": "chef",
+  "usage": "Chef means boss, leader, or chief in a professional or casual context, and also refers to a head cook in a kitchen. Be careful not to confuse it with 'chef de cuisine', which specifically means executive chef.",
+  "examples": [
+   {
+    "fr": "Il est le chef de l'entreprise.",
+    "en": "He is the boss of the company."
+   },
+   {
+    "fr": "Mon chef est en réunion.",
+    "en": "My boss is in a meeting."
+   },
+   {
+    "fr": "Le chef cuisinier prépare le plat du jour.",
+    "en": "The head chef is preparing the dish of the day."
+   },
+   {
+    "fr": "C'est le chef de projet.",
+    "en": "He is the project manager."
+   },
+   {
+    "fr": "Qui est le chef ici ?",
+    "en": "Who is in charge here?"
+   },
+   {
+    "fr": "Le chef d'orchestre lève sa baguette.",
+    "en": "The conductor raises his baton."
+   }
+  ]
+ },
+ {
+  "rank": 418,
+  "word": "femmes",
+  "usage": "Femmes is the plural noun for 'women' in French. It is a standard, everyday term, and the 'mm' is pronounced with a nasal/open sound while the final 's' is silent unless followed by a vowel for liaison.",
+  "examples": [
+   {
+    "fr": "Les femmes travaillent ici.",
+    "en": "The women work here."
+   },
+   {
+    "fr": "Ces femmes sont très gentilles.",
+    "en": "These women are very nice."
+   },
+   {
+    "fr": "Il y a beaucoup de femmes.",
+    "en": "There are a lot of women."
+   },
+   {
+    "fr": "Toutes les femmes écoutaient.",
+    "en": "All the women were listening."
+   },
+   {
+    "fr": "Je connais ces femmes.",
+    "en": "I know these women."
+   },
+   {
+    "fr": "Les femmes ont le droit de vote.",
+    "en": "Women have the right to vote."
+   }
+  ]
+ },
+ {
+  "rank": 419,
+  "word": "propos",
+  "usage": "The noun 'propos' means remarks, words, or statements, and is often used in formal or literary contexts (though common in everyday speech). A major gotcha is that it is almost always used in the plural ('les propos') even when translating a single remark.",
+  "examples": [
+   {
+    "fr": "Ses propos ont choqué tout le monde.",
+    "en": "His remarks shocked everyone."
+   },
+   {
+    "fr": "Je retire mes propos.",
+    "en": "I take back what I said."
+   },
+   {
+    "fr": "Il a tenu des propos racistes.",
+    "en": "He made racist statements."
+   },
+   {
+    "fr": "À propos, comment vas-tu ?",
+    "en": "By the way, how are you?"
+   },
+   {
+    "fr": "Vos propos sont déplacés.",
+    "en": "Your remarks are out of line."
+   },
+   {
+    "fr": "Pour en revenir à nos propos...",
+    "en": "To get back to what we were saying..."
+   }
+  ]
+ },
+ {
+  "rank": 420,
+  "word": "semaine",
+  "usage": "The noun 'semaine' means 'week' and is feminine. It is commonly used in everyday conversation to refer to a seven-day period or a standard workweek.",
+  "examples": [
+   {
+    "fr": "Cette semaine, je suis très occupé.",
+    "en": "This week, I am very busy."
+   },
+   {
+    "fr": "Le projet sera terminé d'ici la fin de la semaine.",
+    "en": "The project will be finished by the end of the week."
+   },
+   {
+    "fr": "Nous partons en vacances la semaine prochaine.",
+    "en": "We are going on vacation next week."
+   },
+   {
+    "fr": "Elle travaille cinq jours par semaine.",
+    "en": "She works five days a week."
+   },
+   {
+    "fr": "Je l'ai vu il y a une semaine.",
+    "en": "I saw him a week ago."
+   },
+   {
+    "fr": "Passez une bonne semaine !",
+    "en": "Have a good week!"
+   }
+  ]
+ },
+ {
+  "rank": 421,
+  "word": "vivre",
+  "usage": "Vivre means 'to live' and is used in both literal and figurative contexts. A common gotcha is confusing it with 'habiter', which specifically means to reside somewhere.",
+  "examples": [
+   {
+    "fr": "Je vis à Paris.",
+    "en": "I live in Paris."
+   },
+   {
+    "fr": "Elle sait vivre.",
+    "en": "She knows how to enjoy life."
+   },
+   {
+    "fr": "Ils vivent d'amour et d'eau fraîche.",
+    "en": "They live on love and fresh water."
+   },
+   {
+    "fr": "Comment vivez-vous cette situation ?",
+    "en": "How are you experiencing this situation?"
+   },
+   {
+    "fr": "Il faut vivre avec son temps.",
+    "en": "You have to keep up with the times."
+   },
+   {
+    "fr": "Vivre heureux, vivons cachés.",
+    "en": "To live happily, let's live hidden."
+   }
+  ]
+ },
+ {
+  "rank": 422,
+  "word": "regardez",
+  "usage": "Regardez is the formal or plural imperative form of regarder (to look at). It is used to command someone respectfully or address a group.",
+  "examples": [
+   {
+    "fr": "Regardez ce tableau !",
+    "en": "Look at this painting!"
+   },
+   {
+    "fr": "Regardez par la fenêtre.",
+    "en": "Look out the window."
+   },
+   {
+    "fr": "Regardez-moi, s'il vous plaît.",
+    "en": "Look at me, please."
+   },
+   {
+    "fr": "Regardez bien les instructions.",
+    "en": "Look closely at the instructions."
+   },
+   {
+    "fr": "Ne regardez pas en bas.",
+    "en": "Do not look down."
+   },
+   {
+    "fr": "Regardez comme c'est beau.",
+    "en": "Look how beautiful it is."
+   }
+  ]
+ },
+ {
+  "rank": 423,
+  "word": "feu",
+  "usage": "Feu translates to 'fire' and is used in both literal and figurative contexts. Note that it is masculine (le feu) and can also mean a traffic light (feu tricolore).",
+  "examples": [
+   {
+    "fr": "Le feu brûle dans la cheminée.",
+    "en": "The fire is burning in the fireplace."
+   },
+   {
+    "fr": "Attention au feu !",
+    "en": "Watch out for the fire!"
+   },
+   {
+    "fr": "Arrête-toi au feu rouge.",
+    "en": "Stop at the red light."
+   },
+   {
+    "fr": "Les pompiers éteignent le feu.",
+    "en": "The firefighters are putting out the fire."
+   },
+   {
+    "fr": "Elle a le feu vert pour son projet.",
+    "en": "She has the green light for her project."
+   },
+   {
+    "fr": "Il y a de la fumée sans feu ici.",
+    "en": "There is smoke without fire here."
+   }
+  ]
+ },
+ {
+  "rank": 424,
+  "word": "journée",
+  "usage": "Use 'journée' to talk about the duration of a day, often implying the passage of time or the quality of the experience. It is a feminine noun, distinct from the masculine 'jour' which refers to a specific calendar day.",
+  "examples": [
+   {
+    "fr": "Passez une bonne journée !",
+    "en": "Have a good day!"
+   },
+   {
+    "fr": "J'ai travaillé toute la journée.",
+    "en": "I worked all day."
+   },
+   {
+    "fr": "Quelle belle journée !",
+    "en": "What a beautiful day!"
+   },
+   {
+    "fr": "La journée a été longue.",
+    "en": "The day was long."
+   },
+   {
+    "fr": "À la fin de la journée, tout ira bien.",
+    "en": "At the end of the day, everything will be fine."
+   },
+   {
+    "fr": "Il pleut toute la journée.",
+    "en": "It is raining all day."
+   }
+  ]
+ },
+ {
+  "rank": 425,
+  "word": "madame",
+  "usage": "Used to address a woman politely, equivalent to 'madam' or 'Mrs.' in English. It is a formal term used in customer service and everyday interactions, and it must be capitalized when abbreviated as 'Mme'.",
+  "examples": [
+   {
+    "fr": "Bonjour, madame.",
+    "en": "Hello, madam."
+   },
+   {
+    "fr": "Madame, vous avez oublié votre sac.",
+    "en": "Madam, you forgot your bag."
+   },
+   {
+    "fr": "Je voudrais parler à madame Dupont.",
+    "en": "I would like to speak to Mrs. Dupont."
+   },
+   {
+    "fr": "Puis-je vous aider, madame ?",
+    "en": "Can I help you, madam?"
+   },
+   {
+    "fr": "Merci, madame.",
+    "en": "Thank you, madam."
+   },
+   {
+    "fr": "C'est la place de madame.",
+    "en": "This is the madam's seat."
+   }
+  ]
+ },
+ {
+  "rank": 426,
+  "word": "hey",
+  "usage": "Hé is an informal greeting used to attract attention or express surprise, similar to 'hey' in English. It is strictly for casual contexts with friends or family.",
+  "examples": [
+   {
+    "fr": "Hé, regarde ça !",
+    "en": "Hey, look at that!"
+   },
+   {
+    "fr": "Hé, comment ça va ?",
+    "en": "Hey, how is it going?"
+   },
+   {
+    "fr": "Hé ! Ne fais pas ça.",
+    "en": "Hey! Don't do that."
+   },
+   {
+    "fr": "Hé, tu viens ?",
+    "en": "Hey, are you coming?"
+   },
+   {
+    "fr": "Hé, c'est mon tour !",
+    "en": "Hey, it's my turn!"
+   },
+   {
+    "fr": "Hé oui, c'est la vie.",
+    "en": "Hey yes, that's life."
+   }
+  ]
+ },
+ {
+  "rank": 427,
+  "word": "téléphone",
+  "usage": "The noun \"téléphone\" refers to a telephone. It is standard register, commonly shortened to \"télé\" in casual spoken French.",
+  "examples": [
+   {
+    "fr": "Où est mon téléphone ?",
+    "en": "Where is my telephone?"
+   },
+   {
+    "fr": "Son téléphone a sonné pendant la réunion.",
+    "en": "His phone rang during the meeting."
+   },
+   {
+    "fr": "Je réponds au téléphone.",
+    "en": "I am answering the phone."
+   },
+   {
+    "fr": "Tu as mon numéro de téléphone ?",
+    "en": "Do you have my phone number?"
+   },
+   {
+    "fr": "Il est collé à son téléphone toute la journée.",
+    "en": "He is glued to his phone all day."
+   },
+   {
+    "fr": "Mon téléphone n'a plus de batterie.",
+    "en": "My phone has no battery left."
+   }
+  ]
+ },
+ {
+  "rank": 428,
+  "word": "près",
+  "usage": "Près means \"near\" and is usually followed by the preposition \"de\" (près de). Watch out for contractions like \"près de + le\" becoming \"près du\".",
+  "examples": [
+   {
+    "fr": "J'habite près de la gare.",
+    "en": "I live near the station."
+   },
+   {
+    "fr": "Le chat est près du feu.",
+    "en": "The cat is near the fire."
+   },
+   {
+    "fr": "Il est près de midi.",
+    "en": "It is close to noon."
+   },
+   {
+    "fr": "Restez près de moi.",
+    "en": "Stay close to me."
+   },
+   {
+    "fr": "Le magasin est tout près.",
+    "en": "The store is very close."
+   },
+   {
+    "fr": "Nous y sommes presque.",
+    "en": "We are almost there."
+   }
+  ]
+ },
+ {
+  "rank": 429,
+  "word": "affaires",
+  "usage": "The noun 'affaires' is most commonly translated as 'business' or 'affairs', but in everyday spoken French, it is also frequently used to mean 'belongings' or 'stuff'. It is a plural-only noun in these contexts.",
+  "examples": [
+   {
+    "fr": "Je vais à Paris pour les affaires.",
+    "en": "I am going to Paris for business."
+   },
+   {
+    "fr": "Il gère ses affaires avec beaucoup de succès.",
+    "en": "He manages his business very successfully."
+   },
+   {
+    "fr": "Où est-ce que j'ai mis mes affaires ?",
+    "en": "Where did I put my belongings?"
+   },
+   {
+    "fr": "Ramasse tes affaires, s'il te plaît.",
+    "en": "Pick up your stuff, please."
+   },
+   {
+    "fr": "Ce n'est pas tes affaires.",
+    "en": "It's none of your business."
+   },
+   {
+    "fr": "Nous devons faire de bonnes affaires pendant les soldes.",
+    "en": "We need to find good deals during the sales."
+   }
+  ]
+ },
+ {
+  "rank": 430,
+  "word": "meilleur",
+  "usage": "Meilleur is an adjective meaning 'best' and must agree in gender and number with the noun it modifies. Be careful not to confuse it with the adverb 'mieux' (better/best).",
+  "examples": [
+   {
+    "fr": "C'est le meilleur restaurant de la ville.",
+    "en": "It is the best restaurant in town."
+   },
+   {
+    "fr": "C'est ma meilleure amie.",
+    "en": "She is my best friend."
+   },
+   {
+    "fr": "Quel est le meilleur moment pour partir ?",
+    "en": "What is the best time to leave?"
+   },
+   {
+    "fr": "Ce vin est meilleur que l'autre.",
+    "en": "This wine is better than the other one."
+   },
+   {
+    "fr": "Tu as fait de ton mieux.",
+    "en": "You did your best."
+   },
+   {
+    "fr": "C'est le meilleur film que j'ai vu.",
+    "en": "It's the best movie I have seen."
+   }
+  ]
+ },
+ {
+  "rank": 431,
+  "word": "devez",
+  "usage": "\"Devez\" is the second-person plural (vous) present form of the verb \"devoir\", meaning \"must\" or \"have to\". It is used in standard register for obligations or strong recommendations addressed to a group or a formal individual.",
+  "examples": [
+   {
+    "fr": "Vous devez partir maintenant.",
+    "en": "You must leave now."
+   },
+   {
+    "fr": "Qu'est-ce que nous devons faire ?",
+    "en": "What do we have to do?"
+   },
+   {
+    "fr": "Vous devez signer ce document ici.",
+    "en": "You must sign this document here."
+   },
+   {
+    "fr": "Est-ce que je dois porter un costume ?",
+    "en": "Do I have to wear a suit?"
+   },
+   {
+    "fr": "Vous ne devez pas oublier vos clés.",
+    "en": "You must not forget your keys."
+   },
+   {
+    "fr": "Elles doivent arriver en retard.",
+    "en": "They must be arriving late."
+   }
+  ]
+ },
+ {
+  "rank": 432,
+  "word": "dessus",
+  "usage": "Dessus means \"on top\" or \"above\" and is commonly used as an adverb. Be careful not to confuse it with the preposition \"sur\" (on).",
+  "examples": [
+   {
+    "fr": "Le livre est sur la table, pose ton stylo dessus.",
+    "en": "The book is on the table, put your pen on top of it."
+   },
+   {
+    "fr": "Regarde là-haut, c'est écrit dessus.",
+    "en": "Look up there, it's written on it."
+   },
+   {
+    "fr": "Il a mis son manteau par-dessus.",
+    "en": "He put his coat over it."
+   },
+   {
+    "fr": "La boîte est jolie, mais qu'y a-t-il dedans et dessus ?",
+    "en": "The box is pretty, but what is inside and on top?"
+   },
+   {
+    "fr": "Je n'ai pas envie de repasser par-dessus cette vieille querelle.",
+    "en": "I don't want to dwell on that old argument again."
+   },
+   {
+    "fr": "Mets la nappe blanche par-dessus.",
+    "en": "Put the white tablecloth on top."
+   }
+  ]
+ },
+ {
+  "rank": 433,
+  "word": "mains",
+  "usage": "Mains is the plural feminine noun for 'hands' in French. It is common and standard, but be careful with the silent 's' and liaison rules depending on the following word.",
+  "examples": [
+   {
+    "fr": "Lève les mains !",
+    "en": "Put your hands up!"
+   },
+   {
+    "fr": "J'ai froid aux mains.",
+    "en": "My hands are cold."
+   },
+   {
+    "fr": "Lave-toi les mains.",
+    "en": "Wash your hands."
+   },
+   {
+    "fr": "Il a les mains pleines.",
+    "en": "His hands are full."
+   },
+   {
+    "fr": "Elle porte des gants pour avoir chaud aux mains.",
+    "en": "She wears gloves to keep her hands warm."
+   },
+   {
+    "fr": "Donne-moi ta main, ou plutôt tes deux mains.",
+    "en": "Give me your hand, or rather both your hands."
+   }
+  ]
+ },
+ {
+  "rank": 434,
+  "word": "penses",
+  "usage": "Penses is the second-person singular (tu) form of the verb penser, meaning to think. It is common in everyday, informal conversation, but watch out for spelling differences in other forms like il pense or nous pensons.",
+  "examples": [
+   {
+    "fr": "Tu penses à quoi ?",
+    "en": "What are you thinking about?"
+   },
+   {
+    "fr": "Je sais que tu penses à moi.",
+    "en": "I know you are thinking of me."
+   },
+   {
+    "fr": "Qu'est-ce que tu penses de ce film ?",
+    "en": "What do you think of this movie?"
+   },
+   {
+    "fr": "Tu penses venir demain ?",
+    "en": "Do you think you'll come tomorrow?"
+   },
+   {
+    "fr": "Tu penses trop.",
+    "en": "You are thinking too much."
+   },
+   {
+    "fr": "Penses-y bien.",
+    "en": "Think it over carefully."
+   }
+  ]
+ },
+ {
+  "rank": 435,
+  "word": "prie",
+  "usage": "Prie is the first and third-person singular present form of prier (to pray or to beg/ask). It is standard register, often found in fixed expressions like 'je vous en prie' (you're welcome/please).",
+  "examples": [
+   {
+    "fr": "Je prie tous les soirs.",
+    "en": "I pray every evening."
+   },
+   {
+    "fr": "Je vous en prie.",
+    "en": "You're welcome."
+   },
+   {
+    "fr": "Il prie pour la paix.",
+    "en": "He prays for peace."
+   },
+   {
+    "fr": "Je t'prie de m'écouter.",
+    "en": "I beg you to listen to me."
+   },
+   {
+    "fr": "Elle prie avant de manger.",
+    "en": "She prays before eating."
+   },
+   {
+    "fr": "Dieu entend qui le prie.",
+    "en": "God hears those who pray to Him."
+   }
+  ]
+ },
+ {
+  "rank": 436,
+  "word": "équipe",
+  "usage": "The word \"équipe\" means \"team\" and is a feminine noun (une équipe). It is used in both everyday conversation and professional contexts to describe a group working together.",
+  "examples": [
+   {
+    "fr": "Notre équipe a gagné le match.",
+    "en": "Our team won the match."
+   },
+   {
+    "fr": "Je travaille avec une super équipe.",
+    "en": "I work with a great team."
+   },
+   {
+    "fr": "L'équipe de marketing prépare un nouveau projet.",
+    "en": "The marketing team is preparing a new project."
+   },
+   {
+    "fr": "Elle est la capitaine de l'équipe.",
+    "en": "She is the team captain."
+   },
+   {
+    "fr": "Nous avons besoin de toute l'équipe.",
+    "en": "We need the whole team."
+   },
+   {
+    "fr": "C'est un travail d'équipe.",
+    "en": "It is teamwork."
+   }
+  ]
+ },
+ {
+  "rank": 437,
+  "word": "grande",
+  "usage": "Grande is the feminine singular form of the adjective grand (big/tall), used with feminine nouns. Note that in French, common descriptive adjectives like grand generally come before the noun they modify.",
+  "examples": [
+   {
+    "fr": "C'est une grande maison.",
+    "en": "It is a big house."
+   },
+   {
+    "fr": "Elle est très grande pour son âge.",
+    "en": "She is very tall for her age."
+   },
+   {
+    "fr": "C'est une grande ville.",
+    "en": "It is a big city."
+   },
+   {
+    "fr": "J'ai une grande nouvelle à vous dire.",
+    "en": "I have great news to tell you."
+   },
+   {
+    "fr": "C'est une grande artiste.",
+    "en": "She is a great artist."
+   },
+   {
+    "fr": "Il fait une grande sieste.",
+    "en": "He is taking a long nap."
+   }
+  ]
+ },
+ {
+  "rank": 438,
+  "word": "manger",
+  "usage": "Manger means 'to eat' in French and is a regular -er verb used in everyday conversation. Note that it takes a direct object without any preposition (e.g., 'manger une pomme').",
+  "examples": [
+   {
+    "fr": "Je veux manger une pomme.",
+    "en": "I want to eat an apple."
+   },
+   {
+    "fr": "Nous mangeons à midi.",
+    "en": "We eat at noon."
+   },
+   {
+    "fr": "Tu as mangé toute la pizza ?",
+    "en": "Did you eat the whole pizza?"
+   },
+   {
+    "fr": "Les enfants mangent du chocolat.",
+    "en": "The children are eating chocolate."
+   },
+   {
+    "fr": "Qu'est-ce qu'on mange ce soir ?",
+    "en": "What are we eating tonight?"
+   },
+   {
+    "fr": "Il ne faut pas manger trop de sucre.",
+    "en": "You shouldn't eat too much sugar."
+   }
+  ]
+ },
+ {
+  "rank": 439,
+  "word": "arriver",
+  "usage": "Arriver primarily means \"to arrive,\" but it is also commonly used in the idiom \"il arrive\" to mean \"it happens.\" A major gotcha for English speakers is that it takes the auxiliary verb être in compound tenses, not avoir.",
+  "examples": [
+   {
+    "fr": "Je suis arrivé à l'aéroport à midi.",
+    "en": "I arrived at the airport at noon."
+   },
+   {
+    "fr": "Le train arrive dans cinq minutes.",
+    "en": "The train is arriving in five minutes."
+   },
+   {
+    "fr": "Qu'est-ce qui t'arrive ?",
+    "en": "What's wrong with you? / What's happening to you?"
+   },
+   {
+    "fr": "Il arrive souvent en retard.",
+    "en": "He often arrives late."
+   },
+   {
+    "fr": "Ça arrive à tout le monde.",
+    "en": "It happens to everyone."
+   },
+   {
+    "fr": "Nous sommes bien arrivés.",
+    "en": "We arrived safely."
+   }
+  ]
+ },
+ {
+  "rank": 440,
+  "word": "dur",
+  "usage": "Dur means hard in the physical sense, but it can also mean difficult or harsh. Note that when describing meat, the correct word is usually 'ferme' or 'resistant' rather than 'dur', which often implies tough to chew.",
+  "examples": [
+   {
+    "fr": "Ce travail est très dur.",
+    "en": "This work is very hard."
+   },
+   {
+    "fr": "La pierre est dure.",
+    "en": "The stone is hard."
+   },
+   {
+    "fr": "C'est un exercice dur.",
+    "en": "It is a difficult exercise."
+   },
+   {
+    "fr": "La vie est dure parfois.",
+    "en": "Life is hard sometimes."
+   },
+   {
+    "fr": "Ne soyez pas si dur avec lui.",
+    "en": "Don't be so hard on him."
+   },
+   {
+    "fr": "Le pain est devenu dur.",
+    "en": "The bread has become hard."
+   }
+  ]
+ },
+ {
+  "rank": 441,
+  "word": "guerre",
+  "usage": "Guerre translates to 'war' and is a feminine noun (la guerre). It is used in both literal military contexts and figuratively, such as in idioms like 'la guerre froide' (the Cold War) or 'faire la guerre' (to wage war).",
+  "examples": [
+   {
+    "fr": "La guerre a causé de grandes souffrances.",
+    "en": "The war caused great suffering."
+   },
+   {
+    "fr": "Ils veulent la paix, pas la guerre.",
+    "en": "They want peace, not war."
+   },
+   {
+    "fr": "La guerre froide a divisé le monde.",
+    "en": "The Cold War divided the world."
+   },
+   {
+    "fr": "C'est la guerre des prix entre les supermarchés.",
+    "en": "It's a price war between the supermarkets."
+   },
+   {
+    "fr": "Il ne faut jamais déclarer la guerre sans réfléchir.",
+    "en": "You should never declare war without thinking."
+   },
+   {
+    "fr": "Le pays est en état de guerre.",
+    "en": "The country is in a state of war."
+   }
+  ]
+ },
+ {
+  "rank": 442,
+  "word": "ait",
+  "usage": "\"Ait\" is the third-person singular present subjunctive form of the verb \"avoir\" (to have). It is used primarily in subordinate clauses after expressions of doubt, emotion, or necessity, and belongs to a formal register.",
+  "examples": [
+   {
+    "fr": "Il faut qu'il ait du courage.",
+    "en": "He must have courage."
+   },
+   {
+    "fr": "Je doute qu'elle ait raison.",
+    "en": "I doubt that she is right."
+   },
+   {
+    "fr": "Bien qu'il ait des doutes, il accepte.",
+    "en": "Although he has doubts, he accepts."
+   },
+   {
+    "fr": "Je cherche un livre qui ait de belles images.",
+    "en": "I am looking for a book that has nice pictures."
+   },
+   {
+    "fr": "Il est dommage qu'il n'ait pas le temps.",
+    "en": "It is a pity that he does not have the time."
+   },
+   {
+    "fr": "Pourvu qu'il ait beau demain !",
+    "en": "Let's hope the weather is nice tomorrow!"
+   }
+  ]
+ }
+]

@@ -1,0 +1,50 @@
+{
+ "language": "fr",
+ "count": 442,
+ "words": 10000,
+ "files": "000.json … 099.json, 100 words each by rank",
+ "model": "gemini-flash-lite-latest",
+ "model_versions": [
+  "gemini-3.5-flash-lite"
+ ],
+ "prompt": "You are a concise French tutor helping an English speaker. For the French word \"{w}\" (English: {t}), write a short usage note (1-2 sentences covering meaning, register, and any gotchas) and 6 short, natural example sentences. Return JSON.",
+ "generation_config": {
+  "temperature": 0.4,
+  "maxOutputTokens": 1200,
+  "responseMimeType": "application/json",
+  "responseSchema": {
+   "type": "object",
+   "properties": {
+    "usage": {
+     "type": "string"
+    },
+    "examples": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "fr": {
+        "type": "string"
+       },
+       "en": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "fr",
+       "en"
+      ]
+     }
+    }
+   },
+   "required": [
+    "usage",
+    "examples"
+   ]
+  }
+ },
+ "date": "2026-12-06",
+ "made_by": "frequence/make_explanations.py",
+ "source": "frequence/data/translations.txt",
+ "note": "Made with gemini-flash-lite-latest, the model the page itself calls. gemini-flash-latest (gemini-3.8-flash) was asked first but answered 503 'high demand' or took 80-220 s per word. The Gemini Batch API was refused for this key (400 'Precondition check failed'). The key is on Google's free tier: 500 requests a day, so the words were made over several days."
+}

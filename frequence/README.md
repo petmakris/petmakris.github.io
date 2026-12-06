@@ -40,7 +40,26 @@ build_number.json       monotonic build counter + content hash (committed; don't
 data/translations*.txt  `word = english` per line, frequency-ordered (fr/es/el/it)
 record_audio.py         records each French word with Azure -> audio/fr/<name>.mp3
 audio/fr/               one mp3 per French word (10,000 clips, committed)
+make_explanations.py    stores a Gemini explanation of each French word -> explain/fr/
 ```
+
+## Stored explanations
+
+`make_explanations.py` stores, once, what the page's 💬 Explain shows for every French word: a
+usage note and 6 example sentences with English, made by Gemini with the page's prompt and schema.
+
+```sh
+python3 make_explanations.py               # make every missing word (resumable)
+python3 make_explanations.py --redo 12 345 # make these ranks again
+```
+
+They go to `explain/fr/000.json` … `099.json`, 100 words per file by rank (file N holds ranks
+N*100+1 to N*100+100), each a JSON array of `{rank, word, usage, examples: [{fr, en}]}`.
+`explain/fr/index.json` records the model, prompt, date and count. Each answer is checked
+(6 examples, each with fr and en, the word in most of them) and redone up to 3 times.
+Requests go one at a time, at most one a second; a daily-quota stop exits with code 3, and a
+rerun carries on. The key is `@secrets read gemini-api` (or `$GEMINI_API_KEY`).
+Keep these files: Tuna Tutor may reuse them.
 
 ## French PDF reference
 

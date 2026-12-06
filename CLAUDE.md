@@ -23,3 +23,6 @@ is never published here. Since 2026-12-06 it lives only on the Mac, in `~/projec
 `frequence/record_audio.py`, listed in `frequence/audio/fr/index.json`). Never delete or rewrite
 these clips, even if Fréquence stops using them: Tuna Tutor (lomem `apps/tunatutor`) may reuse
 them (Petros, 6 December 2026: "Don't lose them. It's important.").
+`frequence/explain/fr/` holds a stored explanation of every French word (usage note and 6 examples,
+made once with Gemini by `frequence/make_explanations.py`, described in `frequence/explain/fr/index.json`).
+They are kept the same way: never delete or rewrite them, Tuna Tutor may reuse them.
