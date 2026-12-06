@@ -15,3 +15,6 @@ branch pending a PR.
 moved into the Mealy app in the `lomem` monorepo. Do not resurrect it — its
 history is in git if the content is ever needed. The diet guides at
 `dieting/el/` and `dieting/fr/` were deleted on 2026-12-06 for the same reason.)
+
+Vocabulaire illustré (the printed French vocabulary book, once `livre/` and `frequence/livre/`)
+is never published here. Since 2026-12-06 it lives only on the Mac, in `~/projects/vocabulaire-illustre`.
