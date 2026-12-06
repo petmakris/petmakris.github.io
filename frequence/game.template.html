@@ -346,6 +346,36 @@
     font-size: 13px; padding: 0; font-family: inherit;
   }
   .cl-link:hover { text-decoration: underline; }
+  /* 🎯 Test: checks the words you retired */
+  #test-btn { font-size: 14px; font-weight: 600; color: var(--ink); }
+  #test-btn[hidden], .testbar[hidden] { display: none; }
+  .testbar { flex: none; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;
+    padding: 12px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--accent); box-shadow: var(--bd-shadow); }
+  .testbar .msg { flex: 1 1 260px; font-size: 14.5px; color: var(--ink); line-height: 1.4; }
+  .q-count { color: var(--en); font-size: 13px; font-weight: 600; margin: 0 28px 10px 0; }
+  .q-bar { height: 4px; border-radius: 2px; background: var(--line); margin: 0 28px 18px 0; overflow: hidden; }
+  .q-bar i { display: block; height: 100%; background: var(--accent); transition: width .25s ease; }
+  .q-word { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 6px 0 4px; }
+  .q-word .w { font-size: 40px; font-weight: 800; color: var(--fr); }
+  .q-ask { text-align: center; color: var(--en); font-size: 14px; margin-bottom: 18px; }
+  .q-opts { display: flex; flex-direction: column; gap: 8px; }
+  .q-opt { display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 14px; border-radius: 11px; cursor: pointer;
+    background: var(--field); border: 1px solid var(--line); color: var(--ink); font-size: 16px; text-align: left; font-family: inherit; }
+  .q-opt:hover:not(:disabled) { border-color: var(--accent); }
+  .q-opt .n { width: 22px; height: 22px; border-radius: 6px; flex: none; display: grid; place-items: center;
+    font-size: 12px; font-weight: 700; color: var(--en); border: 1px solid var(--line); }
+  .q-opt:disabled { cursor: default; }
+  .q-opt.right { border-color: #2e9d5b; background: color-mix(in srgb, #2e9d5b 18%, var(--field)); }
+  .q-opt.wrong { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 16%, var(--field)); }
+  .q-opt.right .n::after { content: "✓"; } .q-opt.right .n { color: #2e9d5b; font-size: 0; }
+  .q-opt.right .n::after, .q-opt.wrong .n::after { font-size: 14px; }
+  .q-opt.wrong .n::after { content: "✗"; } .q-opt.wrong .n { color: var(--danger); font-size: 0; }
+  .q-feedback { min-height: 22px; margin-top: 14px; text-align: center; font-size: 14.5px; font-weight: 600; }
+  .q-score { text-align: center; margin: 4px 0 14px; }
+  .q-score b { display: block; font-size: 44px; font-weight: 800; color: var(--ink); }
+  .q-missed { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 4px; }
+  .q-missed div { padding: 9px 12px; border-radius: 9px; background: var(--field); border: 1px solid var(--line); font-size: 15px; }
+  .q-missed b { color: var(--fr); }
   /* ⚙ Settings: a first page of rows, each opening its own page */
   .set-top { display: flex; align-items: center; gap: 6px; margin: 0 28px 14px 0; }
   .set-top .modal-title { margin: 0; }
@@ -462,11 +492,13 @@
         <div><b id="stat-retired">0</b>retired</div>
         <div><b id="stat-pool">0</b>in pool</div>
       </div>
+      <button class="reset" id="test-btn" hidden>🎯 Test me</button>
       <button class="reset" id="settings-btn">⚙ Settings</button>
     </div>
   </header>
 
   <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Search words…">
+  <div class="testbar" id="testbar" hidden></div>
   <main class="grid" id="grid"></main>
   <div id="results" hidden></div>
   <div class="done" id="done" hidden></div>
@@ -549,6 +581,7 @@
   function updateStats() {
     document.getElementById("stat-retired").textContent = state.retired;
     document.getElementById("stat-pool").textContent = TOTAL - state.retired;
+    if (typeof updateTestUI === "function") updateTestUI();
   }
 
   function makeCard(pos, idx) {
@@ -705,8 +738,9 @@
     setTimeout(() => {
       if (LANG !== lang) return;       // language switched mid-animation — don't touch the new state
       state.retired++;
-      if (state.next < TOTAL) {
-        const idx = state.next++;
+      const back = state.back && state.back.length;
+      if (back || state.next < TOTAL) {
+        const idx = back ? state.back.shift() : state.next++;
         state.grid[pos] = idx;
         fillCard(card, idx);
         card.classList.remove("leaving");
@@ -911,6 +945,7 @@
   function closeModal(force) {
     if (!modalDismissable && !force) return;     // first-load language pick is forced
     explainSeq++;                                // invalidate any in-flight explanation
+    run = null;                                  // closing the dialog ends a test in progress
     if (TTS) speechSynthesis.cancel();
     try { if (ttsAudio) ttsAudio.pause(); } catch (e) {}
     modal.hidden = true;
@@ -1061,6 +1096,156 @@
   modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
   window.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
 
+  // ---- 🎯 Test: do you really know the words you retired? ----------------------
+  // A retired word is one already met (index below state.next) that is neither on the grid nor
+  // waiting in state.back. A test asks up to N of them, the never-tested and the missed first:
+  // the word is shown and you pick its meaning from four. Missed words can go straight back
+  // onto the grid. Per language, the record lives in localStorage "freq-test-<lang>".
+  const TEST_MIN = 4;                                         // fewer retired words than this: no test
+  const testKey = () => "freq-test-" + LANG;
+  function loadTests() {
+    try { const s = JSON.parse(localStorage.getItem(testKey())); if (s && s.w) return s; } catch (e) {}
+    return { w: {}, n: 0, at: 0, every: 25, len: 10 };       // w: idx -> [right, wrong, test no.]; at: retired count when last asked
+  }
+  let tests = null;
+  const saveTests = () => safeSet(testKey(), JSON.stringify(tests));
+  function retiredWords() {
+    const live = new Set(state.grid.concat(state.back || []));
+    const out = [];
+    for (let i = 0; i < state.next; i++) if (!live.has(i)) out.push(i);
+    return out;
+  }
+  function pickTestWords() {
+    const r = retiredWords(), score = (i) => {
+      const h = tests.w[i];
+      if (!h) return 0 + Math.random();                        // never tested: first
+      return 1 + (h[0] - h[1]) + (h[2] / (tests.n + 1)) + Math.random();  // missed often, tested long ago: sooner
+    };
+    return r.map((i) => [score(i), i]).sort((a, b) => a[0] - b[0]).slice(0, tests.len).map((x) => x[1])
+      .sort(() => Math.random() - .5);
+  }
+  function choicesFor(idx) {
+    const right = WORDS[idx][1], seen = new Set([right.toLowerCase()]), out = [right];
+    for (let tries = 0; out.length < 4 && tries < 400; tries++) {
+      const span = Math.min(TOTAL, 300 + tries * 20);          // meanings of words of about the same frequency
+      const j = Math.max(0, Math.min(TOTAL - 1, idx + Math.floor((Math.random() - .5) * span)));
+      const g = WORDS[j][1];
+      if (j === idx || !g || g === "?" || seen.has(g.toLowerCase())) continue;
+      seen.add(g.toLowerCase()); out.push(g);
+    }
+    return out.sort(() => Math.random() - .5);
+  }
+  function updateTestUI() {
+    if (!LANG) return;
+    if (!tests || tests.lang !== LANG) { tests = loadTests(); tests.lang = LANG; }
+    const n = retiredWords().length;
+    document.getElementById("test-btn").hidden = n < TEST_MIN;
+    const bar = document.getElementById("testbar");
+    const due = tests.every > 0 && n >= TEST_MIN && state.retired - tests.at >= tests.every;
+    if (due !== !bar.hidden) {
+      bar.hidden = !due;
+      if (due) {
+        const since = state.retired - tests.at;
+        bar.innerHTML = `<span class="msg">🎯 You retired <b>${since}</b> words since your last test. Do you still know them?</span>` +
+          '<button class="ex-btn" id="tb-go">Test me</button><button class="ex-btn ghost" id="tb-later">Later</button>';
+        document.getElementById("tb-go").addEventListener("click", startTest);
+        document.getElementById("tb-later").addEventListener("click", () => {
+          tests.at = state.retired - tests.every + 10; saveTests(); updateTestUI(); });   // ask again after 10 more
+      }
+      dispatchEvent(new Event("resize"));                      // the grid's room changed
+    }
+  }
+
+  let run = null;                                             // the test in progress
+  function startTest() {
+    updateTestUI();
+    const words = pickTestWords();
+    if (!words.length) return;
+    run = { words, i: 0, right: 0, missed: [], picked: null, choices: choicesFor(words[0]) };
+    openModal(true);
+    drawQuestion();
+  }
+  function drawQuestion() {
+    const idx = run.words[run.i], [w, gloss] = WORDS[idx];
+    modalBody.innerHTML =
+      `<div class="q-count">Question ${run.i + 1} of ${run.words.length}</div>` +
+      `<div class="q-bar"><i style="width:${(run.i / run.words.length) * 100}%"></i></div>` +
+      `<div class="q-word"><span class="w">${esc(w)}</span>${speakBtn(w)}</div>` +
+      '<div class="q-ask">What does it mean?</div>' +
+      '<div class="q-opts">' + run.choices.map((c, k) =>
+        `<button class="q-opt" data-k="${k}"><span class="n">${k + 1}</span><span>${esc(c)}</span></button>`).join("") + "</div>" +
+      '<div class="q-feedback" id="q-fb"></div>' +
+      '<div class="modal-actions" id="q-next" hidden><button class="ex-btn" id="q-next-btn">' +
+      (run.i + 1 < run.words.length ? "Next" : "See my score") + "</button></div>";
+    modalBody.querySelectorAll(".q-opt").forEach((b) => b.addEventListener("click", () => answer(+b.dataset.k)));
+    document.getElementById("q-next-btn").addEventListener("click", nextQuestion);
+    const first = modalBody.querySelector(".q-opt"); if (first) first.focus();
+  }
+  function answer(k) {
+    if (!run || run.picked != null) return;
+    run.picked = k;
+    const idx = run.words[run.i], right = WORDS[idx][1], ok = run.choices[k] === right;
+    const h = tests.w[idx] || [0, 0, 0];
+    h[ok ? 0 : 1]++; h[2] = tests.n + 1; tests.w[idx] = h;
+    if (ok) run.right++; else run.missed.push(idx);
+    modalBody.querySelectorAll(".q-opt").forEach((b) => {
+      b.disabled = true;
+      if (run.choices[+b.dataset.k] === right) b.classList.add("right");
+      else if (+b.dataset.k === k) b.classList.add("wrong");
+    });
+    const fb = document.getElementById("q-fb");
+    fb.textContent = ok ? "Right!" : "It means “" + right + "”.";
+    fb.style.color = ok ? "#2e9d5b" : "var(--danger)";
+    document.getElementById("q-next").hidden = false;
+    document.getElementById("q-next-btn").focus();
+    if (ok) setTimeout(() => { if (run && run.picked === k && WORDS[run.words[run.i]][1] === right) nextQuestion(); }, 900);
+  }
+  function nextQuestion() {
+    if (!run || run.picked == null) return;
+    run.i++; run.picked = null;
+    if (run.i < run.words.length) { run.choices = choicesFor(run.words[run.i]); drawQuestion(); }
+    else finishTest();
+  }
+  function finishTest() {
+    tests.n++; tests.at = state.retired; saveTests();
+    const { right, words, missed } = run;
+    modalBody.innerHTML =
+      '<div class="modal-title">Test done</div>' +
+      `<div class="q-score"><b>${right} of ${words.length}</b>${right === words.length ? "You know them all. 🎉" : "right"}</div>` +
+      (missed.length ?
+        `<div class="ap-head">You missed ${missed.length === 1 ? "this word" : "these " + missed.length + " words"}</div>` +
+        '<div class="q-missed">' + missed.map((i) => `<div><b>${esc(WORDS[i][0])}</b> — ${esc(WORDS[i][1])}</div>`).join("") + "</div>" +
+        '<div class="modal-actions"><button class="ex-btn" id="q-back">Put ' + (missed.length === 1 ? "it" : "them") + ' back in my words</button>' +
+        '<button class="ex-btn ghost" id="q-keep">Keep ' + (missed.length === 1 ? "it" : "them") + " retired</button></div>"
+        : '<div class="modal-actions"><button class="ex-btn" id="q-done">Done</button></div>');
+    const on = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener("click", fn); };
+    on("q-back", () => { putBack(missed); run = null; closeModal(true); });
+    on("q-keep", () => { run = null; closeModal(true); updateTestUI(); });
+    on("q-done", () => { run = null; closeModal(true); updateTestUI(); });
+    const f = modalBody.querySelector(".modal-actions .ex-btn"); if (f) f.focus();
+  }
+  // Missed words go onto the grid at once, in place of the newest words there; those wait in
+  // state.back and come before any new word.
+  function putBack(idxs) {
+    state.back = state.back || [];
+    const placed = new Set();                                 // positions already given to a missed word
+    for (const m of idxs) {
+      let pos = -1, hi = -1;
+      state.grid.forEach((g, p) => { if (g != null && g > hi && !placed.has(p)) { hi = g; pos = p; } });
+      if (pos < 0) pos = state.grid.indexOf(null);
+      if (pos < 0) { state.back.push(m); continue; }
+      if (state.grid[pos] != null) state.back.unshift(state.grid[pos]);
+      state.grid[pos] = m; placed.add(pos);
+    }
+    state.retired = Math.max(0, state.retired - idxs.length);
+    save(); render();
+  }
+  window.addEventListener("keydown", (e) => {
+    if (!run || modal.hidden) return;
+    if (/^[1-4]$/.test(e.key) && run.picked == null) { e.preventDefault(); answer(+e.key - 1); }
+  });
+  document.getElementById("test-btn").addEventListener("click", startTest);
+
   // ---- ⚙ Settings ------------------------------------------------------------
   // One button opens one panel. Its first page lists every setting with its current value;
   // each row opens a page of its own, with a back button. Everything is saved in this browser.
@@ -1102,6 +1287,7 @@
         row("voice", "🔊", "Voice", ttsMode() === "hq" ? "High quality" : "Auto") +
         row("key", "🔑", "Gemini key", key ? keyHint(key) : "Not set") +
         row("progress", "📊", "Progress", state.retired.toLocaleString() + " retired") +
+        row("tests", "🎯", "Tests", tests && tests.every ? "Ask every " + tests.every + " words" : "Only when I ask") +
         row("news", "✨", "What’s new", "") +
         "</div>" + `<div class="set-foot">Saved in this browser · Build ${esc(BUILD_NO)}</div>`;
     } else if (page === "language") {
@@ -1148,6 +1334,21 @@
         `<div class="ap-row"><span>Words left to meet</span><span class="set-big">${(TOTAL - state.next).toLocaleString()}</span></div>` +
         '<div class="modal-actions" style="margin-top:22px"><button id="reset-prog" class="ex-btn ghost">Start ' + esc(LANGS[LANG].name) + ' over…</button></div>' +
         '<div class="set-note">Starting over asks you to confirm first. Other languages are not touched.</div>';
+    } else if (page === "tests") {
+      const tested = Object.keys(tests.w).length, sure = Object.values(tests.w).filter((h) => h[0] > 0 && h[1] === 0).length;
+      const tseg = (key, opts) => '<div class="ap-seg" role="group">' + opts.map(([v, l]) =>
+        `<button data-t="${key}" data-v="${v}" aria-pressed="${tests[key] === v}">${l}</button>`).join("") + "</div>";
+      html = head("Tests") +
+        '<div class="set-note" style="margin-top:0">A test asks the meaning of words you retired, to check you really know them. ' +
+        'Words you miss can go back into your grid.</div>' +
+        '<div class="ap-sec"><div class="ap-head">Offer a test after</div>' +
+        tseg("every", [[15, "15 words"], [25, "25"], [50, "50"], [100, "100"], [0, "Never"]]) + "</div>" +
+        '<div class="ap-sec"><div class="ap-head">Questions in a test</div>' +
+        tseg("len", [[5, "5"], [10, "10"], [20, "20"]]) + "</div>" +
+        `<div class="ap-sec"><div class="ap-row"><span>Tests taken</span><b>${tests.n}</b></div>` +
+        `<div class="ap-row"><span>Words tested</span><b>${tested}</b></div>` +
+        `<div class="ap-row"><span>Right every time</span><b>${sure}</b></div></div>` +
+        (retiredWords().length >= TEST_MIN ? '<div class="modal-actions"><button class="ex-btn" id="test-now">Test me now</button></div>' : "");
     } else if (page === "news") {
       html = head("What’s new") + changelogHTML() + `<div class="cl-build">Build ${esc(BUILD_NO)} · ${esc(BUILD)}</div>`;
     }
@@ -1168,6 +1369,9 @@
     modalBody.querySelectorAll(".ap-seg button[data-mode]").forEach((b) => b.addEventListener("click", () => {
       localStorage.setItem(TTS_MODE_KEY, b.dataset.mode); redraw(); }));
     const on = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener("click", fn); };
+    modalBody.querySelectorAll(".ap-seg button[data-t]").forEach((b) => b.addEventListener("click", () => {
+      tests[b.dataset.t] = +b.dataset.v; saveTests(); updateTestUI(); redraw(); }));
+    on("test-now", startTest);
     on("ap-reset", () => { appear = { ...APPEAR_DEFAULT }; saveAppearance(); redraw(); });
     on("key-remove", () => { localStorage.removeItem(AI_KEY_LS); redraw(); });
     const saveKey = () => { const v = document.getElementById("key-input").value.trim(); if (v) { setKey(v); openSettings("home"); } };
@@ -1204,6 +1408,7 @@
 
   function wipeProgress() {
     localStorage.removeItem(stateKey(LANG));
+    localStorage.removeItem(testKey()); tests = null;      // starting over also forgets the test record
     // Only drop this language's cached explanations — the cache is shared
     // across languages (keyed "lang|word"), so don't nuke the others.
     const prefix = LANG + "|";
@@ -1249,6 +1454,7 @@
       title: "Your own look",
       sections: [
         { label: "✨ New & improved", items: [
+          "<b>🎯 Test me</b> — checks that you really know the words you retired: pick each one’s meaning from four. Missed words can go back into your grid. Fréquence offers a test every 25 words (change it in Settings → Tests).",
           "<b>⚙ Settings</b> — one button for everything: language, look, what you see, voice, your Gemini key and your progress.",
           "<b>Your own look</b> — pick one of ten backdrops, the grain, the light and the word size, and choose what each card shows. Saved in your browser.",
           "<b>Follows your device</b> — light looks switch to their dark partner when your device is in dark mode (you can turn this off).",
