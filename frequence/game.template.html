@@ -62,7 +62,7 @@
     transition: all .15s ease;
   }
   button.reset:hover { color: var(--ink); border-color: var(--accent); }
-  #look-btn { font-size: 17px; padding: 5px 11px; }
+  #settings-btn { font-size: 14px; font-weight: 600; color: var(--ink); }
 
   .grid {
     flex: 1;
@@ -346,6 +346,24 @@
     font-size: 13px; padding: 0; font-family: inherit;
   }
   .cl-link:hover { text-decoration: underline; }
+  /* ⚙ Settings: a first page of rows, each opening its own page */
+  .set-top { display: flex; align-items: center; gap: 6px; margin: 0 28px 14px 0; }
+  .set-top .modal-title { margin: 0; }
+  .set-back { background: transparent; border: none; color: var(--accent); font: 600 15px/1 inherit; font-family: inherit;
+    cursor: pointer; padding: 6px 8px 6px 0; }
+  .set-list { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .set-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; background: transparent;
+    border: none; border-top: 1px solid var(--line); color: var(--ink); font-size: 15.5px; font-family: inherit;
+    text-align: left; cursor: pointer; }
+  .set-row:first-child { border-top: none; }
+  .set-row:hover, .set-row:focus-visible { background: var(--card-hover); outline: none; }
+  .set-row .ic { width: 22px; text-align: center; flex: none; }
+  .set-row .lb { flex: 1; font-weight: 600; }
+  .set-row .val { color: var(--en); font-size: 14px; text-align: right; }
+  .set-row .chev { color: var(--rank); font-size: 18px; }
+  .set-note { color: var(--en); font-size: 13.5px; line-height: 1.5; margin-top: 10px; }
+  .set-foot { color: var(--rank); font-size: 12px; margin-top: 14px; text-align: center; }
+  .set-big { font-size: 28px; font-weight: 800; color: var(--ink); }
   /* ⚙ Appearance */
   body.hide-gloss .card .en, body.hide-gloss .result .r-en { display: none; }
   body.hide-rank .card .rank, body.hide-rank .result .r-rank { display: none; }
@@ -444,8 +462,7 @@
         <div><b id="stat-retired">0</b>retired</div>
         <div><b id="stat-pool">0</b>in pool</div>
       </div>
-      <button class="reset" id="lang-btn" title="Language &amp; reset">🌐 <span id="lang-label">—</span></button>
-      <button class="reset" id="look-btn" title="Appearance" aria-label="Appearance">⚙</button>
+      <button class="reset" id="settings-btn">⚙ Settings</button>
     </div>
   </header>
 
@@ -1044,7 +1061,9 @@
   modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
   window.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
 
-  // ---- ⚙ Appearance panel --------------------------------------------------
+  // ---- ⚙ Settings ------------------------------------------------------------
+  // One button opens one panel. Its first page lists every setting with its current value;
+  // each row opens a page of its own, with a back button. Everything is saved in this browser.
   function seg(key, options) {
     return '<div class="ap-seg" role="group">' + options.map(([v, label]) =>
       `<button data-k="${key}" data-v="${v}" aria-pressed="${appear[key] === v}">${label}</button>`).join("") + "</div>";
@@ -1052,50 +1071,120 @@
   function sw(key, label) {
     return `<div class="ap-row"><span>${label}</span><button class="ap-switch" role="switch" data-k="${key}" aria-checked="${!!appear[key]}" aria-label="${label}"></button></div>`;
   }
-  function openAppearance(again = false) {
-    // again: a setting changed, so draw the panel afresh where it was, with focus on the same control
+  const lookName = (k) => (LOOKS.find(([n]) => n === k) || [k, k])[1];
+  const GRAINS = [["plain", "None"], ["whisper", "Whisper"], ["soft", "Soft"], ["medium", "Medium"], ["strong", "Strong"], ["", "Look’s own"]];
+  const SHOW = [["gloss", "English meaning under each word"], ["rank", "Rank number (#12)"], ["x", "× button to retire a word"],
+    ["intro", "Text under the title"], ["stats", "Retired and pool counts"], ["search", "Search box"]];
+  const keyHint = (k) => k.length > 10 ? k.slice(0, 4) + "…" + k.slice(-3) : "saved";
+  const row = (page, ic, label, val) =>
+    `<button class="set-row" data-page="${page}"><span class="ic">${ic}</span><span class="lb">${label}</span>` +
+    `<span class="val">${val}</span><span class="chev">›</span></button>`;
+
+  let setPage = "home";
+  function openSettings(page = "home", again = false) {
+    // again: a setting changed on this page, so draw it afresh where it was, with focus on the same control
     const top = sheetEl.scrollTop, f = again && document.activeElement;
     const sel = f && f.dataset && (f.dataset.look ? `[data-look="${f.dataset.look}"]`
-      : f.dataset.k ? `[data-k="${f.dataset.k}"]${f.dataset.v != null ? `[data-v="${f.dataset.v}"]` : ""}` : f.id ? "#" + f.id : null);
-    if (!again) openModal(true);
-    const partner = DARK_PARTNER[appear.look];
-    modalBody.innerHTML =
-      '<div class="modal-title">Appearance</div>' +
-      '<div class="modal-sub">Saved in this browser only.</div>' +
-      '<div class="ap-sec"><div class="ap-head">Backdrop</div><div class="ap-looks" role="radiogroup" aria-label="Backdrop">' +
-      LOOKS.map(([k, name, note]) =>
-        `<button class="ap-look" role="radio" data-look="${k}" aria-checked="${appear.look === k}">` +
-        `<span class="sw bd bd-${k} bd-scroll"><i style="background:var(--bd-card);box-shadow:var(--bd-shadow)"></i></span>` +
-        `<span class="nm">${name}</span><span class="nt">${note}</span><span class="ck">${appear.look === k ? "✓" : ""}</span></button>`).join("") +
-      "</div></div>" +
-      '<div class="ap-sec">' +
-      sw("follow", partner ? `Follow my device’s dark mode (dark: ${LOOKS.find(([k]) => k === partner)[1]})` : "Follow my device’s dark mode (this look is already dark)") +
-      "</div>" +
-      '<div class="ap-sec"><div class="ap-head">Grain</div>' +
-      seg("grain", [["plain", "None"], ["whisper", "Whisper"], ["soft", "Soft"], ["medium", "Medium"], ["strong", "Strong"], ["", "Look’s own"]]) + "</div>" +
-      '<div class="ap-sec"><div class="ap-head">Light</div>' +
-      seg("light", [["even", "Even"], ["above", "From above"]]) + "</div>" +
-      '<div class="ap-sec"><div class="ap-head">Word size</div>' +
-      seg("size", [["s", "Small"], ["m", "Normal"], ["l", "Large"], ["xl", "Huge"]]) + "</div>" +
-      '<div class="ap-sec"><div class="ap-head">Show</div>' +
-      sw("gloss", "English meaning under each word") + sw("rank", "Rank number (#12)") + sw("x", "× button to retire a word") +
-      sw("intro", "Text under the title") + sw("stats", "Retired and pool counts") + sw("search", "Search box") +
-      "</div>" +
-      '<div class="modal-actions"><button id="ap-reset" class="ex-btn ghost">Back to the default look</button></div>';
+      : f.dataset.k ? `[data-k="${f.dataset.k}"]${f.dataset.v != null ? `[data-v="${f.dataset.v}"]` : ""}`
+      : f.dataset.lang ? `[data-lang="${f.dataset.lang}"]` : f.id ? "#" + f.id : null);
+    if (modal.hidden) openModal(true);
+    setPage = page;
+    const head = (title) => '<div class="set-top">' + (page === "home" ? "" : '<button class="set-back" id="set-back">‹ Settings</button>') +
+      (page === "home" ? `<div class="modal-title">${title}</div>` : "") + "</div>" +
+      (page === "home" ? "" : `<div class="modal-title" style="margin-bottom:14px">${title}</div>`);
+    const key = getKey(), shown = SHOW.filter(([k]) => appear[k]).length;
+    let html = "";
+    if (page === "home") {
+      html = head("Settings") + '<div class="set-list">' +
+        row("language", "🌐", "Language", LANGS[LANG].name) +
+        row("look", "🎨", "Look", lookName(appear.look) + (appear.follow && DARK_PARTNER[appear.look] ? " · " + lookName(DARK_PARTNER[appear.look]) + " at night" : "")) +
+        row("show", "👁", "What you see", shown === SHOW.length ? "Everything" : shown + " of " + SHOW.length) +
+        row("voice", "🔊", "Voice", ttsMode() === "hq" ? "High quality" : "Auto") +
+        row("key", "🔑", "Gemini key", key ? keyHint(key) : "Not set") +
+        row("progress", "📊", "Progress", state.retired.toLocaleString() + " retired") +
+        row("news", "✨", "What’s new", "") +
+        "</div>" + `<div class="set-foot">Saved in this browser · Build ${esc(BUILD_NO)}</div>`;
+    } else if (page === "language") {
+      html = head("Language") + langChoiceHTML(LANG) +
+        '<div class="set-note">Each language keeps its own progress. Switching loses nothing.</div>';
+    } else if (page === "look") {
+      const partner = DARK_PARTNER[appear.look];
+      html = head("Look") +
+        '<div class="ap-looks" role="radiogroup" aria-label="Backdrop">' +
+        LOOKS.map(([k, name, note]) =>
+          `<button class="ap-look" role="radio" data-look="${k}" aria-checked="${appear.look === k}">` +
+          `<span class="sw bd bd-${k} bd-scroll"><i style="background:var(--bd-card);box-shadow:var(--bd-shadow)"></i></span>` +
+          `<span class="nm">${name}</span><span class="nt">${note}</span><span class="ck">${appear.look === k ? "✓" : ""}</span></button>`).join("") +
+        "</div>" +
+        '<div class="ap-sec">' + sw("follow", partner ? `Use ${lookName(partner)} when my device is in dark mode` : "Follow my device’s dark mode (this look is already dark)") + "</div>" +
+        '<div class="ap-sec"><div class="ap-head">Grain</div>' + seg("grain", GRAINS) + "</div>" +
+        '<div class="ap-sec"><div class="ap-head">Light</div>' + seg("light", [["even", "Even"], ["above", "From above"]]) + "</div>" +
+        '<div class="ap-sec"><div class="ap-head">Word size</div>' + seg("size", [["s", "Small"], ["m", "Normal"], ["l", "Large"], ["xl", "Huge"]]) + "</div>" +
+        '<div class="modal-actions"><button id="ap-reset" class="ex-btn ghost">Back to the default look</button></div>';
+    } else if (page === "show") {
+      html = head("What you see") + SHOW.map(([k, label]) => sw(k, label)).join("") +
+        '<div class="set-note">Hiding things gives the words more room.</div>';
+    } else if (page === "voice") {
+      const mode = ttsMode();
+      html = head("Voice") +
+        `<div class="ap-seg" role="group"><button data-mode="auto" aria-pressed="${mode === "auto"}">Auto</button>` +
+        `<button data-mode="hq" aria-pressed="${mode === "hq"}">High quality</button></div>` +
+        '<div class="set-note"><b>Auto</b> uses the voice built into your device, so it plays at once and works offline.<br>' +
+        '<b>High quality</b> asks Google’s Gemini for a clearer voice. It needs a Gemini key and takes a second.</div>' +
+        (mode === "hq" && !key ? '<div class="warn">High quality needs a Gemini key. Until you add one, the device voice plays.</div>' +
+          '<div class="modal-actions"><button class="ex-btn" data-page="key">Add a Gemini key</button></div>' : "");
+    } else if (page === "key") {
+      html = head("Gemini key") +
+        '<div class="set-note" style="margin-top:0">A free key from Google explains words with examples and gives the high-quality voice. ' +
+        'This page has no server: the key stays in this browser and goes only to Google. ' +
+        '<a class="ex-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a key →</a></div>' +
+        (key ? `<div class="ap-row" style="margin-top:12px"><span>Saved key: <b>${esc(keyHint(key))}</b></span>` +
+          '<button id="key-remove" class="ex-btn ghost">Remove</button></div>' : "") +
+        `<div class="key-form" style="margin-top:12px"><input id="key-input" type="password" placeholder="${key ? "Paste a new key to replace it" : "Paste your key"}" autocomplete="off">` +
+        '<button id="key-save" class="ex-btn">Save</button></div>';
+    } else if (page === "progress") {
+      html = head("Progress") +
+        `<div class="ap-row"><span>${esc(LANGS[LANG].name)}: words you retired</span><span class="set-big">${state.retired.toLocaleString()}</span></div>` +
+        `<div class="ap-row"><span>Words left to meet</span><span class="set-big">${(TOTAL - state.next).toLocaleString()}</span></div>` +
+        '<div class="modal-actions" style="margin-top:22px"><button id="reset-prog" class="ex-btn ghost">Start ' + esc(LANGS[LANG].name) + ' over…</button></div>' +
+        '<div class="set-note">Starting over asks you to confirm first. Other languages are not touched.</div>';
+    } else if (page === "news") {
+      html = head("What’s new") + changelogHTML() + `<div class="cl-build">Build ${esc(BUILD_NO)} · ${esc(BUILD)}</div>`;
+    }
+    modalBody.innerHTML = html;
+
+    const back = document.getElementById("set-back");
+    if (back) back.addEventListener("click", () => openSettings("home"));
+    modalBody.querySelectorAll("[data-page]").forEach((b) => b.addEventListener("click", () => openSettings(b.dataset.page)));
+    const redraw = () => openSettings(page, true);
+    modalBody.querySelectorAll(".lang-choice").forEach((b) => b.addEventListener("click", () => {
+      if (b.dataset.lang !== LANG) startLanguage(b.dataset.lang); redraw(); }));
     modalBody.querySelectorAll(".ap-look").forEach((b) => b.addEventListener("click", () => {
-      appear.look = b.dataset.look; saveAppearance(); openAppearance(true); }));
-    modalBody.querySelectorAll(".ap-seg button").forEach((b) => b.addEventListener("click", () => {
-      appear[b.dataset.k] = b.dataset.v; saveAppearance(); openAppearance(true); }));
+      appear.look = b.dataset.look; saveAppearance(); redraw(); }));
+    modalBody.querySelectorAll(".ap-seg button[data-k]").forEach((b) => b.addEventListener("click", () => {
+      appear[b.dataset.k] = b.dataset.v; saveAppearance(); redraw(); }));
     modalBody.querySelectorAll(".ap-switch").forEach((b) => b.addEventListener("click", () => {
-      appear[b.dataset.k] = !appear[b.dataset.k]; saveAppearance(); openAppearance(true); }));
-    document.getElementById("ap-reset").addEventListener("click", () => {
-      appear = { ...APPEAR_DEFAULT }; saveAppearance(); openAppearance(true); });
+      appear[b.dataset.k] = !appear[b.dataset.k]; saveAppearance(); redraw(); }));
+    modalBody.querySelectorAll(".ap-seg button[data-mode]").forEach((b) => b.addEventListener("click", () => {
+      localStorage.setItem(TTS_MODE_KEY, b.dataset.mode); redraw(); }));
+    const on = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener("click", fn); };
+    on("ap-reset", () => { appear = { ...APPEAR_DEFAULT }; saveAppearance(); redraw(); });
+    on("key-remove", () => { localStorage.removeItem(AI_KEY_LS); redraw(); });
+    const saveKey = () => { const v = document.getElementById("key-input").value.trim(); if (v) { setKey(v); openSettings("home"); } };
+    on("key-save", saveKey);
+    const ki = document.getElementById("key-input");
+    if (ki) ki.addEventListener("keydown", (e) => { if (e.key === "Enter") saveKey(); });
+    on("reset-prog", () => confirmDestructive(
+      `Start ${LANGS[LANG].name} over?`,
+      "This erases your progress in " + LANGS[LANG].name + ". You start again from the most frequent word. This can’t be undone.",
+      "Erase and start over",
+      () => { wipeProgress(); state = defaultState(); save(); clearSearch(); render(); closeModal(true); }));
     if (again) { sheetEl.scrollTop = top; const el = sel && modalBody.querySelector(sel); if (el) el.focus(); }
+    else { sheetEl.scrollTop = 0; const first = modalBody.querySelector("#set-back, .set-row"); if (first) first.focus(); }
   }
 
   // ---- Language selection & guarded reset ---------------------------------
   function updateLangControl() {
-    document.getElementById("lang-label").textContent = LANGS[LANG].name;
     document.getElementById("intro").textContent =
       "The most frequent " + LANGS[LANG].english + " words you haven't retired yet. Tap one you " +
       "already know — it drops away and the next most frequent word takes its place. Progress saves automatically.";
@@ -1142,44 +1231,6 @@
       b.addEventListener("click", () => { startLanguage(b.dataset.lang); closeModal(true); }));
   }
 
-  // Switching languages is non-destructive; only resetting wipes (guarded by a confirm).
-  function openLanguageMenu() {
-    openModal(true);
-    const mode = ttsMode();
-    modalBody.innerHTML =
-      '<div class="modal-title">Language</div>' +
-      langChoiceHTML(LANG) +
-      '<div class="voice-row"><span class="voice-label">🔊 Voice</span>' +
-      '<div class="voice-seg">' +
-      `<button class="voice-opt${mode === "auto" ? " on" : ""}" data-mode="auto">Auto</button>` +
-      `<button class="voice-opt${mode === "hq" ? " on" : ""}" data-mode="hq">High quality</button>` +
-      '</div></div>' +
-      '<div class="voice-note">High quality uses your Gemini key for a clearer voice.</div>' +
-      '<div class="warn">⚠ Resetting <b>erases all your progress</b> for the current language. This can’t be undone.</div>' +
-      '<div class="modal-actions"><button id="reset-prog" class="ex-btn ghost">Reset progress</button></div>' +
-      '<div style="margin-top:16px"><button class="cl-link" id="whats-new">✨ What’s new</button>' +
-      `<span class="cl-build" style="margin-top:0"> · Build ${esc(BUILD_NO)}</span></div>`;
-    document.getElementById("whats-new").addEventListener("click", showChangelog);
-    modalBody.querySelectorAll(".lang-choice").forEach((b) =>
-      b.addEventListener("click", () => {
-        const lang = b.dataset.lang;
-        if (lang === LANG) { closeModal(); return; }
-        startLanguage(lang); closeModal(true);
-      }));
-    modalBody.querySelectorAll(".voice-opt").forEach((b) =>
-      b.addEventListener("click", () => {
-        localStorage.setItem(TTS_MODE_KEY, b.dataset.mode);
-        modalBody.querySelectorAll(".voice-opt").forEach((o) =>
-          o.classList.toggle("on", o.dataset.mode === b.dataset.mode));
-      }));
-    document.getElementById("reset-prog").addEventListener("click", () =>
-      confirmDestructive(
-        `Reset ${LANGS[LANG].name} progress?`,
-        "This erases all your progress and learned words. You'll start over from the most frequent word.",
-        "Erase everything",
-        () => { wipeProgress(); state = defaultState(); save(); clearSearch(); render(); closeModal(true); }));
-  }
-
   function confirmDestructive(title, body, confirmLabel, onConfirm) {
     modalBody.innerHTML =
       `<div class="modal-title">${esc(title)}</div>` +
@@ -1187,7 +1238,7 @@
       '<div class="modal-actions">' +
       '<button id="cd-cancel" class="ex-btn ghost">Cancel</button>' +
       `<button id="cd-ok" class="ex-btn danger">${esc(confirmLabel)}</button></div>`;
-    document.getElementById("cd-cancel").addEventListener("click", openLanguageMenu);
+    document.getElementById("cd-cancel").addEventListener("click", () => openSettings("progress"));
     document.getElementById("cd-ok").addEventListener("click", onConfirm);
   }
 
@@ -1198,7 +1249,8 @@
       title: "Your own look",
       sections: [
         { label: "✨ New & improved", items: [
-          "<b>⚙ Appearance</b> — pick one of ten backdrops, the grain, the light and the word size, and choose what each card shows. Saved in your browser.",
+          "<b>⚙ Settings</b> — one button for everything: language, look, what you see, voice, your Gemini key and your progress.",
+          "<b>Your own look</b> — pick one of ten backdrops, the grain, the light and the word size, and choose what each card shows. Saved in your browser.",
           "<b>Follows your device</b> — light looks switch to their dark partner when your device is in dark mode (you can turn this off).",
           "A new default look: light grey with a fine grain.",
           "<b>Explanations work again with new keys</b> — Google retired the model they used; they now use its newest one, and the high-quality voice too.",
@@ -1256,8 +1308,7 @@
   }
   window.addEventListener("hashchange", maybeOpenChangelogFromHash);
 
-  document.getElementById("lang-btn").addEventListener("click", openLanguageMenu);
-  document.getElementById("look-btn").addEventListener("click", () => openAppearance());
+  document.getElementById("settings-btn").addEventListener("click", () => openSettings());
 
   // ---- Word search (prefix on the word, substring on the gloss) -----------
   const searchEl = document.getElementById("search");
