@@ -12,7 +12,6 @@ root `index.html` is a hand-written hub and every project is a folder under it.
 | `/ecole/` | Les jeux de l'école — school worksheets as games, in French with Greek help and audio. | `$ENV_HOME/personal/ForMyrto/School` (`make publish`) |
 | `/frequence/` | Fréquence — the 10 000 most frequent words in four languages, as a game. | `frequence/` |
 | `/dieting/el/`, `/dieting/fr/` | A practical guide to dieting, in Greek and French. | here |
-| `/recipes/` | Συνταγές · Recettes — bilingual recipes (Greek + French side by side), each with a printable PDF. Hand-written HTML pages; each recipe's PDF generator is committed under `recipes/<slug>/src/`. | `recipes/` |
 | `/transactions/` | Transaction playground — Spring transactions, proxies and connection pools as a game with sequence diagrams. | `transactions/` |
 
 ## Deploying
