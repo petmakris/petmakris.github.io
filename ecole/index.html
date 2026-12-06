@@ -244,6 +244,42 @@ const S = Object.assign({name:"",stars:{},sound:true,gr:true,found:{},lesson:"",
 })();
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 
+/* ------------------------------------------------------------------ history: the browser's Back and Forward */
+/* Every screen has an address after the #: "" the home screen, "jeux", "lecon/<id>",
+   "jeu/<lesson>/<game>", "livres", "livre/<id>", "scenes/fr", "scenes/en", "scene/<id>". Opening a
+   screen adds it to the browser history, so Back returns to the screen before, a reload stays where
+   it was, and an address can be bookmarked. The app's own back buttons go back in that history when
+   the screen they lead to is the one before, so the two never disagree. */
+let ROUTING = false, HERE = null;
+function route(r){
+  if (ROUTING || r === HERE) return;
+  history.pushState({r, prev: HERE}, "", r ? "#" + r : location.pathname + location.search);
+  HERE = r;
+}
+function show(r, push=false){
+  document.querySelectorAll(".overlay").forEach(o => o.remove());
+  if (typeof stopClips === "function") stopClips();
+  KEYS = null;
+  const [k, a, b] = (r || "").split("/");
+  ROUTING = !push;
+  try {
+    if (!S.name){ nameScreen(); r = ""; }
+    else if (k === "jeux") lessonsScreen();
+    else if ((k === "lecon" || k === "jeu") && DATA.lessons.some(l => l.id === a)){
+      setLesson(a); const g = k === "jeu" && G(b);
+      g ? g.run() : home();
+    }
+    else if (k === "livres" && BOOKS.length) booksScreen();
+    else if (k === "livre" && bookById(a)) reader(a);
+    else if (k === "scenes" && (a === "fr" || a === "en")) scenesScreen(a);
+    else if (k === "scene" && sceneById(a)) scene(a);
+    else { hub(); r = ""; }
+  } finally { ROUTING = false; }
+  if (!push) HERE = r;
+}
+function up(r){ if (history.state && history.state.prev === r) history.back(); else show(r, true); }
+addEventListener("popstate", e => show(e.state ? e.state.r : decodeURIComponent(location.hash.slice(1))));
+
 /* ------------------------------------------------------------------ the current lesson */
 let LS = null, W = {}, SETS = {}, ALL = [], CONFUSE = {};
 function setLesson(id){
@@ -391,6 +427,7 @@ function wireToggles(redraw){
 }
 
 function lessonsScreen(){
+  route("jeux");
   clearTimers(); stopSpeech();
   if (!S.name) return nameScreen();
   const ls = DATA.lessons;
@@ -403,7 +440,7 @@ function lessonsScreen(){
       <div class="bar"><i style="width:${Math.round(100*st/MAX_STARS)}%"></i></div><div class="lst">⭐ ${st} / ${MAX_STARS}</div></div></button>`;}).join("")}</div>`;
   app.querySelectorAll(".lesson").forEach(b => b.onclick = () => { sfx.pop(); setLesson(b.dataset.l); home(); });
   wireToggles(lessonsScreen);
-  $("#hub").onclick = () => { sfx.pop(); hub(); };
+  $("#hub").onclick = () => { sfx.pop(); up(""); };
   $("#worm").onclick = () => say(T.pick_lesson.fr);
 }
 
@@ -419,6 +456,7 @@ function myTreeSVG(n){
 }
 
 function home(){
+  if (LS) route("lecon/" + LS.id);
   clearTimers(); stopSpeech();
   if (!S.name) return nameScreen();
   if (!LS) setLesson(S.lesson);
@@ -440,7 +478,7 @@ function home(){
     if (g.id==="defi" && need>0){ shakeEl(b); say(T.locked.fr); return; }
     sfx.pop(); g.run();
   });
-  $("#back").onclick = () => { sfx.pop(); lessonsScreen(); };
+  $("#back").onclick = () => { sfx.pop(); up("jeux"); };
   wireToggles(home);
   $("#worm").onclick = () => say(T.pick_game.fr);
 }
@@ -458,12 +496,13 @@ function settings(){
 
 /* game shell */
 function shell(g, i, n){
+  route("jeu/" + LS.id + "/" + g.id);
   clearTimers();
   app.innerHTML = `<div class="topbar"><button class="btn sm" id="hm">🏠</button><div class="gtitle">${g.icon} ${g.fr}${S.gr?`<small>${g.gr}</small>`:""}</div>
     <div class="prog">${n?Array.from({length:n},(_,k)=>k<i?"🍎":(k===i?"🟡":"⚪")).join(""):""}</div></div>
     <div class="bubble"><span class="worm" id="worm">🐛</span><div class="btext"><div class="bfr" id="bfr"></div><div class="bgr" id="bgr"></div></div><button class="btn sm" id="sayb">🔊</button></div>
     <div class="stage two" id="stage"></div>`;
-  $("#hm").onclick = home;
+  $("#hm").onclick = () => up("lecon/" + LS.id);
   return $("#stage");
 }
 /* fr: shown; gr: shown under it; speak: what is said (default fr), "" for nothing */
@@ -792,6 +831,7 @@ const scenesPlayed = lang => SCENES.filter(s => s.lang === lang && S.scenes[s.id
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 function hub(){
+  if (S.name) route("");
   clearTimers(); stopSpeech(); stopClips();
   if (!S.name) return nameScreen();
   const allStars = DATA.lessons.reduce((t, l) => t + lessonStars(l.id), 0), maxStars = DATA.lessons.length * MAX_STARS;
@@ -835,6 +875,7 @@ function playClips(srcs, {onStart, onDone, rate} = {}){
 
 /* ------------------------------------------------------------------ the picture books */
 function booksScreen(){
+  route("livres");
   clearTimers(); stopSpeech(); stopClips();
   app.innerHTML = `
   <header class="hero"><button class="btn sm" id="hub">🏠</button><div class="title" style="flex:1">📖 Les livres<small>Τα βιβλία</small></div>${toggles()}</header>
@@ -845,12 +886,13 @@ function booksScreen(){
       <div class="bar"><i style="width:${st.done ? 100 : Math.round(100 * pg / b.pages.length)}%"></i></div>
       <div class="lst">${st.done ? "✅ Lu !" : pg ? `📍 page ${pg + 1} sur ${b.pages.length}` : "Nouveau"}</div></div></button>`; }).join("")}</div>`;
   app.querySelectorAll(".lesson").forEach(b => b.onclick = () => { sfx.pop(); reader(b.dataset.b); });
-  $("#hub").onclick = () => { sfx.pop(); hub(); };
+  $("#hub").onclick = () => { sfx.pop(); up(""); };
   wireToggles(booksScreen);
   $("#worm").onclick = () => say(T.pick_book.fr);
 }
 
 function reader(id){
+  route("livre/" + id);
   clearTimers(); stopSpeech(); stopClips();
   const b = bookById(id), st = S.books[id] = S.books[id] || {page: 0};
   let p = clamp(st.page || 0, 0, b.pages.length - 1);
@@ -879,7 +921,7 @@ function reader(id){
     $("#all").onclick = () => playClips(pg.lines.map(l => l.a), {onStart: mark, onDone: () => mark(-1)});
     $("#prev").onclick = () => turn(-1);
     $("#next").onclick = () => last ? finish() : turn(1);
-    $("#bk").onclick = () => { sfx.pop(); booksScreen(); };
+    $("#bk").onclick = () => { sfx.pop(); up("livres"); };
     $("#slow").onclick = () => { S.slow = !S.slow; save(); draw(); };
     $("#ph").onclick = () => { S.ph = !S.ph; save(); draw(); };
     $("#grt").onclick = () => { S.gr = !S.gr; save(); draw(); };
@@ -894,7 +936,7 @@ function reader(id){
       <div class="bfr" style="margin-top:8px">${esc(b.title)}</div>
       <div class="obtns"><button class="btn green" id="ok">📚 Les livres</button><button class="btn" id="again">🔁 Encore</button></div></div>`;
     document.body.appendChild(o);
-    $("#ok", o).onclick = () => { o.remove(); booksScreen(); };
+    $("#ok", o).onclick = () => { o.remove(); up("livres"); };
     $("#again", o).onclick = () => { o.remove(); p = 0; draw(); };
   }
   KEYS = e => { if (e.key === "ArrowRight") turn(1); else if (e.key === "ArrowLeft") turn(-1); };
@@ -921,6 +963,7 @@ const UI = {
        swap: "🔄 Swap parts", again: "🔁 Again", list: "🇬🇧 Scenes", done: "Well done!", played: n => n ? `⭐ played ${n} times` : "New"},
 };
 function scenesScreen(lang){
+  route("scenes/" + lang);
   clearTimers(); stopSpeech(); stopClips();
   const u = UI[lang], list = SCENES.filter(s => s.lang === lang), gr = lang === "fr" && S.gr;
   let lastPlace = "";
@@ -933,12 +976,13 @@ function scenesScreen(lang){
       <div class="lt">${esc(s.title)}</div><div class="ls">${gr ? esc(s.title_gr) + " · " : ""}${s.lines.length} ${lang === "fr" ? "répliques" : "lines"}</div>
       <div class="lst">${u.played(S.scenes[s.id] || 0)}</div></div></button>`; }).join("")}</div>`;
   app.querySelectorAll(".lesson").forEach(b => b.onclick = () => { sfx.pop(); scene(b.dataset.s); });
-  $("#hub").onclick = () => { sfx.pop(); hub(); };
+  $("#hub").onclick = () => { sfx.pop(); up(""); };
   if (lang === "fr") wireToggles(() => scenesScreen(lang)); else $("#snd").onclick = () => { S.sound = !S.sound; save(); scenesScreen(lang); };
   $("#worm").onclick = () => { if (lang === "fr") say(T.pick_scene.fr); };
 }
 
 function scene(id){
+  route("scene/" + id);
   clearTimers(); stopSpeech(); stopClips();
   const s = sceneById(id), u = UI[s.lang], gr = s.lang === "fr";
   const top = (extra = "") => `<div class="topbar"><button class="btn sm" id="bk">${s.emoji}</button><div class="gtitle">${esc(s.title)}${gr && S.gr ? `<small>${esc(s.title_gr)}</small>` : ""}</div>${extra}</div>`;
@@ -952,13 +996,13 @@ function scene(id){
       <button class="btn role ghost" data-r="both">${u.both}</button>
       ${s.words && s.words.length ? `<div class="words">${s.words.map(w => `<span>${esc(w)}</span>`).join("")}</div>` : ""}</div>`;
     app.querySelectorAll(".role").forEach(b => b.onclick = () => { sfx.pop(); play(b.dataset.r); });
-    $("#bk").onclick = () => scenesScreen(s.lang);
+    $("#bk").onclick = () => up("scenes/" + s.lang);
     if (gr) later(() => say(T.who_are_you.fr), 300);
   }
   function play(mode){
     let i = -1;
     app.innerHTML = top(`<button class="btn sm ${S.slow ? "" : "off"}" id="slow">🐢</button>`) + `<div class="script" id="script"></div><div class="act" id="act"></div>`;
-    $("#bk").onclick = () => { stopClips(); scenesScreen(s.lang); };
+    $("#bk").onclick = () => { stopClips(); up("scenes/" + s.lang); };
     $("#slow").onclick = () => { S.slow = !S.slow; save(); $("#slow").classList.toggle("off", !S.slow); };
     const box = $("#script"), act = $("#act");
     const mine = l => mode === "both" || l.who === mode;
@@ -993,7 +1037,7 @@ function scene(id){
         ${other ? `<button class="btn orange" id="swap">${u.swap}</button>` : ""}<button class="btn green" id="again">${u.again}</button><button class="btn" id="list">${u.list}</button>`;
       if (other) $("#swap").onclick = () => play(other);
       $("#again").onclick = choose;
-      $("#list").onclick = () => scenesScreen(s.lang);
+      $("#list").onclick = () => up("scenes/" + s.lang);
     }
     step();
   }
@@ -1006,7 +1050,8 @@ document.addEventListener("keydown", e => { if (KEYS && document.querySelector("
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 /* ------------------------------------------------------------------ start: the home screen (the name first, the first time) */
-hub();
+history.replaceState({r: decodeURIComponent(location.hash.slice(1)), prev: null}, "");
+show(decodeURIComponent(location.hash.slice(1)));
 
 </script>
 </body>
