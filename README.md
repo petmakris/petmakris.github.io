@@ -9,7 +9,7 @@ root `index.html` is a hand-written hub and every project is a folder under it.
 | `/` | The home page: one scrolling page on a starry backdrop, a list of every project at the top, then one project per screen with a screenshot from `home/`. Edit `index.html` directly; a new project is a row in the list (`<nav class="index">`) and a `<section class="proj">`, with its screenshot saved as `home/<name>.webp` (1040×650, the top of the page at 1200×800). | here |
 | `/french/` | Παραμύθια στα γαλλικά — French bedtime picture books with Greek pronunciation and audio. | `~/projects/personal/French` |
 | `/english/` | The English Play Deck — 28 scripted scenes for a TV, with audio. The older printable pack is alongside as a PDF. | `~/projects/personal/English` |
-| `/ecole/` | Les jeux de l'école — school worksheets as games, in French with Greek help and audio. | `$ENV_HOME/personal/ForMyrto/School` (`make publish`) |
+| `/ecole/` | Les jeux de l'école — one app for learning French: the worksheet games, the eleven picture books and the scenes to act (French and English), with Greek help and recorded voices. It replaced `/french/`, `/cartes/` and `/english/`, which stay up, unlinked, until the new app has been checked. | `$ENV_HOME/personal/ForMyrto/School` (`make publish`) |
 | `/frequence/` | Fréquence — the 10 000 most frequent words in four languages, as a game. | `frequence/` |
 | `/transactions/` | Transaction playground — Spring transactions, proxies and connection pools as a game with sequence diagrams. | `transactions/` |
 
