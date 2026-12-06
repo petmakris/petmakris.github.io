@@ -1,0 +1,3102 @@
+[
+ {
+  "rank": 201,
+  "word": "seul",
+  "usage": "The adjective 'seul' means 'alone' or 'single/only'. It changes position for nuance: placed before a noun, it means 'only', but after a noun, it means 'alone' or 'solitary'.",
+  "examples": [
+   {
+    "fr": "Je suis seul ce soir.",
+    "en": "I am alone tonight."
+   },
+   {
+    "fr": "C'est la seule solution.",
+    "en": "It is the only solution."
+   },
+   {
+    "fr": "Elle aime voyager seule.",
+    "en": "She likes to travel alone."
+   },
+   {
+    "fr": "Il habite dans une maison seule.",
+    "en": "He lives in an isolated house."
+   },
+   {
+    "fr": "Ne restez pas seul.",
+    "en": "Don't stay alone."
+   },
+   {
+    "fr": "C'est son seul ami.",
+    "en": "He is her only friend."
+   }
+  ]
+ },
+ {
+  "rank": 202,
+  "word": "aider",
+  "usage": "Aider means 'to help' and is typically followed by 'à' before a verb (e.g., aider à faire) or a direct object when helping a person. It is used in all registers of French.",
+  "examples": [
+   {
+    "fr": "Je peux vous aider ?",
+    "en": "Can I help you?"
+   },
+   {
+    "fr": "Elle aide son frère à faire ses devoirs.",
+    "en": "She is helping her brother with his homework."
+   },
+   {
+    "fr": "Cette crème aide à guérir plus vite.",
+    "en": "This cream helps to heal faster."
+   },
+   {
+    "fr": "Merci de m'avoir aidé.",
+    "en": "Thank you for helping me."
+   },
+   {
+    "fr": "Il faut s'entraider.",
+    "en": "We must help each other."
+   },
+   {
+    "fr": "Cela ne m'aide pas du tout.",
+    "en": "That doesn't help me at all."
+   }
+  ]
+ },
+ {
+  "rank": 203,
+  "word": "air",
+  "usage": "The noun 'air' means 'air' in the physical sense, but it is also frequently used to mean 'tune' (song), 'look', or 'appearance' (e.g., 'avoir l'air'). It is a masculine noun and is standard in register.",
+  "examples": [
+   {
+    "fr": "J'ai besoin d'un peu d'air frais.",
+    "en": "I need a bit of fresh air."
+   },
+   {
+    "fr": "Elle a l'air très heureuse.",
+    "en": "She looks very happy."
+   },
+   {
+    "fr": "Il fredonne un air connu.",
+    "en": "He is humming a well-known tune."
+   },
+   {
+    "fr": "Ces plantes ont besoin d'air.",
+    "en": "These plants need air."
+   },
+   {
+    "fr": "Il a pris un air sérieux.",
+    "en": "He put on a serious look."
+   },
+   {
+    "fr": "Ouvrez la fenêtre pour changer l'air.",
+    "en": "Open the window to change the air."
+   }
+  ]
+ },
+ {
+  "rank": 204,
+  "word": "entre",
+  "usage": "The preposition 'entre' translates to 'between' in English and is used for physical space, time, or relationships involving two or more entities. It is a standard, everyday term with no special register restrictions.",
+  "examples": [
+   {
+    "fr": "Le chat est entre la chaise et le mur.",
+    "en": "The cat is between the chair and the wall."
+   },
+   {
+    "fr": "Nous arriverons entre midi et deux heures.",
+    "en": "We will arrive between noon and two o'clock."
+   },
+   {
+    "fr": "C'est un secret entre nous.",
+    "en": "It is a secret between us."
+   },
+   {
+    "fr": "J'hésite entre le rouge et le bleu.",
+    "en": "I am hesitating between red and blue."
+   },
+   {
+    "fr": "Il y a une grande différence entre les deux.",
+    "en": "There is a big difference between the two."
+   },
+   {
+    "fr": "La réunion aura lieu entre amis.",
+    "en": "The meeting will take place among friends."
+   }
+  ]
+ },
+ {
+  "rank": 205,
+  "word": "papa",
+  "usage": "Papa is the standard, informal French word for dad, used primarily by children or within family contexts. It is very common in everyday spoken French.",
+  "examples": [
+   {
+    "fr": "Mon papa travaille beaucoup.",
+    "en": "My dad works a lot."
+   },
+   {
+    "fr": "Où est papa ?",
+    "en": "Where is dad?"
+   },
+   {
+    "fr": "J'ai parlé à papa ce matin.",
+    "en": "I spoke to dad this morning."
+   },
+   {
+    "fr": "Papa, peux-tu m'aider ?",
+    "en": "Dad, can you help me?"
+   },
+   {
+    "fr": "C'est la voiture de papa.",
+    "en": "This is dad's car."
+   },
+   {
+    "fr": "Mon papa adore cuisiner.",
+    "en": "My dad loves to cook."
+   }
+  ]
+ },
+ {
+  "rank": 206,
+  "word": "passe",
+  "usage": "The noun 'passe' has various meanings ranging from a sports pass to a difficult phase. It is a common, standard term, but make sure not to confuse it with the verb form or past participle 'passé'.",
+  "examples": [
+   {
+    "fr": "Il a raté sa passe.",
+    "en": "He missed his pass."
+   },
+   {
+    "fr": "C'est une mauvaise passe.",
+    "en": "It is a rough patch."
+   },
+   {
+    "fr": "Il me faut un laissez-passez.",
+    "en": "I need a pass."
+   },
+   {
+    "fr": "Que se passe-t-il ici ?",
+    "en": "What is happening here?"
+   },
+   {
+    "fr": "Le temps passe vite.",
+    "en": "Time passes quickly."
+   },
+   {
+    "fr": "La mode passe, le style reste.",
+    "en": "Fashion passes, style remains."
+   }
+  ]
+ },
+ {
+  "rank": 207,
+  "word": "aurais",
+  "usage": "\"Aurais\" is the first and second-person singular conditional form of \"avoir\" (to have), meaning \"would have\". It is standard in register and is frequently used to express hypothetical situations or in the past conditional (e.g., \"j'aurais su\").",
+  "examples": [
+   {
+    "fr": "J'aurais une question.",
+    "en": "I would have a question."
+   },
+   {
+    "fr": "Tu aurais le temps demain ?",
+    "en": "Would you have time tomorrow?"
+   },
+   {
+    "fr": "S'il avait su, il serait venu.",
+    "en": "If he had known, he would have come."
+   },
+   {
+    "fr": "J'aurais aimé venir.",
+    "en": "I would have liked to come."
+   },
+   {
+    "fr": "Elle aurait préféré rester.",
+    "en": "She would have preferred to stay."
+   },
+   {
+    "fr": "Nous aurions dû le faire.",
+    "en": "We should have done it."
+   }
+  ]
+ },
+ {
+  "rank": 208,
+  "word": "problème",
+  "usage": "The noun 'problème' means 'problem' or 'issue' and is masculine (le problème). It is widely used in both formal and informal contexts.",
+  "examples": [
+   {
+    "fr": "J'ai un problème.",
+    "en": "I have a problem."
+   },
+   {
+    "fr": "Il y a un problème.",
+    "en": "There is a problem."
+   },
+   {
+    "fr": "C'est sans problème.",
+    "en": "No problem."
+   },
+   {
+    "fr": "Quel est le problème ?",
+    "en": "What is the problem?"
+   },
+   {
+    "fr": "Ce n'est pas un problème.",
+    "en": "That's not a problem."
+   },
+   {
+    "fr": "Il a résolu le problème.",
+    "en": "He solved the problem."
+   }
+  ]
+ },
+ {
+  "rank": 209,
+  "word": "ah",
+  "usage": "The interjection \"ah\" is commonly used in French to express various emotions like surprise, realization, or understanding. Its register is generally informal, and tone is conveyed through intonation.",
+  "examples": [
+   {
+    "fr": "Ah, je comprends maintenant.",
+    "en": "Ah, I understand now."
+   },
+   {
+    "fr": "Ah bon ? Je ne savais pas.",
+    "en": "Oh really? I didn't know."
+   },
+   {
+    "fr": "Ah, te voilà enfin !",
+    "en": "Ah, there you are at last!"
+   },
+   {
+    "fr": "Ah non, c'est impossible.",
+    "en": "Oh no, that's impossible."
+   },
+   {
+    "fr": "Ah oui, c'est une excellente idée.",
+    "en": "Ah yes, that is an excellent idea."
+   },
+   {
+    "fr": "Ah ! J'ai oublié mes clés.",
+    "en": "Ah! I forgot my keys."
+   }
+  ]
+ },
+ {
+  "rank": 210,
+  "word": "peur",
+  "usage": "Peur means fear and is feminine. Unlike English, French uses the verb avoir (to have) with peur to express being afraid (e.g., avoir peur).",
+  "examples": [
+   {
+    "fr": "J'ai peur du noir.",
+    "en": "I am afraid of the dark."
+   },
+   {
+    "fr": "Elle a peur de l'échec.",
+    "en": "She is afraid of failure."
+   },
+   {
+    "fr": "N'aie pas peur.",
+    "en": "Don't be afraid."
+   },
+   {
+    "fr": "Il tremble de peur.",
+    "en": "He is trembling with fear."
+   },
+   {
+    "fr": "La peur m'a paralysé.",
+    "en": "Fear paralyzed me."
+   },
+   {
+    "fr": "J'ai peur qu'il pleuve.",
+    "en": "I am afraid that it will rain."
+   }
+  ]
+ },
+ {
+  "rank": 211,
+  "word": "regarde",
+  "usage": "\"Regarde\" is the second-person singular imperative and first/third-person singular present form of \"regarder\" (to look at). It is informal and used very commonly in daily conversation to direct someone's attention.",
+  "examples": [
+   {
+    "fr": "Regarde cette belle voiture.",
+    "en": "Look at this nice car."
+   },
+   {
+    "fr": "Regarde-moi quand je te parle.",
+    "en": "Look at me when I'm talking to you."
+   },
+   {
+    "fr": "Je regarde un film ce soir.",
+    "en": "I am watching a movie tonight."
+   },
+   {
+    "fr": "Regarde par la fenêtre, il pleut.",
+    "en": "Look out the window, it's raining."
+   },
+   {
+    "fr": "Tu regardes quoi sur ton téléphone ?",
+    "en": "What are you looking at on your phone?"
+   },
+   {
+    "fr": "Regarde comme c'est mignon !",
+    "en": "Look how cute that is!"
+   }
+  ]
+ },
+ {
+  "rank": 212,
+  "word": "voulez",
+  "usage": "\"Voulez\" is the second-person plural or polite singular conjugation of \"vouloir\" (to want). It is standard register, commonly used for polite requests and questions, often paired with \"s'il vous plaît\".",
+  "examples": [
+   {
+    "fr": "Voulez-vous un café ?",
+    "en": "Do you want a coffee?"
+   },
+   {
+    "fr": "Que voulez-vous faire ?",
+    "en": "What do you want to do?"
+   },
+   {
+    "fr": "Voulez-vous venir avec nous ?",
+    "en": "Do you want to come with us?"
+   },
+   {
+    "fr": "Je sais ce que vous voulez.",
+    "en": "I know what you want."
+   },
+   {
+    "fr": "Voulez-vous répéter, s'il vous plaît ?",
+    "en": "Could you repeat that, please?"
+   },
+   {
+    "fr": "Où voulez-vous aller ?",
+    "en": "Where do you want to go?"
+   }
+  ]
+ },
+ {
+  "rank": 213,
+  "word": "gars",
+  "usage": "Gars translates to 'guy' or 'fellow' in English and is widely used in informal or familiar contexts. Note that the final 's' is silent.",
+  "examples": [
+   {
+    "fr": "C'est un sympa ce gars.",
+    "en": "This guy is nice."
+   },
+   {
+    "fr": "Hé les gars, venez ici !",
+    "en": "Hey guys, come here!"
+   },
+   {
+    "fr": "Je connais ce gars.",
+    "en": "I know that guy."
+   },
+   {
+    "fr": "C'est un bon gars.",
+    "en": "He's a good guy."
+   },
+   {
+    "fr": "Tu as vu ce gars ?",
+    "en": "Did you see that guy?"
+   },
+   {
+    "fr": "Les gars sont prêts.",
+    "en": "The guys are ready."
+   }
+  ]
+ },
+ {
+  "rank": 214,
+  "word": "trouvé",
+  "usage": "Trouvé is the past participle of the verb trouver (to find). It is commonly used in everyday speech to express that you have located something you were looking for, or made a discovery.",
+  "examples": [
+   {
+    "fr": "J'ai trouvé mes clés.",
+    "en": "I found my keys."
+   },
+   {
+    "fr": "Elle a trouvé un bon restaurant.",
+    "en": "She found a good restaurant."
+   },
+   {
+    "fr": "Nous avons trouvé une solution.",
+    "en": "We found a solution."
+   },
+   {
+    "fr": "Il a trouvé son chat dans le jardin.",
+    "en": "He found his cat in the garden."
+   },
+   {
+    "fr": "Tu as trouvé ton livre ?",
+    "en": "Did you find your book?"
+   },
+   {
+    "fr": "Ils ont trouvé le film très drôle.",
+    "en": "They found the movie very funny."
+   }
+  ]
+ },
+ {
+  "rank": 215,
+  "word": "fils",
+  "usage": "\"Fils\" means \"son\" in English and is used in all registers of standard French. Note that the 's' at the end is pronounced, unlike many other French final consonants, and it sounds distinct from \"fil\" (thread).",
+  "examples": [
+   {
+    "fr": "C'est mon fils aîné.",
+    "en": "He is my eldest son."
+   },
+   {
+    "fr": "Ils ont trois fils.",
+    "en": "They have three sons."
+   },
+   {
+    "fr": "Son fils adore le football.",
+    "en": "His son loves soccer."
+   },
+   {
+    "fr": "Le fils de mon voisin est médecin.",
+    "en": "My neighbor's son is a doctor."
+   },
+   {
+    "fr": "Il est fier de son fils.",
+    "en": "He is proud of his son."
+   },
+   {
+    "fr": "Où est ton fils ?",
+    "en": "Where is your son?"
+   }
+  ]
+ },
+ {
+  "rank": 216,
+  "word": "attends",
+  "usage": "Attends is the informal second-person singular imperative of attendre, meaning 'wait' or 'hold on'. Use it primarily with friends, family, or children, and be careful not to confuse it with 'attendez' for formal or plural contexts.",
+  "examples": [
+   {
+    "fr": "Attends une minute.",
+    "en": "Wait a minute."
+   },
+   {
+    "fr": "Attends-moi ici.",
+    "en": "Wait for me here."
+   },
+   {
+    "fr": "Attends, je ne comprends pas.",
+    "en": "Hold on, I don't understand."
+   },
+   {
+    "fr": "Attends un peu.",
+    "en": "Just you wait."
+   },
+   {
+    "fr": "Attends, c'est une blague ?",
+    "en": "Wait, is this a joke?"
+   },
+   {
+    "fr": "Attends la fin de la vidéo.",
+    "en": "Wait for the end of the video."
+   }
+  ]
+ },
+ {
+  "rank": 217,
+  "word": "savez",
+  "usage": "\"Savez\" is the second-person plural (vous) or formal singular present form of the verb \"savoir\" (to know facts or how to do something). Note that savoir is used for knowledge, whereas \"connaître\" is used for being familiar with people, places, or things.",
+  "examples": [
+   {
+    "fr": "Savez-vous où est la gare ?",
+    "en": "Do you know where the station is?"
+   },
+   {
+    "fr": "Je sais que tu as raison.",
+    "en": "I know that you are right."
+   },
+   {
+    "fr": "Savez-vous parler français ?",
+    "en": "Do you know how to speak French?"
+   },
+   {
+    "fr": "Ils ne savent pas la réponse.",
+    "en": "They do not know the answer."
+   },
+   {
+    "fr": "Sais-tu nager ?",
+    "en": "Do you know how to swim?"
+   },
+   {
+    "fr": "Nous savons ce qui s'est passé.",
+    "en": "We know what happened."
+   }
+  ]
+ },
+ {
+  "rank": 218,
+  "word": "trouver",
+  "usage": "Trouver means 'to find' in French and is a regular -er verb used in everyday contexts. It is also commonly used with an adjective to express an opinion, meaning 'to think' or 'to find that'.",
+  "examples": [
+   {
+    "fr": "J'ai trouvé mes clés.",
+    "en": "I found my keys."
+   },
+   {
+    "fr": "Tu trouves ce film intéressant ?",
+    "en": "Do you find this movie interesting?"
+   },
+   {
+    "fr": "Elle a trouvé un bon travail.",
+    "en": "She found a good job."
+   },
+   {
+    "fr": "Je trouve qu'il a raison.",
+    "en": "I think he is right."
+   },
+   {
+    "fr": "Où est-ce que je peux trouver du pain ?",
+    "en": "Where can I find some bread?"
+   },
+   {
+    "fr": "Nous n'avons rien trouvé.",
+    "en": "We didn't find anything."
+   }
+  ]
+ },
+ {
+  "rank": 219,
+  "word": "trois",
+  "usage": "Trois means 'three' and is used in everyday contexts for counting. Remember that the final 's' is generally silent unless followed by a vowel with a liaison.",
+  "examples": [
+   {
+    "fr": "J'ai trois chats.",
+    "en": "I have three cats."
+   },
+   {
+    "fr": "Il est trois heures.",
+    "en": "It is three o'clock."
+   },
+   {
+    "fr": "Donne-moi trois pommes.",
+    "en": "Give me three apples."
+   },
+   {
+    "fr": "Nous avons trois enfants.",
+    "en": "We have three children."
+   },
+   {
+    "fr": "Habitez-vous au troisième étage ?",
+    "en": "Do you live on the third floor?"
+   },
+   {
+    "fr": "Attends-moi trois minutes.",
+    "en": "Wait for me three minutes."
+   }
+  ]
+ },
+ {
+  "rank": 220,
+  "word": "assez",
+  "usage": "Assez generally means 'enough' or 'quite' and is used in everyday conversation. Be careful with word order: unlike English, 'assez' usually comes before the adjective or adverb it modifies.",
+  "examples": [
+   {
+    "fr": "J'ai assez mangé.",
+    "en": "I have eaten enough."
+   },
+   {
+    "fr": "Il fait assez chaud aujourd'hui.",
+    "en": "It is warm enough today."
+   },
+   {
+    "fr": "Tu as assez d'argent ?",
+    "en": "Do you have enough money?"
+   },
+   {
+    "fr": "Ce livre est assez intéressant.",
+    "en": "This book is quite interesting."
+   },
+   {
+    "fr": "Nous avons assez de temps.",
+    "en": "We have enough time."
+   },
+   {
+    "fr": "Elle court assez vite.",
+    "en": "She runs fast enough."
+   }
+  ]
+ },
+ {
+  "rank": 221,
+  "word": "famille",
+  "usage": "Famille is a feminine noun meaning 'family'. It is standard register and commonly used in both formal and informal contexts. Note that it is singular in French even when referring to multiple members.",
+  "examples": [
+   {
+    "fr": "Ma famille habite à Paris.",
+    "en": "My family lives in Paris."
+   },
+   {
+    "fr": "C'est un secret de famille.",
+    "en": "It's a family secret."
+   },
+   {
+    "fr": "Je passe Noël en famille.",
+    "en": "I'm spending Christmas with my family."
+   },
+   {
+    "fr": "Il a une grande famille.",
+    "en": "He has a large family."
+   },
+   {
+    "fr": "Toute la famille est là.",
+    "en": "The whole family is here."
+   },
+   {
+    "fr": "Elle ressemble à sa famille.",
+    "en": "She looks like her family."
+   }
+  ]
+ },
+ {
+  "rank": 222,
+  "word": "dû",
+  "usage": "Dû is the past participle of the verb devoir (to have to / must) and requires a circumflex accent in the masculine singular to distinguish it from the contraction du. It is commonly used in standard French to express past obligation, necessity, or inevitability.",
+  "examples": [
+   {
+    "fr": "J'ai dû partir tôt.",
+    "en": "I had to leave early."
+   },
+   {
+    "fr": "Il a dû rater son train.",
+    "en": "He must have missed his train."
+   },
+   {
+    "fr": "Nous avons dû attendre longtemps.",
+    "en": "We had to wait a long time."
+   },
+   {
+    "fr": "Elle a dû refuser l'offre.",
+    "en": "She had to turn down the offer."
+   },
+   {
+    "fr": "Vous avez dû faire une erreur.",
+    "en": "You must have made a mistake."
+   },
+   {
+    "fr": "Ils ont dû annuler le voyage.",
+    "en": "They had to cancel the trip."
+   }
+  ]
+ },
+ {
+  "rank": 223,
+  "word": "eh",
+  "usage": "Eh is an interjection used to express surprise, hesitation, or to call for attention, common in informal spoken French. It can also form part of expressions like 'eh bien' (well).",
+  "examples": [
+   {
+    "fr": "Eh bien, allons-y !",
+    "en": "Well, let's go!"
+   },
+   {
+    "fr": "Eh oui, c'est la vie.",
+    "en": "Oh yes, that's life."
+   },
+   {
+    "fr": "Eh regarde là-bas !",
+    "en": "Hey, look over there!"
+   },
+   {
+    "fr": "Eh non, je n'ai pas le temps.",
+    "en": "Oh no, I don't have time."
+   },
+   {
+    "fr": "Eh oh, tu m'écoutes ?",
+    "en": "Hey, are you listening to me?"
+   },
+   {
+    "fr": "Eh bien, je ne sais pas quoi dire.",
+    "en": "Well, I don't know what to say."
+   }
+  ]
+ },
+ {
+  "rank": 224,
+  "word": "toutes",
+  "usage": "Toutes is the feminine plural form of 'tout', meaning 'all' or 'every'. It is used before feminine plural nouns or as a pronoun, and the 's' is usually pronounced when it precedes a vowel or stands alone.",
+  "examples": [
+   {
+    "fr": "Toutes les filles sont là.",
+    "en": "All the girls are here."
+   },
+   {
+    "fr": "Je les veux toutes.",
+    "en": "I want all of them (feminine)."
+   },
+   {
+    "fr": "Toutes mes amies viennent.",
+    "en": "All my friends are coming."
+   },
+   {
+    "fr": "Elle a mangé toutes les pommes.",
+    "en": "She ate all the apples."
+   },
+   {
+    "fr": "Nous étions toutes fatiguées.",
+    "en": "We were all tired (feminine group)."
+   },
+   {
+    "fr": "Toutes les heures comptent.",
+    "en": "Every hour counts."
+   }
+  ]
+ },
+ {
+  "rank": 225,
+  "word": "plaît",
+  "usage": "Used formally as \"s'il vous plaît\" and informally as \"s'il te plaît\" to mean \"please\". Be careful to match the pronoun (vous vs. tu) to your relationship with the person you are addressing.",
+  "examples": [
+   {
+    "fr": "Un café, s'il vous plaît.",
+    "en": "A coffee, please."
+   },
+   {
+    "fr": "Passe-moi le sel, s'il te plaît.",
+    "en": "Pass me the salt, please."
+   },
+   {
+    "fr": "Répétez, s'il vous plaît.",
+    "en": "Repeat that, please."
+   },
+   {
+    "fr": "Aide-moi, s'il te plaît.",
+    "en": "Help me, please."
+   },
+   {
+    "fr": "Une table pour deux, s'il vous plaît.",
+    "en": "A table for two, please."
+   },
+   {
+    "fr": "Écoute-moi, s'il te plaît.",
+    "en": "Listen to me, please."
+   }
+  ]
+ },
+ {
+  "rank": 226,
+  "word": "pourrait",
+  "usage": "\"Pourrait\" is the conditional form of \"pouvoir\" (to be able to), meaning \"could\" or \"might.\" It is used in polite requests, hypotheses, and polite suggestions, and is suitable for both formal and informal contexts.",
+  "examples": [
+   {
+    "fr": "Pourrais-tu m'aider ?",
+    "en": "Could you help me?"
+   },
+   {
+    "fr": "Il pourrait pleuvoir demain.",
+    "en": "It might rain tomorrow."
+   },
+   {
+    "fr": "Pourriez-vous répéter, s'il vous plaît ?",
+    "en": "Could you repeat, please?"
+   },
+   {
+    "fr": "Ça pourrait être une bonne idée.",
+    "en": "That could be a good idea."
+   },
+   {
+    "fr": "Elle pourrait arriver en retard.",
+    "en": "She might arrive late."
+   },
+   {
+    "fr": "On pourrait aller au cinéma ce soir.",
+    "en": "We could go to the movies tonight."
+   }
+  ]
+ },
+ {
+  "rank": 227,
+  "word": "travail",
+  "usage": "Travail means 'work' or 'job' and is a masculine noun. Note that its plural form is 'travaux', which also commonly refers to construction or renovation work.",
+  "examples": [
+   {
+    "fr": "Je commence le travail à huit heures.",
+    "en": "I start work at eight o'clock."
+   },
+   {
+    "fr": "Il est fatigué après une longue journée de travail.",
+    "en": "He is tired after a long day of work."
+   },
+   {
+    "fr": "Mon travail consiste à gérer les clients.",
+    "en": "My job consists of managing clients."
+   },
+   {
+    "fr": "Nous avons des travaux dans notre rue.",
+    "en": "We have construction work on our street."
+   },
+   {
+    "fr": "C'est un travail d'équipe.",
+    "en": "It is teamwork."
+   },
+   {
+    "fr": "Elle cherche un nouveau travail.",
+    "en": "She is looking for a new job."
+   }
+  ]
+ },
+ {
+  "rank": 228,
+  "word": "pris",
+  "usage": "Pris is the past participle of the verb prendre (to take). It is commonly used in everyday language for physical objects, abstract concepts, or fixed expressions like 'être pris' (to be busy).",
+  "examples": [
+   {
+    "fr": "J'ai pris le train ce matin.",
+    "en": "I took the train this morning."
+   },
+   {
+    "fr": "Il a pris une décision importante.",
+    "en": "He made an important decision."
+   },
+   {
+    "fr": "Je suis désolé, je suis pris ce soir.",
+    "en": "I'm sorry, I'm busy tonight."
+   },
+   {
+    "fr": "La place est déjà prise.",
+    "en": "The seat is already taken."
+   },
+   {
+    "fr": "Elle a pris un coup de soleil.",
+    "en": "She got sunburned."
+   },
+   {
+    "fr": "Le voleur a été pris par la police.",
+    "en": "The thief was caught by the police."
+   }
+  ]
+ },
+ {
+  "rank": 229,
+  "word": "pu",
+  "usage": "Pu is the past participle of the verb 'pouvoir' (to be able to / can), used primarily in compound tenses like the passé composé with 'avoir'. It is standard register and is frequently followed by an infinitive verb.",
+  "examples": [
+   {
+    "fr": "J'ai pu terminer mon travail.",
+    "en": "I was able to finish my work."
+   },
+   {
+    "fr": "Elle n'a pas pu venir hier.",
+    "en": "She couldn't come yesterday."
+   },
+   {
+    "fr": "As-tu pu trouver les billets ?",
+    "en": "Were you able to find the tickets?"
+   },
+   {
+    "fr": "Nous avons pu nous reposer un peu.",
+    "en": "We were able to rest a little."
+   },
+   {
+    "fr": "Ils n'ont pu rien faire pour aider.",
+    "en": "They could do nothing to help."
+   },
+   {
+    "fr": "Qui a pu faire une chose pareille ?",
+    "en": "Who could have done such a thing?"
+   }
+  ]
+ },
+ {
+  "rank": 230,
+  "word": "tête",
+  "usage": "Tête translates to head and is used both literally for anatomy and figuratively in common idioms. It belongs to standard register and is a feminine noun.",
+  "examples": [
+   {
+    "fr": "J'ai mal à la tête.",
+    "en": "I have a headache."
+   },
+   {
+    "fr": "Il a baissé la tête.",
+    "en": "He lowered his head."
+   },
+   {
+    "fr": "Elle a toujours de bonnes idées en tête.",
+    "en": "She always has good ideas in mind."
+   },
+   {
+    "fr": "Mets ton bonnet sur ta tête.",
+    "en": "Put your beanie on your head."
+   },
+   {
+    "fr": "Il est le chef de file de ce groupe.",
+    "en": "He is at the head of this group."
+   },
+   {
+    "fr": "Garde la tête froide.",
+    "en": "Keep a cool head."
+   }
+  ]
+ },
+ {
+  "rank": 231,
+  "word": "quelle",
+  "usage": "Quelle is the feminine singular form of the interrogative adjective meaning 'which' or 'what'. It must agree in gender and number with the noun it modifies, though it sounds identical to its masculine counterpart 'quel'.",
+  "examples": [
+   {
+    "fr": "Quelle heure est-il ?",
+    "en": "What time is it?"
+   },
+   {
+    "fr": "Quelle robe préférez-vous ?",
+    "en": "Which dress do you prefer?"
+   },
+   {
+    "fr": "Quelle est votre adresse ?",
+    "en": "What is your address?"
+   },
+   {
+    "fr": "Quelle belle journée !",
+    "en": "What a lovely day!"
+   },
+   {
+    "fr": "De quelle couleur est la voiture ?",
+    "en": "What color is the car?"
+   },
+   {
+    "fr": "Quelle langue parlez-vous ?",
+    "en": "Which language do you speak?"
+   }
+  ]
+ },
+ {
+  "rank": 232,
+  "word": "sait",
+  "usage": "Sait is the third-person singular present form of 'savoir', used to express knowledge of facts, information, or how to do something. Do not confuse it with 'connaître', which is used for being familiar with people or places.",
+  "examples": [
+   {
+    "fr": "Il sait parler espagnol.",
+    "en": "He knows how to speak Spanish."
+   },
+   {
+    "fr": "Elle sait où est la clé.",
+    "en": "She knows where the key is."
+   },
+   {
+    "fr": "Mon frère sait cuisiner.",
+    "en": "My brother knows how to cook."
+   },
+   {
+    "fr": "Personne ne sait la vérité.",
+    "en": "Nobody knows the truth."
+   },
+   {
+    "fr": "Il sait ce qu'il veut.",
+    "en": "He knows what he wants."
+   },
+   {
+    "fr": "Le professeur sait tout.",
+    "en": "The teacher knows everything."
+   }
+  ]
+ },
+ {
+  "rank": 233,
+  "word": "sommes",
+  "usage": "\"Sommes\" is the first-person plural present form of the verb \"être\" (to be), meaning \"we are\". It is standard register and is also commonly used as the auxiliary verb for certain past-tense verbs.",
+  "examples": [
+   {
+    "fr": "Nous sommes contents.",
+    "en": "We are happy."
+   },
+   {
+    "fr": "Où sommes-nous ?",
+    "en": "Where are we?"
+   },
+   {
+    "fr": "Nous sommes arrivés hier.",
+    "en": "We arrived yesterday."
+   },
+   {
+    "fr": "Nous sommes fatigués.",
+    "en": "We are tired."
+   },
+   {
+    "fr": "Nous sommes en retard.",
+    "en": "We are late."
+   },
+   {
+    "fr": "Sommes-nous prêts ?",
+    "en": "Are we ready?"
+   }
+  ]
+ },
+ {
+  "rank": 234,
+  "word": "appelle",
+  "usage": "Appelle is the present tense form of the verb appeler (to call) for je, il, elle, and on. It takes a double 'l' before silent 'e' endings, and it is commonly used for both phone calls and shouting to someone.",
+  "examples": [
+   {
+    "fr": "J'appelle mon ami.",
+    "en": "I am calling my friend."
+   },
+   {
+    "fr": "Il appelle un taxi.",
+    "en": "He is calling a taxi."
+   },
+   {
+    "fr": "Elle appelle sa mère tous les jours.",
+    "en": "She calls her mother every day."
+   },
+   {
+    "fr": "On appelle la police !",
+    "en": "Let's call the police!"
+   },
+   {
+    "fr": "Qu'est-ce que tu m'appelles ?",
+    "en": "What are you calling me?"
+   },
+   {
+    "fr": "Le chat appelle son maître.",
+    "en": "The cat is calling its owner."
+   }
+  ]
+ },
+ {
+  "rank": 235,
+  "word": "quelques",
+  "usage": "Quelques means 'some' or 'a few' and is always followed by a plural countable noun. It is used in everyday, neutral contexts to indicate an indefinite, small quantity.",
+  "examples": [
+   {
+    "fr": "J'ai quelques questions.",
+    "en": "I have a few questions."
+   },
+   {
+    "fr": "Il a mangé quelques biscuits.",
+    "en": "He ate some cookies."
+   },
+   {
+    "fr": "Revenez dans quelques minutes.",
+    "en": "Come back in a few minutes."
+   },
+   {
+    "fr": "Nous avons visité quelques musées.",
+    "en": "We visited a few museums."
+   },
+   {
+    "fr": "Elle a acheté quelques livres.",
+    "en": "She bought some books."
+   },
+   {
+    "fr": "Donnez-moi quelques jours.",
+    "en": "Give me a few days."
+   }
+  ]
+ },
+ {
+  "rank": 236,
+  "word": "faites",
+  "usage": "\"Faites\" is the second-person plural (vous) and formal imperative form of the verb \"faire\" (to do/make). Watch out for its irregular pronunciation, where the final \"es\" is silent.",
+  "examples": [
+   {
+    "fr": "Faites attention, s'il vous plaît.",
+    "en": "Pay attention, please."
+   },
+   {
+    "fr": "Qu'est-ce que vous faites ce soir ?",
+    "en": "What are you doing tonight?"
+   },
+   {
+    "fr": "Faites vos devoirs.",
+    "en": "Do your homework."
+   },
+   {
+    "fr": "Faites comme chez vous.",
+    "en": "Make yourself at home."
+   },
+   {
+    "fr": "Faites-moi savoir si vous venez.",
+    "en": "Let me know if you are coming."
+   },
+   {
+    "fr": "Ne faites pas de bruit.",
+    "en": "Do not make any noise."
+   }
+  ]
+ },
+ {
+  "rank": 237,
+  "word": "partir",
+  "usage": "\"Partir\" means to leave, depart, or go away, and is generally used when someone is setting off on a trip or exiting a place. Be careful not to confuse it with \"sortir\" (to go out) or \"quitter\" (to leave a specific person or place, which requires a direct object).",
+  "examples": [
+   {
+    "fr": "Je pars en vacances demain.",
+    "en": "I am leaving on vacation tomorrow."
+   },
+   {
+    "fr": "À quelle heure est-ce que tu pars ?",
+    "en": "What time are you leaving?"
+   },
+   {
+    "fr": "Le train part dans dix minutes.",
+    "en": "The train leaves in ten minutes."
+   },
+   {
+    "fr": "Elle est partie sans dire au revoir.",
+    "en": "She left without saying goodbye."
+   },
+   {
+    "fr": "Nous partons tôt le matin.",
+    "en": "We are leaving early in the morning."
+   },
+   {
+    "fr": "Il est temps de partir.",
+    "en": "It is time to go."
+   }
+  ]
+ },
+ {
+  "rank": 238,
+  "word": "vite",
+  "usage": "\"Vite\" means quickly or fast, and is a common adverb used in everyday speech. Be careful not to confuse it with the adjective \"rapide\" (fast).",
+  "examples": [
+   {
+    "fr": "Dépêche-toi, vite !",
+    "en": "Hurry up, quickly!"
+   },
+   {
+    "fr": "Il mange très vite.",
+    "en": "He eats very fast."
+   },
+   {
+    "fr": "Viens vite ici.",
+    "en": "Come here quickly."
+   },
+   {
+    "fr": "Le temps passe vite.",
+    "en": "Time goes by fast."
+   },
+   {
+    "fr": "J'ai fini vite.",
+    "en": "I finished quickly."
+   },
+   {
+    "fr": "Lis ce livre, il est vite lu.",
+    "en": "Read this book, it is a quick read."
+   }
+  ]
+ },
+ {
+  "rank": 239,
+  "word": "arrête",
+  "usage": "\"Arrête\" is the imperative form of the verb \"arrêter\" (to stop), used in informal contexts to tell someone to cease an action. Be careful not to confuse it with \"gare\" or \"halte\", as \"arrête\" is the most common everyday choice for \"stop it!\".",
+  "examples": [
+   {
+    "fr": "Arrête de faire ça !",
+    "en": "Stop doing that!"
+   },
+   {
+    "fr": "Arrêtez, s'il vous plaît.",
+    "en": "Stop, please."
+   },
+   {
+    "fr": "Il pleut, arrête de te plaindre.",
+    "en": "It's raining, stop complaining."
+   },
+   {
+    "fr": "Arrête tes bêtises.",
+    "en": "Cut it out."
+   },
+   {
+    "fr": "Le train s'arrête ici.",
+    "en": "The train stops here."
+   },
+   {
+    "fr": "Arrête de parler trop vite.",
+    "en": "Stop speaking too fast."
+   }
+  ]
+ },
+ {
+  "rank": 240,
+  "word": "seule",
+  "usage": "Seule is the feminine singular form of seul, meaning alone or only. It agrees in gender and number with the noun or pronoun it modifies.",
+  "examples": [
+   {
+    "fr": "Elle est seule chez elle.",
+    "en": "She is home alone."
+   },
+   {
+    "fr": "Cette fille voyage seule.",
+    "en": "That girl is traveling alone."
+   },
+   {
+    "fr": "Je veux rester seule un moment.",
+    "en": "I want to be left alone for a moment."
+   },
+   {
+    "fr": "La seule solution est de partir.",
+    "en": "The only solution is to leave."
+   },
+   {
+    "fr": "Elle est la seule à savoir la vérité.",
+    "en": "She is the only one who knows the truth."
+   },
+   {
+    "fr": "Sa maison est au milieu de nulle part, toute seule.",
+    "en": "Her house is in the middle of nowhere, all alone."
+   }
+  ]
+ },
+ {
+  "rank": 241,
+  "word": "serait",
+  "usage": "Serait is the third-person singular conditional form of the verb 'être' (to be), translating to 'would be'. It is also frequently used in conditional contexts to express uncertainty or unverified news in journalistic writing.",
+  "examples": [
+   {
+    "fr": "Ce serait une excellente idée.",
+    "en": "That would be an excellent idea."
+   },
+   {
+    "fr": "Il a dit qu'il serait en retard.",
+    "en": "He said he would be late."
+   },
+   {
+    "fr": "Le président serait malade.",
+    "en": "The president is reportedly ill."
+   },
+   {
+    "fr": "Sans ton aide, ce serait impossible.",
+    "en": "Without your help, it would be impossible."
+   },
+   {
+    "fr": "Où est-ce qu'il serait en ce moment ?",
+    "en": "Where could he possibly be right now?"
+   },
+   {
+    "fr": "La réunion serait annulée.",
+    "en": "The meeting is apparently cancelled."
+   }
+  ]
+ },
+ {
+  "rank": 242,
+  "word": "voiture",
+  "usage": "Voiture is the standard, everyday French word for a car. It is a feminine noun, so you will use 'la' or 'une' with it.",
+  "examples": [
+   {
+    "fr": "Ma voiture est bleue.",
+    "en": "My car is blue."
+   },
+   {
+    "fr": "Je vais au travail en voiture.",
+    "en": "I go to work by car."
+   },
+   {
+    "fr": "Elle achète une nouvelle voiture.",
+    "en": "She is buying a new car."
+   },
+   {
+    "fr": "Où est-ce que tu as garé la voiture ?",
+    "en": "Where did you park the car?"
+   },
+   {
+    "fr": "Cette voiture roule très vite.",
+    "en": "This car drives very fast."
+   },
+   {
+    "fr": "Nous voyageons en voiture cet été.",
+    "en": "We are traveling by car this summer."
+   }
+  ]
+ },
+ {
+  "rank": 243,
+  "word": "enfants",
+  "usage": "Enfants means 'children' and is the standard plural form of enfant. Be careful with pronunciation: the 'ts' at the end is silent when followed by a consonant.",
+  "examples": [
+   {
+    "fr": "Les enfants jouent dans le parc.",
+    "en": "The children are playing in the park."
+   },
+   {
+    "fr": "J'ai trois enfants.",
+    "en": "I have three children."
+   },
+   {
+    "fr": "Où sont les enfants ?",
+    "en": "Where are the children?"
+   },
+   {
+    "fr": "Ces enfants sont très polis.",
+    "en": "These children are very polite."
+   },
+   {
+    "fr": "Il faut penser aux enfants.",
+    "en": "We must think of the children."
+   },
+   {
+    "fr": "Les enfants dorment déjà.",
+    "en": "The children are already sleeping."
+   }
+  ]
+ },
+ {
+  "rank": 244,
+  "word": "tuer",
+  "usage": "Tuer means 'to kill' and is standard in both literal and figurative registers. A common colloquial gotcha is its use in the expression 'se tuer à', meaning 'to go to great lengths' or 'to bust a gut' doing something.",
+  "examples": [
+   {
+    "fr": "Le chasseur a tué le cerf.",
+    "en": "The hunter killed the deer."
+   },
+   {
+    "fr": "Ce bruit me tue.",
+    "en": "This noise is killing me."
+   },
+   {
+    "fr": "Il ne faut pas tuer le temps.",
+    "en": "We must not kill time."
+   },
+   {
+    "fr": "Elle se tue à lui répéter.",
+    "en": "She kills herself repeating it to him."
+   },
+   {
+    "fr": "Le froid a tué les plantes.",
+    "en": "The cold killed the plants."
+   },
+   {
+    "fr": "Cette nouvelle l'a tué.",
+    "en": "This news crushed him."
+   }
+  ]
+ },
+ {
+  "rank": 245,
+  "word": "merde",
+  "usage": "Merde translates to shit and is a very common vulgar expletive used to express frustration or bad luck. However, it is uniquely used in the performing arts as a way to wish someone good luck, similar to 'break a leg'.",
+  "examples": [
+   {
+    "fr": "Merde, j'ai raté mon train.",
+    "en": "Shit, I missed my train."
+   },
+   {
+    "fr": "Dis donc, c'est le merde ici !",
+    "en": "Man, it's a mess here!"
+   },
+   {
+    "fr": "Merde pour ton examen demain.",
+    "en": "Good luck on your exam tomorrow."
+   },
+   {
+    "fr": "Il est dans la merde jusqu'au cou.",
+    "en": "He is in deep trouble."
+   },
+   {
+    "fr": "Oh merde, j'ai oublié mes clés.",
+    "en": "Oh shit, I forgot my keys."
+   },
+   {
+    "fr": "Arrête de dire des merdes.",
+    "en": "Stop talking bullshit."
+   }
+  ]
+ },
+ {
+  "rank": 246,
+  "word": "hé",
+  "usage": "He is an informal interjection used to get someone's attention, express surprise, or greet a friend, similar to 'hey' in English. It is strictly colloquial and should be avoided in formal or professional contexts.",
+  "examples": [
+   {
+    "fr": "Hé, regarde ça !",
+    "en": "Hey, look at that!"
+   },
+   {
+    "fr": "Hé, tu viens ?",
+    "en": "Hey, are you coming?"
+   },
+   {
+    "fr": "Hé ! Ne fais pas ça !",
+    "en": "Hey! Don't do that!"
+   },
+   {
+    "fr": "Hé, ça va ?",
+    "en": "Hey, how's it going?"
+   },
+   {
+    "fr": "Hé bien, je ne m'y attendais pas.",
+    "en": "Well, I wasn't expecting that."
+   },
+   {
+    "fr": "Hé, c'est mon tour !",
+    "en": "Hey, it's my turn!"
+   }
+  ]
+ },
+ {
+  "rank": 247,
+  "word": "pendant",
+  "usage": "The preposition 'pendant' means 'during' and is used to indicate an action occurring over a specific time period. Do not confuse it with 'depuis' (since/for) or 'pour' (intended duration).",
+  "examples": [
+   {
+    "fr": "J'ai dormi pendant le film.",
+    "en": "I slept during the movie."
+   },
+   {
+    "fr": "Pendant l'été, nous allons à la plage.",
+    "en": "During the summer, we go to the beach."
+   },
+   {
+    "fr": "Il a plu pendant toute la journée.",
+    "en": "It rained during the whole day."
+   },
+   {
+    "fr": "Elle a travaillé pendant les vacances.",
+    "en": "She worked during the holidays."
+   },
+   {
+    "fr": "Que fais-tu pendant la semaine?",
+    "en": "What do you do during the week?"
+   },
+   {
+    "fr": "Le professeur a parlé pendant une heure.",
+    "en": "The teacher spoke for an hour."
+   }
+  ]
+ },
+ {
+  "rank": 248,
+  "word": "idée",
+  "usage": "The noun 'idée' means 'idea' and is feminine. It is commonly used in everyday conversation, but be careful with expressions like 'avoir des idées' which can sometimes imply having mischievous thoughts.",
+  "examples": [
+   {
+    "fr": "J'ai une bonne idée.",
+    "en": "I have a good idea."
+   },
+   {
+    "fr": "Quelle est ton idée?",
+    "en": "What is your idea?"
+   },
+   {
+    "fr": "C'est une excellente idée.",
+    "en": "That is an excellent idea."
+   },
+   {
+    "fr": "Je n'ai aucune idée.",
+    "en": "I have no idea."
+   },
+   {
+    "fr": "Tu as une idée de l'heure?",
+    "en": "Do you have any idea what time it is?"
+   },
+   {
+    "fr": "Cette idée me plaît beaucoup.",
+    "en": "I like this idea a lot."
+   }
+  ]
+ },
+ {
+  "rank": 249,
+  "word": "chance",
+  "usage": "Chance translates to luck or opportunity in standard French. A common trap is the expression 'avoir de la chance', which means 'to be lucky' (using the verb avoir instead of être).",
+  "examples": [
+   {
+    "fr": "J'ai eu beaucoup de chance.",
+    "en": "I had a lot of luck."
+   },
+   {
+    "fr": "Bonne chance pour l'examen !",
+    "en": "Good luck on the exam!"
+   },
+   {
+    "fr": "La chance sourit aux audacieux.",
+    "en": "Fortune favors the bold."
+   },
+   {
+    "fr": "C'est une chance de te voir.",
+    "en": "It is a chance to see you."
+   },
+   {
+    "fr": "Je n'ai pas de chance aujourd'hui.",
+    "en": "I have no luck today."
+   },
+   {
+    "fr": "Tu as de la chance d'être en vacances.",
+    "en": "You are lucky to be on vacation."
+   }
+  ]
+ },
+ {
+  "rank": 250,
+  "word": "parle",
+  "usage": "Parle is the first and third-person singular conjugated form of parler (to speak). It is standard French used in everyday contexts, but be sure to drop the 'e' sound when speaking quickly.",
+  "examples": [
+   {
+    "fr": "Je parle français.",
+    "en": "I speak French."
+   },
+   {
+    "fr": "Il parle trop vite.",
+    "en": "He speaks too fast."
+   },
+   {
+    "fr": "Tu parles anglais ?",
+    "en": "Do you speak English?"
+   },
+   {
+    "fr": "Elle parle à son amie.",
+    "en": "She is talking to her friend."
+   },
+   {
+    "fr": "On parle de quoi ?",
+    "en": "What are we talking about?"
+   },
+   {
+    "fr": "Parle plus fort, s'il te plaît.",
+    "en": "Speak louder, please."
+   }
+  ]
+ },
+ {
+  "rank": 251,
+  "word": "aurait",
+  "usage": "\"Aurait\" is the third-person singular conditional of \"avoir\" (to have), meaning \"would have.\" It is standard French, often used in the second half of hypothetical if-then statements.",
+  "examples": [
+   {
+    "fr": "Il aurait une voiture.",
+    "en": "He would have a car."
+   },
+   {
+    "fr": "Elle aurait fini à temps.",
+    "en": "She would have finished on time."
+   },
+   {
+    "fr": "Si j'avais de l'argent, j'en aurais acheté.",
+    "en": "If I had money, I would have bought some."
+   },
+   {
+    "fr": "Il aurait dit la vérité.",
+    "en": "He supposedly told the truth."
+   },
+   {
+    "fr": "Tu aurais aimé ce film.",
+    "en": "You would have liked this movie."
+   },
+   {
+    "fr": "On aurait dit un miracle.",
+    "en": "It looked like a miracle."
+   }
+  ]
+ },
+ {
+  "rank": 252,
+  "word": "part",
+  "usage": "The French word 'part' can mean a share, portion, or part, and is common in formal and everyday contexts. Be careful not to confuse it with the verb 'partir' (to leave), though 'il part' means 'he leaves'.",
+  "examples": [
+   {
+    "fr": "Il prend une grande part dans ce projet.",
+    "en": "He takes a big part in this project."
+   },
+   {
+    "fr": "Chacun a reçu sa part de gâteau.",
+    "en": "Everyone received their share of cake."
+   },
+   {
+    "fr": "Il part demain matin pour Paris.",
+    "en": "He leaves tomorrow morning for Paris."
+   },
+   {
+    "fr": "Elle part en vacances avec sa famille.",
+    "en": "She leaves on vacation with her family."
+   },
+   {
+    "fr": "De ce fait, la part des exportations augmente.",
+    "en": "As a result, the share of exports is increasing."
+   },
+   {
+    "fr": "Il part toujours sans dire au revoir.",
+    "en": "He always leaves without saying goodbye."
+   }
+  ]
+ },
+ {
+  "rank": 253,
+  "word": "elles",
+  "usage": "Elles is the third-person plural feminine pronoun used for groups of females or feminine nouns. It is standard register and must not be used if even a single male is present in the group, in which case the masculine 'ils' takes over.",
+  "examples": [
+   {
+    "fr": "Elles chantent très bien.",
+    "en": "They sing very well."
+   },
+   {
+    "fr": "Où sont mes clés ? Elles sont sur la table.",
+    "en": "Where are my keys? They are on the table."
+   },
+   {
+    "fr": "Elles adorent voyager.",
+    "en": "They love to travel."
+   },
+   {
+    "fr": "Mes sœurs arrivent, elles sont en retard.",
+    "en": "My sisters are arriving, they are late."
+   },
+   {
+    "fr": "Elles parlent français couramment.",
+    "en": "They speak French fluently."
+   },
+   {
+    "fr": "Regarde ces fleurs, elles sont magnifiques.",
+    "en": "Look at these flowers, they are magnificent."
+   }
+  ]
+ },
+ {
+  "rank": 254,
+  "word": "jours",
+  "usage": "Jours means 'days' and is the plural of jour. Be careful with expressions like 'tous les jours' (every day) and note that it is often used in common time-related idioms.",
+  "examples": [
+   {
+    "fr": "Il y a sept jours dans une semaine.",
+    "en": "There are seven days in a week."
+   },
+   {
+    "fr": "Je vais à la gym tous les jours.",
+    "en": "I go to the gym every day."
+   },
+   {
+    "fr": "Ces derniers jours ont été très occupés.",
+    "en": "These last few days have been very busy."
+   },
+   {
+    "fr": "Elle part dans trois jours.",
+    "en": "She is leaving in three days."
+   },
+   {
+    "fr": "Quels beaux jours nous avons !",
+    "en": "What beautiful days we are having!"
+   },
+   {
+    "fr": "Prends soin de toi ces jours-ci.",
+    "en": "Take care of yourself these days."
+   }
+  ]
+ },
+ {
+  "rank": 255,
+  "word": "grand",
+  "usage": "Grand translates to big, tall, or great depending on the context. In French, it usually goes immediately before the noun it modifies, unlike many other descriptive adjectives.",
+  "examples": [
+   {
+    "fr": "Il est très grand.",
+    "en": "He is very tall."
+   },
+   {
+    "fr": "C'est une grande maison.",
+    "en": "It is a big house."
+   },
+   {
+    "fr": "J'ai un grand frère.",
+    "en": "I have an older brother."
+   },
+   {
+    "fr": "Paris est une grande ville.",
+    "en": "Paris is a major city."
+   },
+   {
+    "fr": "C'est un grand jour pour nous.",
+    "en": "It is a big day for us."
+   },
+   {
+    "fr": "Elle a de grands yeux bleus.",
+    "en": "She has big blue eyes."
+   }
+  ]
+ },
+ {
+  "rank": 256,
+  "word": "venir",
+  "usage": "Venir means \"to come\" and is very common in everyday conversation. A key gotcha is that it is conjugated with 'être' in compound tenses, and \"venir de + infinitive\" is used to express the recent past.",
+  "examples": [
+   {
+    "fr": "Je viens avec toi.",
+    "en": "I am coming with you."
+   },
+   {
+    "fr": "Tu viens d'arriver ?",
+    "en": "Did you just arrive?"
+   },
+   {
+    "fr": "Elle est venue hier.",
+    "en": "She came yesterday."
+   },
+   {
+    "fr": "D'où venez-vous ?",
+    "en": "Where do you come from?"
+   },
+   {
+    "fr": "Nous venons de manger.",
+    "en": "We just ate."
+   },
+   {
+    "fr": "Ils viennent ce soir.",
+    "en": "They are coming tonight."
+   }
+  ]
+ },
+ {
+  "rank": 257,
+  "word": "ami",
+  "usage": "Ami means friend and is used in both formal and informal contexts. Note that the feminine form is 'amie', and when preceding a vowel or mute h, 'mon ami' is used even for females in certain affectionate contexts.",
+  "examples": [
+   {
+    "fr": "Il est mon meilleur ami.",
+    "en": "He is my best friend."
+   },
+   {
+    "fr": "J'ai invité des amis à diner.",
+    "en": "I invited some friends for dinner."
+   },
+   {
+    "fr": "C'est un ami d'enfance.",
+    "en": "He is a childhood friend."
+   },
+   {
+    "fr": "Elle est une amie fidèle.",
+    "en": "She is a loyal friend."
+   },
+   {
+    "fr": "Dis-moi, mon ami, comment ça va ?",
+    "en": "Tell me, my friend, how is it going?"
+   },
+   {
+    "fr": "Nous restons bons amis.",
+    "en": "We remain good friends."
+   }
+  ]
+ },
+ {
+  "rank": 258,
+  "word": "demain",
+  "usage": "Demain translates to 'tomorrow' and is a standard, everyday word used in all contexts. A common gotcha for English speakers is that unlike English, French does not use a future tense verb after 'demain' if the action refers to the next day; standard future or present tenses apply depending on the structure.",
+  "examples": [
+   {
+    "fr": "Demain, je vais au cinéma.",
+    "en": "Tomorrow, I am going to the movies."
+   },
+   {
+    "fr": "À demain !",
+    "en": "See you tomorrow!"
+   },
+   {
+    "fr": "Demain sera un autre jour.",
+    "en": "Tomorrow is another day."
+   },
+   {
+    "fr": "Est-ce que tu es libre demain ?",
+    "en": "Are you free tomorrow?"
+   },
+   {
+    "fr": "Le magasin sera fermé demain.",
+    "en": "The store will be closed tomorrow."
+   },
+   {
+    "fr": "J'ai beaucoup de travail pour demain.",
+    "en": "I have a lot of work for tomorrow."
+   }
+  ]
+ },
+ {
+  "rank": 259,
+  "word": "hein",
+  "usage": "\"Hein\" is a casual interjection used to ask for repetition (like \"huh?\" or \"pardon?\") or to seek agreement at the end of a sentence (like \"right?\"). Avoid using it in formal settings, as it can sound impolite.",
+  "examples": [
+   {
+    "fr": "Hein ? Je n'ai pas compris.",
+    "en": "Huh? I didn't understand."
+   },
+   {
+    "fr": "Il fait beau aujourd'hui, hein ?",
+    "en": "The weather is nice today, right?"
+   },
+   {
+    "fr": "Tu viens avec nous, hein ?",
+    "en": "You're coming with us, won't you?"
+   },
+   {
+    "fr": "Qu'est-ce que tu dis, hein ?",
+    "en": "What are you saying, huh?"
+   },
+   {
+    "fr": "C'est délicieux, hein ?",
+    "en": "It's delicious, isn't it?"
+   },
+   {
+    "fr": "Hein, pardon, j'étais distrait.",
+    "en": "Huh, sorry, I was distracted."
+   }
+  ]
+ },
+ {
+  "rank": 260,
+  "word": "tard",
+  "usage": "The word 'tard' means 'late' and is used in everyday French. A common trap is confusing it with 'en retard', which means 'running late' or 'late' as a state of being.",
+  "examples": [
+   {
+    "fr": "Je suis rentré tard hier soir.",
+    "en": "I came home late last night."
+   },
+   {
+    "fr": "Il est trop tard pour changer d'avis.",
+    "en": "It is too late to change your mind."
+   },
+   {
+    "fr": "Ne rentre pas trop tard.",
+    "en": "Don't come back too late."
+   },
+   {
+    "fr": "À plus tard !",
+    "en": "See you later!"
+   },
+   {
+    "fr": "Il vaut mieux tard que jamais.",
+    "en": "Better late than never."
+   },
+   {
+    "fr": "Tu te couches toujours aussi tard ?",
+    "en": "Do you still go to bed this late?"
+   }
+  ]
+ },
+ {
+  "rank": 261,
+  "word": "puis",
+  "usage": "\"Puis\" means \"then\" or \"next\" and is commonly used in everyday French to sequence actions or events in time. Note that it shouldn't be confused with \"et puis\" (and then) or used for logical consequence like \"donk\" (therefore).",
+  "examples": [
+   {
+    "fr": "Je prends une douche puis je m'habille.",
+    "en": "I take a shower then I get dressed."
+   },
+   {
+    "fr": "Va au supermarché, puis achète du pain.",
+    "en": "Go to the supermarket, then buy some bread."
+   },
+   {
+    "fr": "Nous avons dîné, puis nous sommes sortis.",
+    "en": "We had dinner, then we went out."
+   },
+   {
+    "fr": "Attends une minute, puis appuie sur le bouton.",
+    "en": "Wait a minute, then press the button."
+   },
+   {
+    "fr": "Elle a fini ses devoirs, puis elle a joué.",
+    "en": "She finished her homework, then she played."
+   },
+   {
+    "fr": "Tourne à gauche, puis prends la première rue.",
+    "en": "Turn left, then take the first street."
+   }
+  ]
+ },
+ {
+  "rank": 262,
+  "word": "truc",
+  "usage": "\"Truc\" is an informal, extremely common word meaning \"thing\" or \"stuff.\" It is often used as a vague substitute for nouns when you cannot remember the exact word.",
+  "examples": [
+   {
+    "fr": "Passe-moi ce truc, s'il te plaît.",
+    "en": "Pass me that thing, please."
+   },
+   {
+    "fr": "C'est un truc de fou !",
+    "en": "That's crazy!"
+   },
+   {
+    "fr": "Je n'y comprends rien à ce truc.",
+    "en": "I don't understand anything about this thing."
+   },
+   {
+    "fr": "Tu as un truc sur le nez.",
+    "en": "You have something on your nose."
+   },
+   {
+    "fr": "Quel est ton truc pour réussir ?",
+    "en": "What is your trick/secret to success?"
+   },
+   {
+    "fr": "J'ai oublié le truc pour ouvrir la porte.",
+    "en": "I forgot the trick to open the door."
+   }
+  ]
+ },
+ {
+  "rank": 263,
+  "word": "passer",
+  "usage": "Passer is a versatile verb meaning to pass, spend (time), or drop by. It is common in both formal and informal contexts, but its auxiliary verb (avoir vs. être) changes depending on whether it takes a direct object.",
+  "examples": [
+   {
+    "fr": "Je vais passer te prendre à huit heures.",
+    "en": "I'm going to pick you up at eight o'clock."
+   },
+   {
+    "fr": "Elle a passé un excellent weekend.",
+    "en": "She had an excellent weekend."
+   },
+   {
+    "fr": "Le temps passe si vite.",
+    "en": "Time passes so quickly."
+   },
+   {
+    "fr": "Tu peux passer le sel, s'il te plaît ?",
+    "en": "Can you pass the salt, please?"
+   },
+   {
+    "fr": "Nous sommes passés par Paris.",
+    "en": "We went through Paris."
+   },
+   {
+    "fr": "Il doit passer un examen demain.",
+    "en": "He has to take an exam tomorrow."
+   }
+  ]
+ },
+ {
+  "rank": 264,
+  "word": "petite",
+  "usage": "Petite is the feminine form of petit, meaning small. It agrees in gender and number with the noun it modifies and generally precedes it.",
+  "examples": [
+   {
+    "fr": "C'est une petite maison.",
+    "en": "It is a small house."
+   },
+   {
+    "fr": "Elle a une petite voiture.",
+    "en": "She has a small car."
+   },
+   {
+    "fr": "J'ai une petite faim.",
+    "en": "I am a little hungry."
+   },
+   {
+    "fr": "C'est ma petite sœur.",
+    "en": "She is my little sister."
+   },
+   {
+    "fr": "La table est petite.",
+    "en": "The table is small."
+   },
+   {
+    "fr": "Il y a une petite erreur.",
+    "en": "There is a small mistake."
+   }
+  ]
+ },
+ {
+  "rank": 265,
+  "word": "tant",
+  "usage": "Tant means 'so much' or 'so many' and is used to express quantity or intensity. It is common in both spoken and written French, but be careful not to confuse it with 'autant' when comparing equal amounts.",
+  "examples": [
+   {
+    "fr": "Il travaille tant.",
+    "en": "He works so much."
+   },
+   {
+    "fr": "Ne bois pas tant de café.",
+    "en": "Don't drink so much coffee."
+   },
+   {
+    "fr": "J'ai tant de choses à faire.",
+    "en": "I have so many things to do."
+   },
+   {
+    "fr": "Tant pis pour eux.",
+    "en": "Too bad for them."
+   },
+   {
+    "fr": "Il a pleut tant de jours.",
+    "en": "It rained for so many days."
+   },
+   {
+    "fr": "Merci tant !",
+    "en": "Thanks so much!"
+   }
+  ]
+ },
+ {
+  "rank": 266,
+  "word": "connais",
+  "usage": "Connais is the first and second-person singular present form of connaître, used for being familiar with people, places, or things (not for knowing facts or how to do something, which uses savoir). It is standard register.",
+  "examples": [
+   {
+    "fr": "Je connais bien cette ville.",
+    "en": "I know this city well."
+   },
+   {
+    "fr": "Tu connais Paul ?",
+    "en": "Do you know Paul?"
+   },
+   {
+    "fr": "Je ne connais pas cette chanson.",
+    "en": "I don't know this song."
+   },
+   {
+    "fr": "Est-ce que tu connais un bon restaurant ?",
+    "en": "Do you know a good restaurant?"
+   },
+   {
+    "fr": "Je connais ses parents.",
+    "en": "I know his parents."
+   },
+   {
+    "fr": "Tu connais la nouvelle ?",
+    "en": "Do you know the news?"
+   }
+  ]
+ },
+ {
+  "rank": 267,
+  "word": "combien",
+  "usage": "Combien means 'how much' or 'how many' and is used to ask about quantities or prices. Note that it is almost always followed by 'de' before a noun.",
+  "examples": [
+   {
+    "fr": "Combien ça coûte ?",
+    "en": "How much does this cost?"
+   },
+   {
+    "fr": "Combien de temps ça prend ?",
+    "en": "How much time does it take?"
+   },
+   {
+    "fr": "Combien de frères as-tu ?",
+    "en": "How many brothers do you have?"
+   },
+   {
+    "fr": "Combien de personnes viennent ce soir ?",
+    "en": "How many people are coming tonight?"
+   },
+   {
+    "fr": "Tu as mangé combien de pommes ?",
+    "en": "How many apples did you eat?"
+   },
+   {
+    "fr": "Combien est-ce que je te dois ?",
+    "en": "How much do I owe you?"
+   }
+  ]
+ },
+ {
+  "rank": 268,
+  "word": "mec",
+  "usage": "Mec is a common slang term meaning \"guy\" or \"dude.\" It is strictly informal and used mainly among friends, so avoid it in formal situations.",
+  "examples": [
+   {
+    "fr": "C'est un super mec.",
+    "en": "He's a great guy."
+   },
+   {
+    "fr": "Salut mec, ça va ?",
+    "en": "Hey man, how's it going?"
+   },
+   {
+    "fr": "Ce mec conduit comme un fou.",
+    "en": "That guy drives like a maniac."
+   },
+   {
+    "fr": "Tu connais ce mec ?",
+    "en": "Do you know this guy?"
+   },
+   {
+    "fr": "Il est sympa, ce mec.",
+    "en": "He's nice, this guy."
+   },
+   {
+    "fr": "Les mecs, on y va ?",
+    "en": "Guys, shall we go?"
+   }
+  ]
+ },
+ {
+  "rank": 269,
+  "word": "sens",
+  "usage": "The noun 'sens' has multiple meanings including direction, meaning, and physical senses, and is common in both formal and everyday registers. A common trap is assuming it always translates to the English 'sense', whereas 'avoir du sens' means 'to make sense'.",
+  "examples": [
+   {
+    "fr": "Cette phrase n'a aucun sens.",
+    "en": "This sentence makes no sense."
+   },
+   {
+    "fr": "Il y a cinq sens principaux.",
+    "en": "There are five main senses."
+   },
+   {
+    "fr": "Prenez cette rue à sens unique.",
+    "en": "Take this one-way street."
+   },
+   {
+    "fr": "Je n'ai pas le sens de l'orientation.",
+    "en": "I don't have a sense of direction."
+   },
+   {
+    "fr": "Quel est le sens de ce mot ?",
+    "en": "What is the meaning of this word?"
+   },
+   {
+    "fr": "Le vent a tourné dans l'autre sens.",
+    "en": "The wind changed direction."
+   }
+  ]
+ },
+ {
+  "rank": 270,
+  "word": "pouvez",
+  "usage": "Pouvez is the second-person plural (vous) form of the irregular verb pouvoir, meaning 'can' or 'to be able to'. It is used in polite or formal contexts, often followed by an infinitive verb.",
+  "examples": [
+   {
+    "fr": "Pouvez-vous m'aider ?",
+    "en": "Can you help me?"
+   },
+   {
+    "fr": "Que puis-je faire pour vous ?",
+    "en": "What can I do for you?"
+   },
+   {
+    "fr": "Vous pouvez entrer.",
+    "en": "You may enter."
+   },
+   {
+    "fr": "Pouvez-vous répéter, s'il vous plaît ?",
+    "en": "Can you repeat, please?"
+   },
+   {
+    "fr": "Quand pouvez-vous venir ?",
+    "en": "When can you come?"
+   },
+   {
+    "fr": "Vous ne pouvez pas faire ça.",
+    "en": "You cannot do that."
+   }
+  ]
+ },
+ {
+  "rank": 271,
+  "word": "porte",
+  "usage": "\"Porte\" translates to \"door\" in English and is a feminine noun (la porte). It is commonly used in everyday language for both physical doors and figurative openings.",
+  "examples": [
+   {
+    "fr": "Ouvre la porte, s'il te plaît.",
+    "en": "Open the door, please."
+   },
+   {
+    "fr": "Ferme la porte à clé.",
+    "en": "Lock the door."
+   },
+   {
+    "fr": "Il a frappé à la porte.",
+    "en": "He knocked on the door."
+   },
+   {
+    "fr": "La porte d'entrée est ouverte.",
+    "en": "The front door is open."
+   },
+   {
+    "fr": "Cette porte mène au jardin.",
+    "en": "This door leads to the garden."
+   },
+   {
+    "fr": "Laisse la porte entrebâillée.",
+    "en": "Leave the door ajar."
+   }
+  ]
+ },
+ {
+  "rank": 272,
+  "word": "sortir",
+  "usage": "\"Sortir\" means to go out or to exit. It is a common, everyday verb that is conjugated with \"être\" in compound tenses when used intransitively.",
+  "examples": [
+   {
+    "fr": "Je sors ce soir avec des amis.",
+    "en": "I am going out tonight with friends."
+   },
+   {
+    "fr": "Tu sors la poubelle, s'il te plaît ?",
+    "en": "Can you take out the trash, please?"
+   },
+   {
+    "fr": "Elle est sortie de la maison sans manteau.",
+    "en": "She left the house without a coat."
+   },
+   {
+    "fr": "Nous sortons du cinéma.",
+    "en": "We are coming out of the movie theater."
+   },
+   {
+    "fr": "Il sort souvent le week-end.",
+    "en": "He often goes out on the weekends."
+   },
+   {
+    "fr": "Est-ce qu'on sort de ce magasin ?",
+    "en": "Are we leaving this store?"
+   }
+  ]
+ },
+ {
+  "rank": 273,
+  "word": "super",
+  "usage": "\"Super\" is an informal, highly common adjective meaning great or awesome. Unlike some other adjectives, it is invariable and never changes its form for gender or plural.",
+  "examples": [
+   {
+    "fr": "C'est super !",
+    "en": "That's great!"
+   },
+   {
+    "fr": "Nous avons passé un super weekend.",
+    "en": "We had a great weekend."
+   },
+   {
+    "fr": "Elle a trouvé un super appartement.",
+    "en": "She found a great apartment."
+   },
+   {
+    "fr": "C'est une super idée.",
+    "en": "That's a great idea."
+   },
+   {
+    "fr": "Le film était super !",
+    "en": "The movie was great!"
+   },
+   {
+    "fr": "Ils sont super sympas.",
+    "en": "They are super nice."
+   }
+  ]
+ },
+ {
+  "rank": 274,
+  "word": "heure",
+  "usage": "Heure translates to 'hour' or 'time' depending on context, and is feminine. A common gotcha is using it to mean 'watch', which is actually 'montre'.",
+  "examples": [
+   {
+    "fr": "Il est quelle heure ?",
+    "en": "What time is it?"
+   },
+   {
+    "fr": "J'ai attendu pendant une heure.",
+    "en": "I waited for an hour."
+   },
+   {
+    "fr": "Le train arrive à l'heure.",
+    "en": "The train is arriving on time."
+   },
+   {
+    "fr": "Nous avons une réunion dans une heure.",
+    "en": "We have a meeting in an hour."
+   },
+   {
+    "fr": "Travaillez-vous à temps partiel ou à temps plein ?",
+    "en": "Do you work part-time or full-time?"
+   },
+   {
+    "fr": "Bonne heure, bonne chance.",
+    "en": "Early bird catches the worm."
+   }
+  ]
+ },
+ {
+  "rank": 275,
+  "word": "contre",
+  "usage": "The preposition 'contre' translates primarily to 'against' in physical, metaphorical, or opposing contexts. It is standard register and frequently used in everyday conversation.",
+  "examples": [
+   {
+    "fr": "Je suis contre cette décision.",
+    "en": "I am against this decision."
+   },
+   {
+    "fr": "Ne t'appuie pas contre le mur.",
+    "en": "Don't lean against the wall."
+   },
+   {
+    "fr": "La vague s'écrase contre les rochers.",
+    "en": "The wave crashes against the rocks."
+   },
+   {
+    "fr": "Il a voté contre la loi.",
+    "en": "He voted against the law."
+   },
+   {
+    "fr": "Nous jouons contre une équipe forte.",
+    "en": "We are playing against a strong team."
+   },
+   {
+    "fr": "Protège-toi contre le froid.",
+    "en": "Protect yourself against the cold."
+   }
+  ]
+ },
+ {
+  "rank": 276,
+  "word": "coup",
+  "usage": "Coup is a versatile French noun with many meanings, ranging from a physical blow or strike to a sudden event or attempt. It appears in countless idiomatic expressions, making context crucial for translation.",
+  "examples": [
+   {
+    "fr": "Il a reçu un coup sur la tête.",
+    "en": "He received a blow to the head."
+   },
+   {
+    "fr": "C'est un coup de chance !",
+    "en": "It's a stroke of luck!"
+   },
+   {
+    "fr": "Je passerai te voir tout à l'heure, donne-moi un coup de fil.",
+    "en": "I'll drop by to see you later, give me a call."
+   },
+   {
+    "fr": "Elle a eu le coup de foudre pour cette maison.",
+    "en": "She fell instantly in love with this house."
+   },
+   {
+    "fr": "Tu peux me donner un coup de main ?",
+    "en": "Can you give me a hand?"
+   },
+   {
+    "fr": "Le voleur a agi en un seul coup.",
+    "en": "The thief acted in a single stroke."
+   }
+  ]
+ },
+ {
+  "rank": 277,
+  "word": "comprends",
+  "usage": "Comprends is the first- and second-person singular present form of comprendre (to understand). It is used in everyday, informal contexts, but be careful with pronoun agreement as it pairs with je and tu.",
+  "examples": [
+   {
+    "fr": "Je comprends.",
+    "en": "I understand."
+   },
+   {
+    "fr": "Tu comprends le français ?",
+    "en": "Do you understand French?"
+   },
+   {
+    "fr": "Je ne comprends pas.",
+    "en": "I do not understand."
+   },
+   {
+    "fr": "Comprends-tu la question ?",
+    "en": "Do you understand the question?"
+   },
+   {
+    "fr": "Je comprends ce que tu dis.",
+    "en": "I understand what you are saying."
+   },
+   {
+    "fr": "Tu comprends pourquoi il est parti ?",
+    "en": "Do you understand why he left?"
+   }
+  ]
+ },
+ {
+  "rank": 278,
+  "word": "entendu",
+  "usage": "Entendu is the past participle of entendre (to hear), but it is also commonly used as an exclamation meaning 'agreed' or 'understood'. It is standard and frequently heard in both formal and casual agreements.",
+  "examples": [
+   {
+    "fr": "J'ai entendu un bruit étrange.",
+    "en": "I heard a strange noise."
+   },
+   {
+    "fr": "– On se retrouve à midi ? – Entendu.",
+    "en": "- Shall we meet at noon? - Agreed."
+   },
+   {
+    "fr": "Avez-vous entendu cette nouvelle ?",
+    "en": "Have you heard this news?"
+   },
+   {
+    "fr": "Bien entendu, je serai là.",
+    "en": "Of course, I will be there."
+   },
+   {
+    "fr": "Il s'est fait entendre par ses patrons.",
+    "en": "He made himself heard by his bosses."
+   },
+   {
+    "fr": "C'est mal entendu.",
+    "en": "That is misunderstood."
+   }
+  ]
+ },
+ {
+  "rank": 279,
+  "word": "vient",
+  "usage": "Vient is the third-person singular present form of 'venir' (to come). It is common in everyday speech and is also used with 'de' plus an infinitive to indicate a very recent action (e.g., 'vient de partir' means 'just left').",
+  "examples": [
+   {
+    "fr": "Il vient de Paris.",
+    "en": "He comes from Paris."
+   },
+   {
+    "fr": "D'où vient ce bruit?",
+    "en": "Where does this noise come from?"
+   },
+   {
+    "fr": "Elle vient d'arriver.",
+    "en": "She just arrived."
+   },
+   {
+    "fr": "Mon frère vient ce soir.",
+    "en": "My brother is coming tonight."
+   },
+   {
+    "fr": "Ça vient.",
+    "en": "It's coming."
+   },
+   {
+    "fr": "Le train vient d'entrer en gare.",
+    "en": "The train has just entered the station."
+   }
+  ]
+ },
+ {
+  "rank": 280,
+  "word": "allons",
+  "usage": "Allons is the imperative first-person plural form of aller (to go), used to mean 'let's go'. It is standard and frequent in both everyday encouragement and to express hesitation or agreement (as in 'allons donc').",
+  "examples": [
+   {
+    "fr": "Allons au cinéma ce soir.",
+    "en": "Let's go to the movies tonight."
+   },
+   {
+    "fr": "Allons, ne pleure pas.",
+    "en": "Come on, don't cry."
+   },
+   {
+    "fr": "Allons-y ensemble.",
+    "en": "Let's go there together."
+   },
+   {
+    "fr": "Allons manger quelque chose.",
+    "en": "Let's go eat something."
+   },
+   {
+    "fr": "Allons donc, ce n'est pas si grave.",
+    "en": "Oh come on, it's not that serious."
+   },
+   {
+    "fr": "Allons faire un tour au parc.",
+    "en": "Let's go take a walk in the park."
+   }
+  ]
+ },
+ {
+  "rank": 281,
+  "word": "ensemble",
+  "usage": "Ensemble generally means 'together' or can function as a noun meaning 'outfit' or 'set'. It is versatile, common in all registers, and is often followed by prepositions like 'avec'.",
+  "examples": [
+   {
+    "fr": "Nous voyageons ensemble.",
+    "en": "We are traveling together."
+   },
+   {
+    "fr": "Ils travaillent ensemble sur le projet.",
+    "en": "They are working together on the project."
+   },
+   {
+    "fr": "Chantons tous ensemble.",
+    "en": "Let's all sing together."
+   },
+   {
+    "fr": "Elle porte un bel ensemble.",
+    "en": "She is wearing a nice outfit."
+   },
+   {
+    "fr": "Mettez ces pièces ensemble.",
+    "en": "Put these pieces together."
+   },
+   {
+    "fr": "Nous avons grandi ensemble.",
+    "en": "We grew up together."
+   }
+  ]
+ },
+ {
+  "rank": 282,
+  "word": "nouveau",
+  "usage": "Nouveau means 'new' and typically precedes the noun it modifies. Note that it changes to 'nouvel' before a masculine noun starting with a vowel or silent h.",
+  "examples": [
+   {
+    "fr": "J'ai une nouvelle voiture.",
+    "en": "I have a new car."
+   },
+   {
+    "fr": "C'est un nouvel appartement.",
+    "en": "It is a new apartment."
+   },
+   {
+    "fr": "Il cherche un nouveau travail.",
+    "en": "He is looking for a new job."
+   },
+   {
+    "fr": "C'est une nouvelle expérience pour moi.",
+    "en": "It is a new experience for me."
+   },
+   {
+    "fr": "Nous avons de nouveaux voisins.",
+    "en": "We have new neighbors."
+   },
+   {
+    "fr": "Voici mes nouvelles chaussures.",
+    "en": "Here are my new shoes."
+   }
+  ]
+ },
+ {
+  "rank": 283,
+  "word": "amour",
+  "usage": "Amour means love and is generally masculine in the singular, but it becomes feminine in the plural (les amours). It is a very common, standard term used in both romantic and general contexts.",
+  "examples": [
+   {
+    "fr": "L'amour rend aveugle.",
+    "en": "Love is blind."
+   },
+   {
+    "fr": "Je t'aime de tout mon amour.",
+    "en": "I love you with all my heart."
+   },
+   {
+    "fr": "Ils vivent un grand amour.",
+    "en": "They are experiencing a great love affair."
+   },
+   {
+    "fr": "L'amour de la lecture est important.",
+    "en": "A love of reading is important."
+   },
+   {
+    "fr": "Mon amour, tu viens ?",
+    "en": "My love, are you coming?"
+   },
+   {
+    "fr": "Ses anciennes amours sont oubliées.",
+    "en": "His past loves are forgotten."
+   }
+  ]
+ },
+ {
+  "rank": 284,
+  "word": "importe",
+  "usage": "\"Importe\" comes from the verb importer and is most commonly used in the phrase \"peu importe,\" meaning \"it doesn't matter\" or \"never mind.\" It is a standard, versatile expression used in both spoken and written French.",
+  "examples": [
+   {
+    "fr": "Peu importe.",
+    "en": "It doesn't matter."
+   },
+   {
+    "fr": "Qu'importe le résultat.",
+    "en": "No matter the result."
+   },
+   {
+    "fr": "Peu importe ce qu'il dit.",
+    "en": "No matter what he says."
+   },
+   {
+    "fr": "Qu'importe le flacon, pourvu qu'on ait l'ivresse.",
+    "en": "The means don't matter as long as you get the desired result."
+   },
+   {
+    "fr": "Peu importe où nous allons.",
+    "en": "It doesn't matter where we are going."
+   },
+   {
+    "fr": "Qu'importe le temps qu'il fera.",
+    "en": "No matter what the weather will be."
+   }
+  ]
+ },
+ {
+  "rank": 285,
+  "word": "sang",
+  "usage": "Le sang means blood in French. It is a standard masculine noun used in both literal and figurative contexts, and keep in mind that the final 'g' is silent.",
+  "examples": [
+   {
+    "fr": "Il a perdu beaucoup de sang.",
+    "en": "He lost a lot of blood."
+   },
+   {
+    "fr": "Le test sanguin analyse votre sang.",
+    "en": "The blood test analyzes your blood."
+   },
+   {
+    "fr": "C'est une question de sang.",
+    "en": "It is a matter of blood."
+   },
+   {
+    "fr": "Le sang coule dans ses veines.",
+    "en": "Blood flows in his veins."
+   },
+   {
+    "fr": "Elle a le sang chaud.",
+    "en": "She has a hot temper."
+   },
+   {
+    "fr": "Le don du sang sauve des vies.",
+    "en": "Blood donation saves lives."
+   }
+  ]
+ },
+ {
+  "rank": 286,
+  "word": "désolée",
+  "usage": "Used by female speakers to apologize or express sympathy. Note that the masculine form is 'désolé'.",
+  "examples": [
+   {
+    "fr": "Désolée pour le retard.",
+    "en": "Sorry for the delay."
+   },
+   {
+    "fr": "Je suis vraiment désolée.",
+    "en": "I am truly sorry."
+   },
+   {
+    "fr": "Désolée, je n'ai pas le temps.",
+    "en": "Sorry, I don't have time."
+   },
+   {
+    "fr": "Oh, je suis désolée pour toi.",
+    "en": "Oh, I am sorry for you."
+   },
+   {
+    "fr": "Désolée, c'est complet.",
+    "en": "Sorry, it's fully booked."
+   },
+   {
+    "fr": "Désolée d'arriver les mains vides.",
+    "en": "Sorry to arrive empty-handed."
+   }
+  ]
+ },
+ {
+  "rank": 287,
+  "word": "cas",
+  "usage": "The noun 'cas' means 'case' or 'instance' and is used in both everyday speech and formal contexts. A common pitfall is the expression 'dans le cas où' (in case), which must always be followed by the conditional mood.",
+  "examples": [
+   {
+    "fr": "Dans ton cas, il vaut mieux attendre.",
+    "en": "In your case, it is better to wait."
+   },
+   {
+    "fr": "C'est un cas particulier.",
+    "en": "This is a special case."
+   },
+   {
+    "fr": "Au cas où il pleuvrait, prends un parapluie.",
+    "en": "In case it rains, take an umbrella."
+   },
+   {
+    "fr": "Ce n'est pas le cas.",
+    "en": "That is not the case."
+   },
+   {
+    "fr": "Dans tous les cas, nous réussirons.",
+    "en": "In any case, we will succeed."
+   },
+   {
+    "fr": "Il faut envisager tous les cas possibles.",
+    "en": "We must consider all possible cases."
+   }
+  ]
+ },
+ {
+  "rank": 288,
+  "word": "sous",
+  "usage": "The preposition 'sous' means 'under' or 'beneath' and is used in a standard register. Be careful not to confuse it with 'sur' (on), and note that it combines with definite articles (sous + le = sous le, sous + les = sous les).",
+  "examples": [
+   {
+    "fr": "Le chat est sous la table.",
+    "en": "The cat is under the table."
+   },
+   {
+    "fr": "Mes clés sont sous le tapis.",
+    "en": "My keys are under the rug."
+   },
+   {
+    "fr": "Il marche sous la pluie.",
+    "en": "He is walking in the rain."
+   },
+   {
+    "fr": "Le livre est sous ton cahier.",
+    "en": "The book is under your notebook."
+   },
+   {
+    "fr": "Nous sommes sous pression.",
+    "en": "We are under pressure."
+   },
+   {
+    "fr": "L'enfant se cache sous le lit.",
+    "en": "The child is hiding under the bed."
+   }
+  ]
+ },
+ {
+  "rank": 289,
+  "word": "rester",
+  "usage": "Rester means to stay or remain. A key gotcha for English speakers is that it takes 'être' (not 'avoir') as the auxiliary verb in compound tenses.",
+  "examples": [
+   {
+    "fr": "Je reste à la maison ce soir.",
+    "en": "I am staying home tonight."
+   },
+   {
+    "fr": "Combien de temps restes-tu à Paris ?",
+    "en": "How long are you staying in Paris?"
+   },
+   {
+    "fr": "Il est resté toute la journée.",
+    "en": "He stayed all day."
+   },
+   {
+    "fr": "Restez calme, s'il vous plaît.",
+    "en": "Stay calm, please."
+   },
+   {
+    "fr": "Il ne reste plus de pain.",
+    "en": "There is no bread left."
+   },
+   {
+    "fr": "Restons en contact.",
+    "en": "Let's stay in touch."
+   }
+  ]
+ },
+ {
+  "rank": 290,
+  "word": "amis",
+  "usage": "Amis means friends in French and is generally used in standard or familiar contexts. Note that the final 's' is silent unless followed by a vowel sound requiring a liaison.",
+  "examples": [
+   {
+    "fr": "J'ai de bons amis.",
+    "en": "I have good friends."
+   },
+   {
+    "fr": "Où sont tes amis ?",
+    "en": "Where are your friends?"
+   },
+   {
+    "fr": "Nous allons voir des amis.",
+    "en": "We are going to see some friends."
+   },
+   {
+    "fr": "Ce sont mes meilleurs amis.",
+    "en": "These are my best friends."
+   },
+   {
+    "fr": "Il invite ses amis ce soir.",
+    "en": "He is inviting his friends tonight."
+   },
+   {
+    "fr": "Mes amis m'aident beaucoup.",
+    "en": "My friends help me a lot."
+   }
+  ]
+ },
+ {
+  "rank": 291,
+  "word": "prends",
+  "usage": "Prends is the first and second-person singular (je/tu) present tense form of prendre, meaning 'to take'. It is used in everyday, informal contexts, and beginners should note the silent 's' at the end.",
+  "examples": [
+   {
+    "fr": "Je prends un café.",
+    "en": "I'm having a coffee."
+   },
+   {
+    "fr": "Prends ton manteau.",
+    "en": "Take your coat."
+   },
+   {
+    "fr": "Tu prends le bus demain ?",
+    "en": "Are you taking the bus tomorrow?"
+   },
+   {
+    "fr": "Je prends mon temps.",
+    "en": "I'm taking my time."
+   },
+   {
+    "fr": "Prends soin de toi.",
+    "en": "Take care of yourself."
+   },
+   {
+    "fr": "Qu'est-ce que tu prends ?",
+    "en": "What are you having?"
+   }
+  ]
+ },
+ {
+  "rank": 292,
+  "word": "fini",
+  "usage": "Fini translates to 'finished' or 'done' and is extremely common in everyday speech. Be careful not to confuse it with the verb 'finir' (to finish), as 'fini' is typically used as an adjective or to announce the end of something.",
+  "examples": [
+   {
+    "fr": "J'ai fini mon travail.",
+    "en": "I finished my work."
+   },
+   {
+    "fr": "C'est fini !",
+    "en": "It's over!"
+   },
+   {
+    "fr": "Le dîner est fini.",
+    "en": "Dinner is finished."
+   },
+   {
+    "fr": "Es-tu fini avec ça ?",
+    "en": "Are you done with that?"
+   },
+   {
+    "fr": "Le temps est fini.",
+    "en": "Time is up."
+   },
+   {
+    "fr": "Il a fini par comprendre.",
+    "en": "He ended up understanding."
+   }
+  ]
+ },
+ {
+  "rank": 293,
+  "word": "hommes",
+  "usage": "Hommes is the plural noun for 'men' and is used in both general and formal contexts. Be careful with the liaison when pronouncing it after certain words (like 'les hommes'), where the 's' is sounded as a 'z'.",
+  "examples": [
+   {
+    "fr": "Les hommes travaillent dur.",
+    "en": "The men work hard."
+   },
+   {
+    "fr": "Tous les hommes sont égaux.",
+    "en": "All men are equal."
+   },
+   {
+    "fr": "Je vois des hommes dehors.",
+    "en": "I see men outside."
+   },
+   {
+    "fr": "Ce sont des hommes honnêtes.",
+    "en": "These are honest men."
+   },
+   {
+    "fr": "Les hommes aiment ce sport.",
+    "en": "Men like this sport."
+   },
+   {
+    "fr": "Où sont les hommes ?",
+    "en": "Where are the men?"
+   }
+  ]
+ },
+ {
+  "rank": 294,
+  "word": "tué",
+  "usage": "Tué is the past participle of tuer (to kill) and functions as an adjective or in compound tenses. It is standard register, but care should be taken with context to ensure it is not confused with figurative meanings.",
+  "examples": [
+   {
+    "fr": "Le cerf a été tué par le chasseur.",
+    "en": "The deer was killed by the hunter."
+   },
+   {
+    "fr": "Il a cru qu'il était tué.",
+    "en": "He thought he was killed."
+   },
+   {
+    "fr": "Cette nouvelle m'a tué.",
+    "en": "This news exhausted me."
+   },
+   {
+    "fr": "Le froid a tué les plantes.",
+    "en": "The cold killed the plants."
+   },
+   {
+    "fr": "Il est tombé du toit et s'est tué.",
+    "en": "He fell from the roof and killed himself."
+   },
+   {
+    "fr": "Le silence était de mise après ce coup de théâtre.",
+    "en": "Silence was required after this plot twist."
+   }
+  ]
+ },
+ {
+  "rank": 295,
+  "word": "question",
+  "usage": "The French word \"question\" is a feminine noun used similarly to its English counterpart. Note that the idiom \"il est question de\" means \"it is a matter of\" or \"it is about.\"",
+  "examples": [
+   {
+    "fr": "J'ai une question.",
+    "en": "I have a question."
+   },
+   {
+    "fr": "C'est une bonne question.",
+    "en": "That is a good question."
+   },
+   {
+    "fr": "Il pose beaucoup de questions.",
+    "en": "He asks a lot of questions."
+   },
+   {
+    "fr": "Hors de question !",
+    "en": "Out of the question!"
+   },
+   {
+    "fr": "Il est question de ce projet.",
+    "en": "It is a matter of this project."
+   },
+   {
+    "fr": "C'est une question de temps.",
+    "en": "It is a question of time."
+   }
+  ]
+ },
+ {
+  "rank": 296,
+  "word": "partie",
+  "usage": "The noun 'partie' translates to 'part' or 'game' (as in sports or chess) and is feminine. Be careful not to confuse it with 'part', which usually refers to an individual share.",
+  "examples": [
+   {
+    "fr": "Cette partie du livre est très intéressante.",
+    "en": "This part of the book is very interesting."
+   },
+   {
+    "fr": "Nous avons gagné la partie d'échecs.",
+    "en": "We won the game of chess."
+   },
+   {
+    "fr": "Il a passé une partie de la journée à lire.",
+    "en": "He spent part of the day reading."
+   },
+   {
+    "fr": "C'est une grande partie du problème.",
+    "en": "This is a big part of the problem."
+   },
+   {
+    "fr": "Ils font partie de notre équipe.",
+    "en": "They are part of our team."
+   },
+   {
+    "fr": "La première partie du film était lente.",
+    "en": "The first part of the movie was slow."
+   }
+  ]
+ },
+ {
+  "rank": 297,
+  "word": "histoire",
+  "usage": "Histoire primarily means 'story' or 'history' and is a feminine noun. A common gotcha for English speakers is using 'histoire' to mean 'historical date' (which is 'date') or confusing 'c'est une autre histoire' (that's another story).",
+  "examples": [
+   {
+    "fr": "Elle raconte une belle histoire.",
+    "en": "She is telling a nice story."
+   },
+   {
+    "fr": "J'adore les cours d'histoire.",
+    "en": "I love history classes."
+   },
+   {
+    "fr": "C'est une longue histoire.",
+    "en": "It's a long story."
+   },
+   {
+    "fr": "Il a inventé une histoire.",
+    "en": "He made up a story."
+   },
+   {
+    "fr": "Toute cette histoire me fatigue.",
+    "en": "This whole affair exhausts me."
+   },
+   {
+    "fr": "C'est une autre histoire.",
+    "en": "That's another story."
+   }
+  ]
+ },
+ {
+  "rank": 298,
+  "word": "devrais",
+  "usage": "Devrais is the conditional form of 'devoir', meaning 'should' or 'ought to'. It is commonly used in both formal and informal registers to give polite advice, express obligation, or make recommendations.",
+  "examples": [
+   {
+    "fr": "Je devrais dormir plus.",
+    "en": "I should sleep more."
+   },
+   {
+    "fr": "Tu devrais essayer cette robe.",
+    "en": "You should try this dress."
+   },
+   {
+    "fr": "Il ne devrait pas faire ça.",
+    "en": "He shouldn't do that."
+   },
+   {
+    "fr": "Que devrions-nous faire maintenant ?",
+    "en": "What should we do now?"
+   },
+   {
+    "fr": "Vous devriez consulter un médecin.",
+    "en": "You should see a doctor."
+   },
+   {
+    "fr": "Elles devraient arriver bientôt.",
+    "en": "They should arrive soon."
+   }
+  ]
+ },
+ {
+  "rank": 299,
+  "word": "aide",
+  "usage": "The noun 'aide' is feminine when referring to assistance (e.g., 'une aide précieuse'), but masculine when referring to a helper or assistant (e.g., 'un aide-soignant'). It is a common, everyday term used in both formal and informal contexts.",
+  "examples": [
+   {
+    "fr": "J'ai besoin de votre aide.",
+    "en": "I need your help."
+   },
+   {
+    "fr": "Merci pour votre aide.",
+    "en": "Thank you for your help."
+   },
+   {
+    "fr": "Elle a apporté une aide précieuse.",
+    "en": "She provided invaluable help."
+   },
+   {
+    "fr": "L'aide aux devoirs est gratuite.",
+    "en": "Homework help is free."
+   },
+   {
+    "fr": "Il cherche une aide financière.",
+    "en": "He is looking for financial aid."
+   },
+   {
+    "fr": "Puis-je vous offrir mon aide ?",
+    "en": "Can I offer you my help?"
+   }
+  ]
+ },
+ {
+  "rank": 300,
+  "word": "dernière",
+  "usage": "Dernière is the feminine form of dernier (last) and is used with feminine nouns. Note that placement matters: placed before the noun, it usually means previous (e.g., la dernière fois), but placed after, it means final.",
+  "examples": [
+   {
+    "fr": "C'est ma dernière chance.",
+    "en": "It's my last chance."
+   },
+   {
+    "fr": "Elle est arrivée la dernière.",
+    "en": "She arrived last."
+   },
+   {
+    "fr": "La semaine dernière, j'ai voyagé.",
+    "en": "Last week, I traveled."
+   },
+   {
+    "fr": "C'est la dernière fois que je le dis.",
+    "en": "This is the last time I'm saying it."
+   },
+   {
+    "fr": "C'est la page dernière du livre.",
+    "en": "This is the final page of the book."
+   },
+   {
+    "fr": "Quelle est ta chanson préférée sur leur dernière album?",
+    "en": "What is your favorite song on their latest album?"
+   }
+  ]
+ }
+]
