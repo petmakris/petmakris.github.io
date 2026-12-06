@@ -730,7 +730,7 @@
   }
 
   // ---- Word explanations via Gemini ---------------------------------------
-  const AI_MODEL = "gemini-2.5-flash-lite";   // cheapest stable tier; "gemini-2.5-flash" for higher quality
+  const AI_MODEL = "gemini-flash-lite-latest";   // Google's alias for its newest cheap model (gemini-2.5-flash-lite was retired for new keys)
   const AI_KEY_LS = "freq-apikey";
   const AI_CACHE_LS = "freq-explain-cache";
   // carry over the API key from the old single-language storage (one-time)
@@ -761,7 +761,7 @@
 
   // ---- Pronunciation: native voice when available, else Gemini TTS --------
   const TTS = typeof window !== "undefined" && "speechSynthesis" in window;
-  const TTS_MODEL = "gemini-2.5-flash-preview-tts";
+  const TTS_MODEL = "gemini-3.8-flash-tts";   // answers with a ready WAV; the old preview model sent bare PCM
   let VOICES = [];
   function loadVoices() { VOICES = (TTS && speechSynthesis.getVoices()) || []; }
   if (TTS) { loadVoices(); try { speechSynthesis.addEventListener("voiceschanged", loadVoices); } catch (e) {} }
@@ -805,6 +805,11 @@
   const ttsCache = new Map();
   let ttsAudio = null;
   function pcmToWavUrl(b64, mime) {
+    if (/wav/i.test(mime || "")) {                    // already a WAV file: play it as it is
+      const bin = atob(b64), bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return URL.createObjectURL(new Blob([bytes], { type: "audio/wav" }));
+    }
     const rate = parseInt((/rate=(\d+)/.exec(mime || "") || [])[1], 10) || 24000;
     const bin = atob(b64), pcm = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) pcm[i] = bin.charCodeAt(i);
@@ -1028,9 +1033,9 @@
       throw new Error(msg);
     }
     const json = await res.json();
-    const text = json && json.candidates && json.candidates[0] && json.candidates[0].content &&
-      json.candidates[0].content.parts && json.candidates[0].content.parts[0] &&
-      json.candidates[0].content.parts[0].text;
+    const parts = json && json.candidates && json.candidates[0] && json.candidates[0].content &&
+      json.candidates[0].content.parts || [];
+    const text = parts.filter((p) => p.text && !p.thought).map((p) => p.text).join("");
     if (!text) throw new Error("Empty response from the model.");
     return JSON.parse(text);
   }
@@ -1196,6 +1201,7 @@
           "<b>⚙ Appearance</b> — pick one of ten backdrops, the grain, the light and the word size, and choose what each card shows. Saved in your browser.",
           "<b>Follows your device</b> — light looks switch to their dark partner when your device is in dark mode (you can turn this off).",
           "A new default look: light grey with a fine grain.",
+          "<b>Explanations work again with new keys</b> — Google retired the model they used; they now use its newest one, and the high-quality voice too.",
         ] },
       ],
     },
