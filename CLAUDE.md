@@ -13,4 +13,5 @@ branch pending a PR.
 (The diet journal that used to live at `dieting/journal/` was deleted on
 2026-09-19. It was a throwaway prototype that proved the idea; diet tracking
 moved into the Mealy app in the `lomem` monorepo. Do not resurrect it — its
-history is in git if the content is ever needed.)
+history is in git if the content is ever needed. The diet guides at
+`dieting/el/` and `dieting/fr/` were deleted on 2026-12-06 for the same reason.)
