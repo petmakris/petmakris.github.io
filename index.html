@@ -1,149 +1,256 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f3f0ea">
-<title>petmakris</title>
+<title>Petros Makris</title>
+<meta name="description" content="Games, picture books and scenes for learning French and English, and a few things from work.">
+<meta name="theme-color" content="#061418">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMyNjJkMzMiLz48dGV4dCB4PSIzMiIgeT0iMzQiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM4IiBmaWxsPSIjZTZkY2NjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCI+cDwvdGV4dD48L3N2Zz4=">
-<style>
-  /* A hub, not a home page: a short list of things that live here, each one a
-     door. Deliberately quieter than any of the projects it points at, so it
-     never competes with them. */
-  :root {
-    --paper:  #f3f0ea;
-    --card:   #fffdf9;
-    --ink:    #262d33;
-    --soft:   #5f6a72;
-    --faint:  #97a1a8;
-    --line:   #e2ddd2;
-    --accent: #9a5b46;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--paper); color: var(--ink);
-    font-family: 'Iowan Old Style', Charter, Palatino, Georgia, serif;
-    line-height: 1.55; -webkit-text-size-adjust: 100%;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .wrap { max-width: 620px; margin: 0 auto; padding: 4.5rem 1.3rem 5rem; }
-
-  header { margin-bottom: 2.6rem; }
-  h1 { font-size: 1.6rem; font-weight: 400; margin: 0 0 .35rem; letter-spacing: -.01em; }
-  header p { color: var(--soft); margin: 0; font-size: .95rem; max-width: 30rem; }
-
-  .group { font-family: system-ui, sans-serif; font-size: .68rem; letter-spacing: .16em;
-    text-transform: uppercase; color: var(--faint); margin: 2.6rem 0 .9rem; }
-  .group:first-of-type { margin-top: 0; }
-
-  a.item {
-    display: block; text-decoration: none; color: inherit;
-    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-    padding: 1.15rem 1.3rem; margin: 0 0 .8rem;
-    transition: border-color .16s, transform .16s;
-  }
-  a.item:hover { border-color: var(--accent); transform: translateY(-1px); }
-  a.item:active { transform: none; }
-  a.item h2 { font-size: 1.12rem; font-weight: 400; margin: 0 0 .1rem; }
-  a.item .sub { font-size: .82rem; color: var(--accent); margin-bottom: .45rem;
-    font-style: italic; }
-  a.item p { margin: 0; font-size: .88rem; color: var(--soft); }
-  a.item .tag { display: inline-block; margin-top: .7rem; font-family: system-ui, sans-serif;
-    font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--faint);
-    border: 1px solid var(--line); border-radius: 999px; padding: .14rem .55rem; }
-
-  footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--line);
-    font-family: system-ui, sans-serif; font-size: .76rem; color: var(--faint); }
-  footer a { color: var(--soft); }
-
-  @media (max-width: 480px) { .wrap { padding-top: 3rem; } }
+<style>/* @petmakris/backdrop@0.2.0 */:root{--bd-tile-whisper-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--bd-tile-whisper-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .15 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--bd-tile-soft-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--bd-tile-soft-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--bd-tile-medium-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--bd-tile-medium-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--bd-tile-strong-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--bd-tile-strong-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}.bd-slate,.bd-slate-night,.bd-dusk,.bd-storm,.bd-mist,.bd-haze,.bd-frost,.bd-snow,.bd-abyss,.bd-graphite,.bd{background-color: var(--bd-base);background-image: var(--bd-grain,var(--bd-grain-default)),linear-gradient(var(--bd-base),var(--bd-base));background-size: 220px 220px,auto;background-blend-mode: soft-light,normal;background-attachment: var(--bd-attach,fixed)}.bd-slate{--bd-top: #DCE1E8;--bd-mid: #BCC4CF;--bd-foot: #AEB7C3;--bd-base: #BCC4CF;--bd-grain-whisper: var(--bd-tile-whisper-dark);--bd-grain-soft: var(--bd-tile-soft-dark);--bd-grain-medium: var(--bd-tile-medium-dark);--bd-grain-strong: var(--bd-tile-strong-dark);--bd-grain-default: var(--bd-grain-medium);--bd-card: #FFFFFF;--bd-card-paper: #F1F3F6;--bd-card-line: #D5DBE3;--bd-edge: #9DA8B6;--bd-shadow: 0 1px 2px rgba(15,29,48,.10),0 8px 18px rgba(15,29,48,.12);--bd-on: #263040;--bd-on-faint: #3A4555;color-scheme: light}.bd-slate-night{--bd-top: #232736;--bd-mid: #0D0E13;--bd-foot: #07080B;--bd-base: #0D0E13;--bd-grain-whisper: var(--bd-tile-whisper-light);--bd-grain-soft: var(--bd-tile-soft-light);--bd-grain-medium: var(--bd-tile-medium-light);--bd-grain-strong: var(--bd-tile-strong-light);--bd-grain-default: var(--bd-grain-medium);--bd-card: #171A22;--bd-card-paper: #1D2029;--bd-card-line: #2A2E3A;--bd-edge: #2E3342;--bd-shadow: 0 1px 2px rgba(0,0,0,.5),0 8px 18px rgba(0,0,0,.45);--bd-on: #B4B9C6;--bd-on-faint: #9CA2B1;color-scheme: dark}.bd-dusk{--bd-top: #4A5263;--bd-mid: #2F3542;--bd-foot: #232833;--bd-base: #2F3542;--bd-grain-whisper: var(--bd-tile-whisper-light);--bd-grain-soft: var(--bd-tile-soft-light);--bd-grain-medium: var(--bd-tile-medium-light);--bd-grain-strong: var(--bd-tile-strong-light);--bd-grain-default: var(--bd-grain-medium);--bd-card: #3A4150;--bd-card-paper: #333948;--bd-card-line: #4E5668;--bd-edge: #4E5668;--bd-shadow: 0 1px 2px rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.3);--bd-on: #D3D8E0;--bd-on-faint: #B6BCC7;color-scheme: dark}.bd-storm{--bd-top: #6A7385;--bd-mid: #4A5262;--bd-foot: #3C4352;--bd-base: #4A5262;--bd-grain-whisper: var(--bd-tile-whisper-light);--bd-grain-soft: var(--bd-tile-soft-light);--bd-grain-medium: var(--bd-tile-medium-light);--bd-grain-strong: var(--bd-tile-strong-light);--bd-grain-default: var(--bd-grain-medium);--bd-card: #565F70;--bd-card-paper: #4F5868;--bd-card-line: #6C7588;--bd-edge: #6C7588;--bd-shadow: 0 1px 2px rgba(0,0,0,.3),0 8px 18px rgba(0,0,0,.25);--bd-on: #E6EAF0;--bd-on-faint: #CDD3DC;color-scheme: dark}.bd,.bd-mist{--bd-top: rgb(250 251 252);--bd-mid: rgb(229 232 235);--bd-foot: rgb(212 216 222);--bd-base: rgb(229 232 235);--bd-grain-whisper: var(--bd-tile-whisper-dark);--bd-grain-soft: var(--bd-tile-soft-dark);--bd-grain-medium: var(--bd-tile-medium-dark);--bd-grain-strong: var(--bd-tile-strong-dark);--bd-grain-default: var(--bd-grain-soft);--bd-card: #FFFFFF;--bd-card-paper: #F1F3F6;--bd-card-line: #D5DBE3;--bd-edge: #9DA8B6;--bd-shadow: 0 1px 2px rgba(15,29,48,.10),0 8px 18px rgba(15,29,48,.12);--bd-on: #263040;--bd-on-faint: #3A4555;color-scheme: light}.bd-haze{--bd-top: rgb(248 249 251);--bd-mid: rgb(236 239 243);--bd-foot: rgb(226 230 235);--bd-base: rgb(233 236 240);--bd-grain-whisper: var(--bd-tile-whisper-dark);--bd-grain-soft: var(--bd-tile-soft-dark);--bd-grain-medium: var(--bd-tile-medium-dark);--bd-grain-strong: var(--bd-tile-strong-dark);--bd-grain-default: var(--bd-grain-whisper);--bd-card: #FFFFFF;--bd-card-paper: #F1F3F6;--bd-card-line: #D5DBE3;--bd-edge: #9DA8B6;--bd-shadow: 0 1px 2px rgba(15,29,48,.10),0 8px 18px rgba(15,29,48,.12);--bd-on: #263040;--bd-on-faint: #3A4555;color-scheme: light}.bd-frost{--bd-top: hsl(220 18% 99%);--bd-mid: hsl(215 22% 94%);--bd-foot: hsl(214 21% 90%);--bd-base: hsl(215 22% 94%);--bd-grain-whisper: var(--bd-tile-whisper-dark);--bd-grain-soft: var(--bd-tile-soft-dark);--bd-grain-medium: var(--bd-tile-medium-dark);--bd-grain-strong: var(--bd-tile-strong-dark);--bd-grain-default: var(--bd-grain-strong);--bd-card: #FFFFFF;--bd-card-paper: #F1F3F6;--bd-card-line: #D5DBE3;--bd-edge: #9DA8B6;--bd-shadow: 0 1px 2px rgba(15,29,48,.10),0 8px 18px rgba(15,29,48,.12);--bd-on: #263040;--bd-on-faint: #3A4555;color-scheme: light}.bd-snow{--bd-top: hsl(0 0% 100%);--bd-mid: hsl(216 24% 97.5%);--bd-foot: hsl(216 24% 96%);--bd-base: hsl(216 24% 97.5%);--bd-grain-whisper: var(--bd-tile-whisper-dark);--bd-grain-soft: var(--bd-tile-soft-dark);--bd-grain-medium: var(--bd-tile-medium-dark);--bd-grain-strong: var(--bd-tile-strong-dark);--bd-grain-default: var(--bd-grain-strong);--bd-card: #FFFFFF;--bd-card-paper: #F1F3F6;--bd-card-line: #D5DBE3;--bd-edge: #9DA8B6;--bd-shadow: 0 1px 2px rgba(15,29,48,.10),0 8px 18px rgba(15,29,48,.12);--bd-on: #263040;--bd-on-faint: #3A4555;color-scheme: light}.bd-abyss{--bd-top: hsl(196 52% 6.6%);--bd-mid: hsl(196 52% 4.8%);--bd-foot: hsl(196 52% 3.6%);--bd-base: hsl(196 52% 4.8%);--bd-grain-whisper: var(--bd-tile-whisper-light);--bd-grain-soft: var(--bd-tile-soft-light);--bd-grain-medium: var(--bd-tile-medium-light);--bd-grain-strong: var(--bd-tile-strong-light);--bd-grain-default: var(--bd-grain-strong);--bd-card: hsl(196 40% 9%);--bd-card-paper: hsl(196 40% 11%);--bd-card-line: hsl(196 30% 16%);--bd-edge: hsl(196 30% 18%);--bd-shadow: 0 1px 2px rgba(0,0,0,.5),0 8px 18px rgba(0,0,0,.45);--bd-on: hsl(196 15% 78%);--bd-on-faint: hsl(196 12% 66%);color-scheme: dark}.bd-graphite{--bd-top: #44443f;--bd-mid: #2c2c2a;--bd-foot: #1d1d1b;--bd-base: #2c2c2a;--bd-grain-whisper: var(--bd-tile-whisper-light);--bd-grain-soft: var(--bd-tile-soft-light);--bd-grain-medium: var(--bd-tile-medium-light);--bd-grain-strong: var(--bd-tile-strong-light);--bd-grain-default: var(--bd-grain-soft);--bd-card: #474745;--bd-card-paper: #3b3b39;--bd-card-line: #636361;--bd-edge: #636361;--bd-shadow: 0 1px 2px rgba(0,0,0,.4),0 8px 18px rgba(0,0,0,.45);--bd-on: #d6d6d2;--bd-on-faint: #bbbbb9;color-scheme: dark}.bd-whisper{--bd-grain: var(--bd-grain-whisper)}.bd-soft{--bd-grain: var(--bd-grain-soft)}.bd-medium{--bd-grain: var(--bd-grain-medium)}.bd-strong{--bd-grain: var(--bd-grain-strong)}.bd-plain{--bd-grain: none}.bd-above{background-image: var(--bd-grain,var(--bd-grain-default)),radial-gradient(120% 80% at 50% -10%,var(--bd-top) 0%,var(--bd-mid) 55%,var(--bd-foot) 100%)}.bd-scroll{--bd-attach: scroll}:root[data-theme="dark"] .bd-themed.bd-slate{--bd-top: #4A5263;--bd-mid: #2F3542;--bd-foot: #232833;--bd-base: #2F3542;--bd-grain-whisper: var(--bd-tile-whisper-light);--bd-grain-soft: var(--bd-tile-soft-light);--bd-grain-medium: var(--bd-tile-medium-light);--bd-grain-strong: var(--bd-tile-strong-light);--bd-grain-default: var(--bd-grain-medium);--bd-card: #3A4150;--bd-card-paper: #333948;--bd-card-line: #4E5668;--bd-edge: #4E5668;--bd-shadow: 0 1px 2px rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.3);--bd-on: #D3D8E0;--bd-on-faint: #B6BCC7;color-scheme: dark}:root[data-theme="dark"] .bd-themed.bd,:root[data-theme="dark"] .bd-themed.bd-mist{--bd-top: #44443f;--bd-mid: #2c2c2a;--bd-foot: #1d1d1b;--bd-base: #2c2c2a;--bd-grain-whisper: var(--bd-tile-whisper-light);--bd-grain-soft: var(--bd-tile-soft-light);--bd-grain-medium: var(--bd-tile-medium-light);--bd-grain-strong: var(--bd-tile-strong-light);--bd-grain-default: var(--bd-grain-soft);--bd-card: #474745;--bd-card-paper: #3b3b39;--bd-card-line: #636361;--bd-edge: #636361;--bd-shadow: 0 1px 2px rgba(0,0,0,.4),0 8px 18px rgba(0,0,0,.45);--bd-on: #d6d6d2;--bd-on-faint: #bbbbb9;color-scheme: dark}:root[data-theme="dark"] .bd-themed.bd-haze{--bd-top: #44443f;--bd-mid: #2c2c2a;--bd-foot: #1d1d1b;--bd-base: #2c2c2a;--bd-grain-whisper: var(--bd-tile-whisper-light);--bd-grain-soft: var(--bd-tile-soft-light);--bd-grain-medium: var(--bd-tile-medium-light);--bd-grain-strong: var(--bd-tile-strong-light);--bd-grain-default: var(--bd-grain-soft);--bd-card: #474745;--bd-card-paper: #3b3b39;--bd-card-line: #636361;--bd-edge: #636361;--bd-shadow: 0 1px 2px rgba(0,0,0,.4),0 8px 18px rgba(0,0,0,.45);--bd-on: #d6d6d2;--bd-on-faint: #bbbbb9;color-scheme: dark}:root[data-theme="dark"] .bd-themed.bd-frost{--bd-top: hsl(196 52% 6.6%);--bd-mid: hsl(196 52% 4.8%);--bd-foot: hsl(196 52% 3.6%);--bd-base: hsl(196 52% 4.8%);--bd-grain-whisper: var(--bd-tile-whisper-light);--bd-grain-soft: var(--bd-tile-soft-light);--bd-grain-medium: var(--bd-tile-medium-light);--bd-grain-strong: var(--bd-tile-strong-light);--bd-grain-default: var(--bd-grain-strong);--bd-card: hsl(196 40% 9%);--bd-card-paper: hsl(196 40% 11%);--bd-card-line: hsl(196 30% 16%);--bd-edge: hsl(196 30% 18%);--bd-shadow: 0 1px 2px rgba(0,0,0,.5),0 8px 18px rgba(0,0,0,.45);--bd-on: hsl(196 15% 78%);--bd-on-faint: hsl(196 12% 66%);color-scheme: dark}:root[data-theme="dark"] .bd-themed.bd-snow{--bd-top: hsl(196 52% 6.6%);--bd-mid: hsl(196 52% 4.8%);--bd-foot: hsl(196 52% 3.6%);--bd-base: hsl(196 52% 4.8%);--bd-grain-whisper: var(--bd-tile-whisper-light);--bd-grain-soft: var(--bd-tile-soft-light);--bd-grain-medium: var(--bd-tile-medium-light);--bd-grain-strong: var(--bd-tile-strong-light);--bd-grain-default: var(--bd-grain-strong);--bd-card: hsl(196 40% 9%);--bd-card-paper: hsl(196 40% 11%);--bd-card-line: hsl(196 30% 16%);--bd-edge: hsl(196 30% 18%);--bd-shadow: 0 1px 2px rgba(0,0,0,.5),0 8px 18px rgba(0,0,0,.45);--bd-on: hsl(196 15% 78%);--bd-on-faint: hsl(196 12% 66%);color-scheme: dark}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bd-themed.bd-slate{--bd-top: #4A5263;--bd-mid: #2F3542;--bd-foot: #232833;--bd-base: #2F3542;--bd-grain-whisper: var(--bd-tile-whisper-light);--bd-grain-soft: var(--bd-tile-soft-light);--bd-grain-medium: var(--bd-tile-medium-light);--bd-grain-strong: var(--bd-tile-strong-light);--bd-grain-default: var(--bd-grain-medium);--bd-card: #3A4150;--bd-card-paper: #333948;--bd-card-line: #4E5668;--bd-edge: #4E5668;--bd-shadow: 0 1px 2px rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.3);--bd-on: #D3D8E0;--bd-on-faint: #B6BCC7;color-scheme: dark}:root:not([data-theme="light"]) .bd-themed.bd,:root:not([data-theme="light"]) .bd-themed.bd-mist{--bd-top: #44443f;--bd-mid: #2c2c2a;--bd-foot: #1d1d1b;--bd-base: #2c2c2a;--bd-grain-whisper: var(--bd-tile-whisper-light);--bd-grain-soft: var(--bd-tile-soft-light);--bd-grain-medium: var(--bd-tile-medium-light);--bd-grain-strong: var(--bd-tile-strong-light);--bd-grain-default: var(--bd-grain-soft);--bd-card: #474745;--bd-card-paper: #3b3b39;--bd-card-line: #636361;--bd-edge: #636361;--bd-shadow: 0 1px 2px rgba(0,0,0,.4),0 8px 18px rgba(0,0,0,.45);--bd-on: #d6d6d2;--bd-on-faint: #bbbbb9;color-scheme: dark}:root:not([data-theme="light"]) .bd-themed.bd-haze{--bd-top: #44443f;--bd-mid: #2c2c2a;--bd-foot: #1d1d1b;--bd-base: #2c2c2a;--bd-grain-whisper: var(--bd-tile-whisper-light);--bd-grain-soft: var(--bd-tile-soft-light);--bd-grain-medium: var(--bd-tile-medium-light);--bd-grain-strong: var(--bd-tile-strong-light);--bd-grain-default: var(--bd-grain-soft);--bd-card: #474745;--bd-card-paper: #3b3b39;--bd-card-line: #636361;--bd-edge: #636361;--bd-shadow: 0 1px 2px rgba(0,0,0,.4),0 8px 18px rgba(0,0,0,.45);--bd-on: #d6d6d2;--bd-on-faint: #bbbbb9;color-scheme: dark}:root:not([data-theme="light"]) .bd-themed.bd-frost{--bd-top: hsl(196 52% 6.6%);--bd-mid: hsl(196 52% 4.8%);--bd-foot: hsl(196 52% 3.6%);--bd-base: hsl(196 52% 4.8%);--bd-grain-whisper: var(--bd-tile-whisper-light);--bd-grain-soft: var(--bd-tile-soft-light);--bd-grain-medium: var(--bd-tile-medium-light);--bd-grain-strong: var(--bd-tile-strong-light);--bd-grain-default: var(--bd-grain-strong);--bd-card: hsl(196 40% 9%);--bd-card-paper: hsl(196 40% 11%);--bd-card-line: hsl(196 30% 16%);--bd-edge: hsl(196 30% 18%);--bd-shadow: 0 1px 2px rgba(0,0,0,.5),0 8px 18px rgba(0,0,0,.45);--bd-on: hsl(196 15% 78%);--bd-on-faint: hsl(196 12% 66%);color-scheme: dark}:root:not([data-theme="light"]) .bd-themed.bd-snow{--bd-top: hsl(196 52% 6.6%);--bd-mid: hsl(196 52% 4.8%);--bd-foot: hsl(196 52% 3.6%);--bd-base: hsl(196 52% 4.8%);--bd-grain-whisper: var(--bd-tile-whisper-light);--bd-grain-soft: var(--bd-tile-soft-light);--bd-grain-medium: var(--bd-tile-medium-light);--bd-grain-strong: var(--bd-tile-strong-light);--bd-grain-default: var(--bd-grain-strong);--bd-card: hsl(196 40% 9%);--bd-card-paper: hsl(196 40% 11%);--bd-card-line: hsl(196 30% 16%);--bd-edge: hsl(196 30% 18%);--bd-shadow: 0 1px 2px rgba(0,0,0,.5),0 8px 18px rgba(0,0,0,.45);--bd-on: hsl(196 15% 78%);--bd-on-faint: hsl(196 12% 66%);color-scheme: dark}}.bd-card{--bd-paper: var(--bd-card-paper,#F1F3F6);background: var(--bd-card,#FFFFFF);border: 1px solid var(--bd-edge,#9DA8B6);border-radius: 12px;box-shadow: var(--bd-shadow,0 1px 2px rgba(15,29,48,.10),0 8px 18px rgba(15,29,48,.12))}.bd-on{color: var(--bd-on)}.bd-on-faint{color: var(--bd-on-faint)}
 </style>
-</head>
-<body>
-<div class="wrap">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:Inter,"SF Pro Text",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;color:var(--bd-on);overflow-x:hidden}
+:root{--acc:#6fd6ff;--glow:rgba(111,214,255,.32);--hi:#eef6fa}
 
-  <header>
-    <h1>petmakris</h1>
+/* space: stars on a canvas that drift with the scroll, two slow nebulae behind them */
+canvas#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.nebula{position:fixed;border-radius:50%;pointer-events:none;filter:blur(70px);z-index:0;will-change:transform}
+.nebula.a{width:75vmax;height:75vmax;left:-28vmax;top:-30vmax;background:radial-gradient(circle,rgba(46,120,190,.30),rgba(46,120,190,0) 65%)}
+.nebula.b{width:65vmax;height:65vmax;right:-25vmax;top:40vh;background:radial-gradient(circle,rgba(120,70,190,.22),rgba(120,70,190,0) 65%)}
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:30;background:linear-gradient(90deg,#6fd6ff,#a68bff);box-shadow:0 0 10px var(--glow)}
+main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:0 28px}
+
+/* the opening */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:80px 0 60px}
+.hero h1{font-size:clamp(52px,10vw,124px);line-height:.95;font-weight:800;letter-spacing:-.045em;margin:0 0 26px;color:var(--hi);text-shadow:0 0 50px rgba(111,214,255,.25)}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(30px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 span:nth-child(2){animation-delay:.12s}
+.lead{font-size:clamp(19px,2.2vw,24px);line-height:1.45;margin:0;max-width:30em;opacity:0;animation:rise .9s .3s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .links{opacity:0;animation:rise .9s .45s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.down{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);color:var(--bd-on-faint);opacity:.8}
+.down svg{width:28px;height:28px;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(7px)}}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.pill{font-weight:650;font-size:16px;text-decoration:none;color:#03141c;background:var(--acc);padding:12px 22px;border-radius:999px}
+.pill.ghost{background:none;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
+
+/* the list of everything: one row per project, columns aligned */
+.label{font:600 13px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--acc);margin:0 0 18px}
+.sect-title{font-size:clamp(30px,4vw,44px);font-weight:750;letter-spacing:-.025em;color:var(--hi);margin:0 0 28px}
+.index{border-top:1px solid rgba(111,214,255,.16)}
+.irow{display:grid;grid-template-columns:48px minmax(0,1.1fr) minmax(0,1.3fr) 110px;gap:16px;align-items:baseline;padding:16px 8px;border-bottom:1px solid rgba(111,214,255,.12);color:inherit;text-decoration:none;transition:background .2s,padding .2s}
+.irow:hover{background:linear-gradient(90deg,rgba(111,214,255,.10),rgba(111,214,255,0));padding-left:16px}
+.irow .in{font:500 13px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--bd-on-faint)}
+.irow .it{font-size:18px;font-weight:650;color:var(--hi)}
+.irow .is{font-size:15px;color:var(--bd-on)}
+.irow .ig{font-size:13px;color:var(--acc);text-align:right;font-weight:600}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* one project per screen: the window tips up into place as it arrives */
+.proj{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:56px 0;perspective:1400px}
+.num{font:600 13px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--acc);margin-bottom:16px}
+.win{display:block;width:min(100%,calc((100vh - 400px) * 1.55));min-width:min(100%,420px);border-radius:16px;overflow:hidden;background:var(--bd-card);transform-origin:50% 100%;will-change:transform,opacity;
+  box-shadow:0 50px 90px -30px rgba(0,0,0,.75),0 0 0 1px rgba(111,214,255,.18),0 0 80px -16px var(--glow)}
+.bar{display:flex;align-items:center;gap:6px;height:32px;padding:0 14px;background:var(--bd-card-paper);border-bottom:1px solid var(--bd-card-line)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--bd-card-line)}
+.bar span{margin-left:10px;font:12px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--bd-on-faint)}
+.win img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;object-position:top}
+.cap{padding:28px 2px 0;will-change:transform,opacity}
+.group{font-size:13px;font-weight:600;color:var(--acc);margin-bottom:8px}
+.group b{font:600 13px/1 "JetBrains Mono",ui-monospace,monospace;margin-right:10px;color:var(--bd-on-faint)}
+.cap h2{font-size:clamp(28px,3.4vw,38px);line-height:1.12;font-weight:750;letter-spacing:-.02em;margin:0;color:var(--hi)}
+.cap h2 a{color:inherit;text-decoration:none;background:linear-gradient(var(--acc),var(--acc)) 0 100%/0 2px no-repeat;transition:background-size .35s}
+.cap h2 a:hover{background-size:100% 2px}
+.sub{font-size:17px;color:var(--acc);font-weight:500;margin:6px 0 12px}
+.cap p{font-size:17px;line-height:1.6;margin:0;max-width:40em}
+.tag{font-size:14px;color:var(--bd-on-faint);margin-top:14px;font-weight:500}
+.tag a{color:var(--acc)}
+
+.outro{min-height:80vh;display:flex;flex-direction:column;justify-content:center;padding:80px 0 120px}
+.outro .big{font-size:clamp(38px,6vw,72px);line-height:1.02;font-weight:800;letter-spacing:-.035em;margin:0 0 18px;color:var(--hi)}
+
+/* back to the list, from anywhere below it */
+.tolist{position:fixed;right:20px;bottom:20px;z-index:20;display:flex;align-items:center;gap:8px;font:600 14px/1 inherit;font-family:inherit;color:var(--hi);text-decoration:none;
+  padding:12px 16px;border-radius:999px;background:rgba(6,24,32,.7);box-shadow:0 0 0 1px rgba(111,214,255,.2),0 10px 30px -10px rgba(0,0,0,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+.tolist.on{opacity:1;transform:none;pointer-events:auto}
+.tolist svg{width:18px;height:18px}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:4px;border-radius:10px}
+@media(max-width:700px){main{padding:0 18px}.irow{grid-template-columns:36px 1fr}.irow .is,.irow .ig{display:none}.proj{min-height:auto;padding:56px 0}.cap p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.hero h1 span,.lead,.hero .links{animation:none;opacity:1;transform:none}.reveal{opacity:1;transform:none}}
+</style></head>
+<body class="bd bd-abyss">
+<div class="progress" id="progress"></div>
+<div class="nebula a"></div><div class="nebula b"></div>
+<canvas id="sky"></canvas>
+<main>
+  <header class="hero">
+    <h1><span>Petros</span> <span>Makris</span></h1>
+    <p class="lead">Games, picture books and scenes for learning French and English, and a few things from work.</p>
+    <p class="links"><a class="pill" href="#list">See everything</a><a class="pill ghost" href="me/">Contact</a></p>
+    <a class="down" href="#list" aria-label="Down to the list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
   </header>
 
-  <div class="group">Français</div>
+  <section id="list" class="reveal">
+    <h2 class="sect-title">What is on this site</h2>
+    <nav class="index" aria-label="Projects"><a class="irow" href="#ecole"><span class="in">01</span><span class="it">Les jeux de l'école</span><span class="is">Jeux pour réviser les fiches de l'école</span><span class="ig">French</span></a>
+<a class="irow" href="#french"><span class="in">02</span><span class="it">Παραμύθια στα γαλλικά</span><span class="is">Bedtime picture books</span><span class="ig">French</span></a>
+<a class="irow" href="#cartes"><span class="in">03</span><span class="it">Cartes du Soir</span><span class="is">Scènes à jouer, dix minutes avant de dormir</span><span class="ig">French</span></a>
+<a class="irow" href="#livre"><span class="in">04</span><span class="it">Vocabulaire illustré</span><span class="is">A printed book of French sounds and verbs</span><span class="ig">French</span></a>
+<a class="irow" href="#frequence"><span class="in">05</span><span class="it">Fréquence</span><span class="is">Words by frequency</span><span class="ig">Languages</span></a>
+<a class="irow" href="#english"><span class="in">06</span><span class="it">The English Play Deck</span><span class="is">Scripted scenes, acted not studied</span><span class="ig">English</span></a>
+<a class="irow" href="#dieting"><span class="in">07</span><span class="it">A practical guide to dieting</span><span class="is">In Greek and in French</span><span class="ig">Health</span></a>
+<a class="irow" href="#transactions"><span class="in">08</span><span class="it">Transaction playground</span><span class="is">Spring, connections and proxies as a game</span><span class="ig">Engineering</span></a></nav>
+  </section>
 
-  <a class="item" href="cartes/">
-    <h2>Cartes du Soir</h2>
-    <div class="sub">Scènes à jouer, dix minutes avant de dormir</div>
-    <p>Σκηνές για δύο, τυπωμένες σε χαρτί: ο ένας παίζει τον ντόπιο, ο άλλος τον
-       νεοφερμένο, και τα έντονα λόγια είναι τα δικά σου. Κάθε ατάκα ακούγεται με
-       ένα πάτημα. Γαλλικά του καντονιού του Βω — septante, huitante, nonante.</p>
-    <span class="tag">4 σκηνές · τυπώσιμες κάρτες · ήχος σε κάθε ατάκα</span>
+  <section class="proj" id="ecole">
+  <a class="win" href="ecole/" tabindex="-1" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i><span>petmakris.github.io/ecole/</span></div>
+    <img src="home/ecole.webp" alt="" loading="lazy">
   </a>
-
-  <a class="item" href="ecole/">
-    <h2>Les jeux de l'école</h2>
-    <div class="sub">Jeux pour réviser les fiches de l'école</div>
-    <p>Τα φύλλα εργασίας της πρώτης δημοτικού, ως παιχνίδια: άγγιξε τη ζωγραφιά,
-       βρες τη λέξη, βάλε τις ετικέτες. Όλα στα γαλλικά, με φωνή, και ελληνική
-       βοήθεια που κλείνει.</p>
-    <span class="tag">9 παιχνίδια · ήχος σε κάθε λέξη</span>
+  <div class="cap"><div class="group"><b>01</b>French</div>
+    <h2><a href="ecole/">Les jeux de l'école</a></h2>
+    <div class="sub">Jeux pour réviser les fiches de l'école</div><p>Τα φύλλα εργασίας της πρώτης δημοτικού, ως παιχνίδια: άγγιξε τη ζωγραφιά, βρες τη λέξη, βάλε τις ετικέτες. Όλα στα γαλλικά, με φωνή, και ελληνική βοήθεια που κλείνει.</p><div class="tag">2 lessons · 9 games</div></div>
+</section>
+<section class="proj" id="french">
+  <a class="win" href="french/" tabindex="-1" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i><span>petmakris.github.io/french/</span></div>
+    <img src="home/french.webp" alt="" loading="lazy">
   </a>
-
-  <a class="item" href="french/">
-    <h2>Παραμύθια στα γαλλικά</h2>
-    <div class="sub">Bedtime picture books</div>
-    <p>Eleven illustrated children's books, one page at a time. Every sentence
-       carries its pronunciation written in Greek letters, its meaning in Greek,
-       and a button that reads it aloud in French.</p>
-    <span class="tag">11 books · 176 pages</span>
+  <div class="cap"><div class="group"><b>02</b>French</div>
+    <h2><a href="french/">Παραμύθια στα γαλλικά</a></h2>
+    <div class="sub">Bedtime picture books</div><p>Eleven illustrated children's books, one page at a time. Every sentence carries its pronunciation in Greek letters, its meaning in Greek, and a button that reads it aloud in French.</p><div class="tag">11 books · 176 pages</div></div>
+</section>
+<section class="proj" id="cartes">
+  <a class="win" href="cartes/" tabindex="-1" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i><span>petmakris.github.io/cartes/</span></div>
+    <img src="home/cartes.webp" alt="" loading="lazy">
   </a>
-
-  <a class="item" href="frequence/">
-    <h2>Fréquence</h2>
-    <div class="sub">Words by frequency</div>
-    <p>The ten thousand most common words in French, Spanish, Greek and Italian,
-       as a game. Learn them in the order you will actually meet them.</p>
-    <span class="tag">4 languages</span>
+  <div class="cap"><div class="group"><b>03</b>French</div>
+    <h2><a href="cartes/">Cartes du Soir</a></h2>
+    <div class="sub">Scènes à jouer, dix minutes avant de dormir</div><p>Σκηνές για δύο, τυπωμένες σε χαρτί: ο ένας παίζει τον ντόπιο, ο άλλος τον νεοφερμένο. Κάθε ατάκα ακούγεται με ένα πάτημα. Γαλλικά του καντονιού του Βω.</p><div class="tag">Printable cards · audio</div></div>
+</section>
+<section class="proj" id="livre">
+  <a class="win" href="livre/" tabindex="-1" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i><span>petmakris.github.io/livre/</span></div>
+    <img src="home/livre.webp" alt="" loading="lazy">
   </a>
-
-  <div class="group">English</div>
-
-  <a class="item" href="english/">
-    <h2>The English Play Deck</h2>
-    <div class="sub">Scripted scenes, acted not studied</div>
-    <p>Twenty-eight short scripts for two people, made for a television: one
-       part each, read it through, swap, read it again. Tap any line to hear it
-       in English. Nobody chooses anything — you follow the script.</p>
-    <span class="tag">28 scenes · 4 places · <a href="english/EnglishPlayPack.pdf">printable pack</a></span>
+  <div class="cap"><div class="group"><b>04</b>French</div>
+    <h2><a href="livre/">Vocabulaire illustré</a></h2>
+    <div class="sub">A printed book of French sounds and verbs</div><p>Pronunciation cards that answer French spelling with Greek sounds, then the verbs, one per page, in a large-print edition.</p><div class="tag">Printable book</div></div>
+</section>
+<section class="proj" id="frequence">
+  <a class="win" href="frequence/" tabindex="-1" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i><span>petmakris.github.io/frequence/</span></div>
+    <img src="home/frequence.webp" alt="" loading="lazy">
   </a>
-
-  <div class="group">Health</div>
-
-  <a class="item" href="dieting/el/">
-    <h2>Ένας πρακτικός οδηγός για τη δίαιτα</h2>
-    <div class="sub">A practical guide to dieting — in Greek</div>
-    <p>Maintenance calories, and the handful of rules that actually matter.</p>
+  <div class="cap"><div class="group"><b>05</b>Languages</div>
+    <h2><a href="frequence/">Fréquence</a></h2>
+    <div class="sub">Words by frequency</div><p>The ten thousand most common words in French, Spanish, Greek and Italian, as a game. Learn them in the order you will actually meet them.</p><div class="tag">4 languages</div></div>
+</section>
+<section class="proj" id="english">
+  <a class="win" href="english/" tabindex="-1" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i><span>petmakris.github.io/english/</span></div>
+    <img src="home/english.webp" alt="" loading="lazy">
   </a>
-
-  <a class="item" href="dieting/fr/">
-    <h2>Un guide pratique du régime alimentaire</h2>
-    <div class="sub">The same guide, in French</div>
-    <p>Les calories de maintenance, et les quelques règles qui comptent vraiment.</p>
+  <div class="cap"><div class="group"><b>06</b>English</div>
+    <h2><a href="english/">The English Play Deck</a></h2>
+    <div class="sub">Scripted scenes, acted not studied</div><p>Twenty-eight short scripts for two people, made for a television: one part each, read it through, swap, read it again. Tap any line to hear it in English.</p><div class="tag">28 scenes · 4 places · <a href="english/EnglishPlayPack.pdf">printable pack</a></div></div>
+</section>
+<section class="proj" id="dieting">
+  <a class="win" href="dieting/el/" tabindex="-1" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i><span>petmakris.github.io/dieting/el/</span></div>
+    <img src="home/dieting-el.webp" alt="" loading="lazy">
   </a>
-
-  <div class="group">Engineering</div>
-
-  <a class="item" href="transactions/">
-    <h2>Transaction playground</h2>
-    <div class="sub">Spring, connections and proxies as a game</div>
-    <p>A small application shown as code. Change an annotation or a timeout
-       directly on the code, run it, and read what every thread and every
-       database connection did, drawn as a sequence diagram.</p>
-    <span class="tag">6 scenarios · 9 discoveries</span>
+  <div class="cap"><div class="group"><b>07</b>Health</div>
+    <h2><a href="dieting/el/">A practical guide to dieting</a></h2>
+    <div class="sub">In Greek and in French</div><p>Maintenance calories, and the handful of rules that actually matter.</p><div class="tag">Ελληνικά · Français · <a href="dieting/fr/">Français</a></div></div>
+</section>
+<section class="proj" id="transactions">
+  <a class="win" href="transactions/" tabindex="-1" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i><span>petmakris.github.io/transactions/</span></div>
+    <img src="home/transactions.webp" alt="" loading="lazy">
   </a>
+  <div class="cap"><div class="group"><b>08</b>Engineering</div>
+    <h2><a href="transactions/">Transaction playground</a></h2>
+    <div class="sub">Spring, connections and proxies as a game</div><p>A small application shown as code. Change an annotation or a timeout on the code, run it, and read what every thread and every database connection did, drawn as a sequence diagram.</p><div class="tag">6 scenarios · 9 discoveries</div></div>
+</section>
 
-  <footer>
-    Built by hand, hosted on GitHub Pages ·
-    <a href="https://github.com/petmakris/petmakris.github.io">source</a>
-  </footer>
+  <section class="outro reveal">
+    <h2 class="big">That is everything, for now.</h2>
+    <p class="lead" style="opacity:1;animation:none">Built by hand, hosted on GitHub Pages.</p>
+    <p class="links" style="opacity:1;animation:none"><a class="pill" href="me/">Contact</a>
+      <a class="pill ghost" href="https://github.com/petmakris/petmakris.github.io" target="_blank" rel="noopener">Source</a></p>
+  </section>
+</main>
+<a class="tolist" id="tolist" href="#list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>All projects</a>
+<script>
+"use strict";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const projs = [...document.querySelectorAll(".proj")].map(el => ({el, win: el.querySelector(".win"), cap: el.querySelector(".cap")}));
+const list = document.getElementById("list"), tolist = document.getElementById("tolist"), bar = document.getElementById("progress");
 
-</div>
-</body>
-</html>
+/* the list and the ending fade up once, when they first come into view */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .15});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* each window follows its place on the screen: tipped back below, flat in the middle, leaning away above */
+function windows(H){
+  for (const p of projs){
+    const r = p.el.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > H + 200) continue;
+    const c = (r.top + r.height / 2 - H / 2) / H;        // 0 when centred, positive below, negative above
+    const below = Math.max(0, c), above = Math.max(0, -c);
+    const rx = clamp(below * 55, 0, 32) - clamp(above * 14, 0, 8);
+    const s = 1 - clamp(Math.abs(c) * 0.12, 0, 0.1);
+    p.win.style.transform = `translateY(${below * 70}px) rotateX(${rx}deg) scale(${s})`;
+    p.win.style.opacity = clamp(1.45 - below * 1.3 - above * 0.6, 0, 1);
+    p.cap.style.transform = `translateY(${below * 50}px)`;
+    p.cap.style.opacity = clamp(1.3 - below * 1.8 - above * 0.9, 0, 1);
+  }
+}
+
+/* the sky: three depths of stars; scrolling moves the near ones faster, and fast scrolling stretches them */
+const sky = document.getElementById("sky"), g = sky.getContext("2d");
+const STARS = Array.from({length: 520}, () => {
+  const d = Math.random();
+  return {x: Math.random(), y: Math.random(), d, s: .35 + d * 1.5, tw: Math.random() * 7,
+          c: Math.random() < .12 ? "255,214,170" : Math.random() < .4 ? "160,220,255" : "235,245,255"};
+});
+const neb = [...document.querySelectorAll(".nebula")];
+let lastY = scrollY, vel = 0;
+function stars(now, W, H){
+  const dpr = devicePixelRatio || 1;
+  if (sky.width !== Math.round(W * dpr) || sky.height !== Math.round(H * dpr)){ sky.width = Math.round(W * dpr); sky.height = Math.round(H * dpr); }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const y0 = scrollY, stretch = clamp(Math.abs(vel) * 0.9, 0, 60) * Math.sign(vel);
+  for (const p of STARS){
+    const speed = 0.05 + p.d * 0.45;
+    const y = (((p.y * H - y0 * speed) % H) + H) % H, x = p.x * W;
+    const a = (0.35 + p.d * 0.6) * (0.75 + 0.25 * Math.sin(now / 900 + p.tw));
+    g.strokeStyle = g.fillStyle = `rgba(${p.c},${a})`;
+    const len = stretch * speed;
+    if (Math.abs(len) > 1.2){ g.lineWidth = p.s; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + len); g.stroke(); }
+    else { g.beginPath(); g.arc(x, y, p.s, 0, 7); g.fill(); }
+  }
+  neb[0].style.transform = `translateY(${-y0 * 0.08}px)`;
+  neb[1].style.transform = `translateY(${-y0 * 0.15}px)`;
+}
+
+function frame(now){
+  const W = innerWidth, H = innerHeight, y = scrollY;
+  vel += ((y - lastY) - vel) * 0.25; lastY = y;
+  if (!reduce) windows(H);
+  stars(now, W, H);
+  const max = document.documentElement.scrollHeight - H;
+  bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+  tolist.classList.toggle("on", list.getBoundingClientRect().bottom < 0);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body></html>
