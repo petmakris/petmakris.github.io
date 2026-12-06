@@ -810,124 +810,28 @@
   const esc = (s) => String(s).replace(/[&<>"]/g,
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  // ---- Pronunciation: native voice when available, else Gemini TTS --------
-  const TTS = typeof window !== "undefined" && "speechSynthesis" in window;
-  const TTS_MODEL = "gemini-3.8-flash-tts";   // answers with a ready WAV; the old preview model sent bare PCM
-  let VOICES = [];
-  function loadVoices() { VOICES = (TTS && speechSynthesis.getVoices()) || []; }
-  if (TTS) { loadVoices(); try { speechSynthesis.addEventListener("voiceschanged", loadVoices); } catch (e) {} }
-
-  // Score language-matching voices and keep the best. On macOS Chrome the list
-  // is led by robotic network "Google <lang>" voices; prefer on-device ones.
-  function voiceFor(bcp) {
-    const base = bcp.split("-")[0];
-    let best = null, bestScore = -Infinity;
-    VOICES.forEach((v) => {
-      const lang = v.lang && v.lang.replace("_", "-");
-      if (!lang) return;
-      const exact = lang === bcp, baseMatch = lang.toLowerCase().startsWith(base);
-      if (!exact && !baseMatch) return;
-      const name = (v.name || "").toLowerCase();
-      let score = 0;
-      if (v.localService) score += 4; else score -= 2;       // on-device beats network
-      if (/enhanced|premium/.test(name)) score += 3;          // downloadable HQ macOS voices
-      if (name.startsWith("google")) score -= 3;              // Chrome network voices
-      if (exact) score += 1;                                  // fr-FR beats bare fr
-      if (score > bestScore) { bestScore = score; best = v; }
-    });
-    return best || undefined;
+  // ---- Pronunciation: every word was recorded once with an Azure neural voice -----
+  // record_audio.py saved each word as audio/<lang>/<name>.mp3; clipName() builds the same name
+  // (the first 12 hex digits of sha1("<lang>|<word>")). There is no other voice, and only French
+  // is recorded, so the other languages show no 🔊 at all.
+  let clipAudio = null;
+  async function clipName(lang, word) {
+    const d = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(lang + "|" + word));
+    return [...new Uint8Array(d)].map((x) => x.toString(16).padStart(2, "0")).join("").slice(0, 12);
   }
-
-  const TTS_MODE_KEY = "freq-tts-mode";
-  const ttsMode = () => localStorage.getItem(TTS_MODE_KEY) || "auto";
-  function speakNative(text) {
-    try {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = LANGS[LANG].bcp47;
-      const v = voiceFor(u.lang);
-      if (v) u.voice = v;
-      u.rate = 0.95;
-      speechSynthesis.speak(u);
-    } catch (e) {}
-  }
-
-  // Gemini fallback: synthesize audio (raw PCM), wrap as WAV, play. Cached per session.
-  const ttsCache = new Map();
-  let ttsAudio = null;
-  function pcmToWavUrl(b64, mime) {
-    if (/wav/i.test(mime || "")) {                    // already a WAV file: play it as it is
-      const bin = atob(b64), bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return URL.createObjectURL(new Blob([bytes], { type: "audio/wav" }));
-    }
-    const rate = parseInt((/rate=(\d+)/.exec(mime || "") || [])[1], 10) || 24000;
-    const bin = atob(b64), pcm = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) pcm[i] = bin.charCodeAt(i);
-    const buf = new ArrayBuffer(44 + pcm.length), dv = new DataView(buf);
-    let o = 0; const ws = (s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o++, s.charCodeAt(i)); };
-    ws("RIFF"); dv.setUint32(o, 36 + pcm.length, true); o += 4; ws("WAVE"); ws("fmt ");
-    dv.setUint32(o, 16, true); o += 4; dv.setUint16(o, 1, true); o += 2; dv.setUint16(o, 1, true); o += 2;
-    dv.setUint32(o, rate, true); o += 4; dv.setUint32(o, rate * 2, true); o += 4;
-    dv.setUint16(o, 2, true); o += 2; dv.setUint16(o, 16, true); o += 2;
-    ws("data"); dv.setUint32(o, pcm.length, true); o += 4;
-    new Uint8Array(buf, 44).set(pcm);
-    return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
-  }
-  function playUrl(url) {
-    try { if (ttsAudio) ttsAudio.pause(); } catch (e) {}
-    ttsAudio = new Audio(url);
-    ttsAudio.play().catch(() => {});
-  }
-  async function geminiTTS(text) {
-    const cacheKey = LANG + "|" + text;
-    if (ttsCache.has(cacheKey)) { playUrl(ttsCache.get(cacheKey)); return; }
-    const key = getKey();
-    if (!key) { speakNative(text); return; }   // no key: best-effort native
-    const body = {
-      contents: [{ parts: [{ text: "Say in " + LANGS[LANG].english + ": " + text }] }],
-      generationConfig: {
-        responseModalities: ["AUDIO"],
-        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } },
-      },
-    };
-    const url = "https://generativelanguage.googleapis.com/v1beta/models/" + TTS_MODEL +
-      ":generateContent?key=" + encodeURIComponent(key);
-    for (let attempt = 0; attempt < 3; attempt++) {     // preview model is flaky -> retry
-      try {
-        const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-        if (res.ok) {
-          const j = await res.json();
-          const part = j && j.candidates && j.candidates[0] && j.candidates[0].content &&
-            j.candidates[0].content.parts && j.candidates[0].content.parts[0];
-          const inl = part && (part.inlineData || part.inline_data);
-          if (inl && inl.data) {
-            const u = pcmToWavUrl(inl.data, inl.mimeType || inl.mime_type);
-            if (ttsCache.size >= 60) {                   // cap: revoke the oldest blob URL
-              const oldest = ttsCache.keys().next().value;
-              try { URL.revokeObjectURL(ttsCache.get(oldest)); } catch (e) {}
-              ttsCache.delete(oldest);
-            }
-            ttsCache.set(cacheKey, u);
-            playUrl(u);
-            return;
-          }
-        }
-      } catch (e) {}
-    }
-    speakNative(text);                                  // last resort if the API keeps failing
-  }
-
-  // Hybrid entry point. High-quality mode forces Gemini (key required);
-  // otherwise prefer an instant native voice, falling back to Gemini.
+  function stopSpeech() { try { if (clipAudio) clipAudio.pause(); } catch (e) {} }
   async function speak(text, btn) {
     if (!text) return;
-    const hq = ttsMode() === "hq" && getKey();
-    if (!hq && TTS && voiceFor(LANGS[LANG].bcp47)) { speakNative(text); return; }
+    stopSpeech();
+    clipAudio = new Audio("audio/" + LANG + "/" + (await clipName(LANG, text)) + ".mp3");
     if (btn) btn.classList.add("loading");
-    try { await geminiTTS(text); } finally { if (btn) btn.classList.remove("loading"); }
+    const done = () => { if (btn) btn.classList.remove("loading"); };
+    clipAudio.addEventListener("playing", done, { once: true });
+    clipAudio.addEventListener("error", done, { once: true });
+    clipAudio.play().catch(done);
   }
-  const speakBtn = (text, cls) =>
+  const RECORDED = new Set(["fr"]);                 // languages whose words were recorded; the others have no 🔊
+  const speakBtn = (text, cls) => !RECORDED.has(LANG) ? "" :
     `<button class="speak ${cls || ""}" data-text="${esc(text)}" aria-label="Listen" title="Listen">🔊</button>`;
 
   const closeBtn = document.getElementById("modal-close");
@@ -946,8 +850,7 @@
     if (!modalDismissable && !force) return;     // first-load language pick is forced
     explainSeq++;                                // invalidate any in-flight explanation
     run = null;                                  // closing the dialog ends a test in progress
-    if (TTS) speechSynthesis.cancel();
-    try { if (ttsAudio) ttsAudio.pause(); } catch (e) {}
+    stopSpeech();
     modal.hidden = true;
     modalBody.innerHTML = "";
     modalDismissable = true;
@@ -1009,7 +912,7 @@
   function renderExplain(w, t, data) {
     const items = (data.examples || []).map((e) =>
       `<div class="ex-item"><div class="ex-text"><div class="efr">${highlightWord(e.fr || "", w)}</div>` +
-      `<div class="een">${esc(e.en || "")}</div></div>${speakBtn(e.fr || "", "ex-speak")}</div>`).join("");
+      `<div class="een">${esc(e.en || "")}</div></div></div>`).join("");
     modalBody.innerHTML =
       head(w, t) +
       (data.usage ? `<div class="ex-usage">${esc(data.usage)}</div>` : "") +
@@ -1284,7 +1187,6 @@
         row("language", "🌐", "Language", LANGS[LANG].name) +
         row("look", "🎨", "Look", lookName(appear.look) + (appear.follow && DARK_PARTNER[appear.look] ? " · " + lookName(DARK_PARTNER[appear.look]) + " at night" : "")) +
         row("show", "👁", "What you see", shown === SHOW.length ? "Everything" : shown + " of " + SHOW.length) +
-        row("voice", "🔊", "Voice", ttsMode() === "hq" ? "High quality" : "Auto") +
         row("key", "🔑", "Gemini key", key ? keyHint(key) : "Not set") +
         row("progress", "📊", "Progress", state.retired.toLocaleString() + " retired") +
         row("tests", "🎯", "Tests", tests && tests.every ? "Ask every " + tests.every + " words" : "Only when I ask") +
@@ -1310,18 +1212,9 @@
     } else if (page === "show") {
       html = head("What you see") + SHOW.map(([k, label]) => sw(k, label)).join("") +
         '<div class="set-note">Hiding things gives the words more room.</div>';
-    } else if (page === "voice") {
-      const mode = ttsMode();
-      html = head("Voice") +
-        `<div class="ap-seg" role="group"><button data-mode="auto" aria-pressed="${mode === "auto"}">Auto</button>` +
-        `<button data-mode="hq" aria-pressed="${mode === "hq"}">High quality</button></div>` +
-        '<div class="set-note"><b>Auto</b> uses the voice built into your device, so it plays at once and works offline.<br>' +
-        '<b>High quality</b> asks Google’s Gemini for a clearer voice. It needs a Gemini key and takes a second.</div>' +
-        (mode === "hq" && !key ? '<div class="warn">High quality needs a Gemini key. Until you add one, the device voice plays.</div>' +
-          '<div class="modal-actions"><button class="ex-btn" data-page="key">Add a Gemini key</button></div>' : "");
     } else if (page === "key") {
       html = head("Gemini key") +
-        '<div class="set-note" style="margin-top:0">A free key from Google explains words with examples and gives the high-quality voice. ' +
+        '<div class="set-note" style="margin-top:0">A free key from Google explains words with examples. ' +
         'This page has no server: the key stays in this browser and goes only to Google. ' +
         '<a class="ex-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a key →</a></div>' +
         (key ? `<div class="ap-row" style="margin-top:12px"><span>Saved key: <b>${esc(keyHint(key))}</b></span>` +
@@ -1366,8 +1259,6 @@
       appear[b.dataset.k] = b.dataset.v; saveAppearance(); redraw(); }));
     modalBody.querySelectorAll(".ap-switch").forEach((b) => b.addEventListener("click", () => {
       appear[b.dataset.k] = !appear[b.dataset.k]; saveAppearance(); redraw(); }));
-    modalBody.querySelectorAll(".ap-seg button[data-mode]").forEach((b) => b.addEventListener("click", () => {
-      localStorage.setItem(TTS_MODE_KEY, b.dataset.mode); redraw(); }));
     const on = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener("click", fn); };
     modalBody.querySelectorAll(".ap-seg button[data-t]").forEach((b) => b.addEventListener("click", () => {
       tests[b.dataset.t] = +b.dataset.v; saveTests(); updateTestUI(); redraw(); }));
@@ -1454,6 +1345,7 @@
       title: "Your own look",
       sections: [
         { label: "✨ New & improved", items: [
+          "<b>One voice for every French word</b> — all 10,000 French words were recorded with a natural Microsoft Azure voice, so 🔊 sounds the same on every device and needs no key. Spanish, Greek and Italian have no sound for now.",
           "<b>🎯 Test me</b> — checks that you really know the words you retired: pick each one’s meaning from four. Missed words can go back into your grid. Fréquence offers a test every 25 words (change it in Settings → Tests).",
           "<b>⚙ Settings</b> — one button for everything: language, look, what you see, voice, your Gemini key and your progress.",
           "<b>Your own look</b> — pick one of ten backdrops, the grain, the light and the word size, and choose what each card shows. Saved in your browser.",

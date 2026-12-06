@@ -23,11 +23,23 @@ the template and writes the Pages root `index.html`. It stamps a content hash
 (stored in `build_number.json`, bumps only when content changes). After building,
 commit + push from the repo root; open tabs auto-reload to the new build.
 
+Words are spoken only from recordings, never by the device or by Gemini, and only French is
+recorded: Spanish, Greek and Italian show no 🔊 (RECORDED in the template). `make record`
+(`record_audio.py`) records each French word once with Azure's fr-FR-DeniseNeural, 10% slower,
+into `audio/fr/<name>.mp3`, where name is the first 12 hex
+digits of `sha1("<lang>|<word>")`; the page builds the same name in `clipName()`. Clips that
+exist are skipped, so after adding words to a list, run `make record` and commit the new files.
+The key is `@secrets read azure-speech token`.
+`audio/fr/index.json` lists every clip with its word, rank, meaning and the voice settings
+(`python3 record_audio.py --manifest` rewrites it). Keep the clips: Tuna Tutor may reuse them.
+
 ```
 game.template.html      the page (HTML/CSS/JS); __DATA__/__BUILD__/__BUILDNO__ placeholders
 build_game.py           bakes data + template -> ../index.html
 build_number.json       monotonic build counter + content hash (committed; don't hand-edit)
 data/translations*.txt  `word = english` per line, frequency-ordered (fr/es/el/it)
+record_audio.py         records each French word with Azure -> audio/fr/<name>.mp3
+audio/fr/               one mp3 per French word (10,000 clips, committed)
 ```
 
 ## French PDF reference
