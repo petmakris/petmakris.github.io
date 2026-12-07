@@ -1,6 +1,6 @@
 {
  "language": "fr",
- "count": 442,
+ "count": 900,
  "words": 10000,
  "files": "000.json … 099.json, 100 words each by rank",
  "model": "gemini-flash-lite-latest",
@@ -43,7 +43,7 @@
    ]
   }
  },
- "date": "2026-12-06",
+ "date": "2026-12-07",
  "made_by": "frequence/make_explanations.py",
  "source": "frequence/data/translations.txt",
  "note": "Made with gemini-flash-lite-latest, the model the page itself calls. gemini-flash-latest (gemini-3.8-flash) was asked first but answered 503 'high demand' or took 80-220 s per word. The Gemini Batch API was refused for this key (400 'Precondition check failed'). The key is on Google's free tier: 500 requests a day, so the words were made over several days."
