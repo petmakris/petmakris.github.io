@@ -1641,5 +1641,1462 @@
     "en": "It is a place considered holy."
    }
   ]
+ },
+ {
+  "rank": 3154,
+  "word": "accompagne",
+  "usage": "Accompagne is the third-person singular present form of accompagner, meaning to accompany or go with someone. It is standard register and commonly used in daily conversation, but remember to adjust the verb form if the subject changes.",
+  "examples": [
+   {
+    "fr": "Je t'accompagne au supermarché.",
+    "en": "I'll accompany you to the supermarket."
+   },
+   {
+    "fr": "Il accompagne sa fille à l'école.",
+    "en": "He is accompanying his daughter to school."
+   },
+   {
+    "fr": "Cette sauce accompagne bien le poisson.",
+    "en": "This sauce goes well with fish."
+   },
+   {
+    "fr": "Elle m'accompagne au piano.",
+    "en": "She is accompanying me on the piano."
+   },
+   {
+    "fr": "Le guide accompagne les touristes.",
+    "en": "The guide is accompanying the tourists."
+   },
+   {
+    "fr": "Un bon vin accompagne ce plat.",
+    "en": "A good wine accompanies this dish."
+   }
+  ]
+ },
+ {
+  "rank": 3155,
+  "word": "camarade",
+  "usage": "Camarade means comrade or friend and is commonly used in political, military, or informal contexts. While it can imply camaraderie, it is often associated with leftist politics or tongue-in-cheek peer address.",
+  "examples": [
+   {
+    "fr": "C'est un bon camarade.",
+    "en": "He is a good comrade."
+   },
+   {
+    "fr": "Salut camarade !",
+    "en": "Hi, buddy!"
+   },
+   {
+    "fr": "Les camarades de classe sont arrivés.",
+    "en": "The classmates have arrived."
+   },
+   {
+    "fr": "Il a aidé ses camarades de travail.",
+    "en": "He helped his workmates."
+   },
+   {
+    "fr": "Ils partagent les idées des camarades.",
+    "en": "They share the comrades' ideas."
+   },
+   {
+    "fr": "Mon vieux camarade est de retour.",
+    "en": "My old pal is back."
+   }
+  ]
+ },
+ {
+  "rank": 3156,
+  "word": "éliminer",
+  "usage": "Éliminer means to eliminate, get rid of, or knock out in a competition. It is a regular -er verb used in both formal and everyday contexts.",
+  "examples": [
+   {
+    "fr": "Il faut éliminer les déchets.",
+    "en": "We must eliminate the waste."
+   },
+   {
+    "fr": "Notre équipe a été éliminée.",
+    "en": "Our team was eliminated."
+   },
+   {
+    "fr": "Cet exercice permet d'éliminer les toxines.",
+    "en": "This exercise helps eliminate toxins."
+   },
+   {
+    "fr": "Le suspect a été éliminé de l'enquête.",
+    "en": "The suspect was eliminated from the investigation."
+   },
+   {
+    "fr": "Il faut éliminer toutes les sources d'erreur.",
+    "en": "We need to eliminate all sources of error."
+   },
+   {
+    "fr": "Ce régime aide à éliminer la graisse.",
+    "en": "This diet helps eliminate fat."
+   }
+  ]
+ },
+ {
+  "rank": 3157,
+  "word": "croix",
+  "usage": "The noun 'croix' means 'cross' and is feminine. It is commonly used in religious contexts, idiomatic expressions like 'croix de bois', or literal directions and markings.",
+  "examples": [
+   {
+    "fr": "Elle porte une petite croix en argent.",
+    "en": "She wears a small silver cross."
+   },
+   {
+    "fr": "Faites une croix sur le papier pour voter.",
+    "en": "Make a cross on the paper to vote."
+   },
+   {
+    "fr": "Le chemin de croix est une tradition religieuse.",
+    "en": "The Stations of the Cross is a religious tradition."
+   },
+   {
+    "fr": "Il y a une croix rouge sur la pharmacie.",
+    "en": "There is a red cross on the pharmacy."
+   },
+   {
+    "fr": "Croix de bois, croix de fer, si je mens je vais en enfer.",
+    "en": "Cross my heart and hope to die, if I lie I'll go to hell."
+   },
+   {
+    "fr": "Ils se sont croisés au carrefour.",
+    "en": "They crossed paths at the intersection."
+   }
+  ]
+ },
+ {
+  "rank": 3158,
+  "word": "large",
+  "usage": "Large primarily means 'wide' or 'broad' in physical dimensions, but it is a false friend when used for clothing sizes, where 'large' in French actually means 'loose' rather than 'large'. It belongs to standard register.",
+  "examples": [
+   {
+    "fr": "Cette rue est très large.",
+    "en": "This street is very wide."
+   },
+   {
+    "fr": "Le fleuve est large à cet endroit.",
+    "en": "The river is wide at this spot."
+   },
+   {
+    "fr": "Ce pantalon est trop large pour moi.",
+    "en": "These pants are too loose for me."
+   },
+   {
+    "fr": "Ouvrez la porte en grand.",
+    "en": "Open the door wide."
+   },
+   {
+    "fr": "Nous avons un choix large de produits.",
+    "en": "We have a wide selection of products."
+   },
+   {
+    "fr": "Ses épaules sont larges.",
+    "en": "His shoulders are broad."
+   }
+  ]
+ },
+ {
+  "rank": 3159,
+  "word": "moral",
+  "usage": "The French noun 'le moral' refers to emotional state, spirit, or morale, usually in everyday contexts. Be careful not to confuse it with 'la morale', which means moral or ethics.",
+  "examples": [
+   {
+    "fr": "Le moral est bon dans l'équipe.",
+    "en": "Morale is high in the team."
+   },
+   {
+    "fr": "Il a le moral à zéro aujourd'hui.",
+    "en": "His morale is rock bottom today."
+   },
+   {
+    "fr": "Il faut garder le moral malgré tout.",
+    "en": "We must keep our spirits up despite everything."
+   },
+   {
+    "fr": "Cette bonne nouvelle m'a redonné le moral.",
+    "en": "This good news boosted my morale."
+   },
+   {
+    "fr": "Le mauvais temps pèse sur son moral.",
+    "en": "The bad weather is weighing on his spirits."
+   },
+   {
+    "fr": "Le moral des troupes est excellent.",
+    "en": "The troops' morale is excellent."
+   }
+  ]
+ },
+ {
+  "rank": 3160,
+  "word": "détail",
+  "usage": "Le mot 'détail' is a masculine noun used to describe a specific point or element. It is commonly used in both formal and informal contexts.",
+  "examples": [
+   {
+    "fr": "C'est un détail important.",
+    "en": "It is an important detail."
+   },
+   {
+    "fr": "Je veux tous les détails.",
+    "en": "I want all the details."
+   },
+   {
+    "fr": "Il faut soigner les détails.",
+    "en": "You must pay attention to the details."
+   },
+   {
+    "fr": "C'est une question de détail.",
+    "en": "It is a matter of detail."
+   },
+   {
+    "fr": "Sans entrer dans les détails...",
+    "en": "Without going into details..."
+   },
+   {
+    "fr": "Le diable est dans les détails.",
+    "en": "The devil is in the details."
+   }
+  ]
+ },
+ {
+  "rank": 3161,
+  "word": "wilson",
+  "usage": "The word \"wilson\" is not a standard French word, but rather a proper noun referring to the surname or to the volleyball named Wilson from the film Cast Away (often used colloquially in France to refer to a lonely companion).",
+  "examples": [
+   {
+    "fr": "Le président Wilson a joué un rôle important.",
+    "en": "President Wilson played an important role."
+   },
+   {
+    "fr": "As-tu vu mon ballon Wilson ?",
+    "en": "Have you seen my Wilson volleyball?"
+   },
+   {
+    "fr": "Il est devenu mon Wilson sur cette île déserte.",
+    "en": "He became my Wilson on this deserted island."
+   },
+   {
+    "fr": "C'est une raquette de tennis de marque Wilson.",
+    "en": "It is a Wilson brand tennis racket."
+   },
+   {
+    "fr": "Monsieur Wilson n'est pas encore arrivé.",
+    "en": "Mr. Wilson has not arrived yet."
+   },
+   {
+    "fr": "On dirait le film avec Wilson.",
+    "en": "It looks like the movie with Wilson."
+   }
+  ]
+ },
+ {
+  "rank": 3162,
+  "word": "thérapie",
+  "usage": "Thérapie refers specifically to medical, psychological, or physical therapy, while the general English 'therapy' for relaxation is often translated as 'soin' or 'détente'. It is a standard, formal term used in both clinical and conversational contexts.",
+  "examples": [
+   {
+    "fr": "Elle suit une thérapie.",
+    "en": "She is undergoing therapy."
+   },
+   {
+    "fr": "Cette thérapie est très efficace.",
+    "en": "This therapy is very effective."
+   },
+   {
+    "fr": "Il a besoin d'une thérapie.",
+    "en": "He needs therapy."
+   },
+   {
+    "fr": "La thérapie dure depuis six mois.",
+    "en": "The therapy has lasted for six months."
+   },
+   {
+    "fr": "Le médecin recommande une thérapie.",
+    "en": "The doctor recommends therapy."
+   },
+   {
+    "fr": "Une thérapie génique offre de l'espoir.",
+    "en": "Gene therapy offers hope."
+   }
+  ]
+ },
+ {
+  "rank": 3163,
+  "word": "troupes",
+  "usage": "The noun 'troupes' is almost exclusively used in the plural in French to refer to military troops or forces. It is standard register and is frequently used in historical, journalistic, or official contexts.",
+  "examples": [
+   {
+    "fr": "Les troupes avancent rapidement.",
+    "en": "The troops are advancing quickly."
+   },
+   {
+    "fr": "Il faut motiver les troupes.",
+    "en": "We need to boost morale among the troops."
+   },
+   {
+    "fr": "Les troupes ont pris position.",
+    "en": "The troops have taken position."
+   },
+   {
+    "fr": "Le commandant inspecte ses troupes.",
+    "en": "The commander is inspecting his troops."
+   },
+   {
+    "fr": "Ces troupes ont combattu vaillamment.",
+    "en": "These troops fought valiantly."
+   },
+   {
+    "fr": "Le retrait des troupes est prévu demain.",
+    "en": "The withdrawal of the troops is scheduled for tomorrow."
+   }
+  ]
+ },
+ {
+  "rank": 3164,
+  "word": "froide",
+  "usage": "\"Froide\" is the feminine singular form of the adjective \"froid\" (cold). It is standard French used to describe feminine nouns, temperatures, or figuratively, a distant personality.",
+  "examples": [
+   {
+    "fr": "Je voudrais de l'eau froide, s'il vous plaît.",
+    "en": "I would like some cold water, please."
+   },
+   {
+    "fr": "La soupe est trop froide.",
+    "en": "The soup is too cold."
+   },
+   {
+    "fr": "Elle a les mains froides.",
+    "en": "Her hands are cold."
+   },
+   {
+    "fr": "La nuit sera froide.",
+    "en": "The night will be cold."
+   },
+   {
+    "fr": "Cette pièce est un peu froide en hiver.",
+    "en": "This room is a bit cold in winter."
+   },
+   {
+    "fr": "Son accueil a été très froid.",
+    "en": "Her welcome was very cold."
+   }
+  ]
+ },
+ {
+  "rank": 3165,
+  "word": "signature",
+  "usage": "The noun 'signature' refers to a person's handwritten name or a formal sign of approval, used in both everyday and professional contexts. A common pitfall is pronouncing the final 'e' as a distinct syllable, whereas it remains silent.",
+  "examples": [
+   {
+    "fr": "J'ai besoin de votre signature ici.",
+    "en": "I need your signature here."
+   },
+   {
+    "fr": "Veuillez vérifier votre signature.",
+    "en": "Please check your signature."
+   },
+   {
+    "fr": "C'est la signature du directeur.",
+    "en": "This is the director's signature."
+   },
+   {
+    "fr": "Le document demande deux signatures.",
+    "en": "The document requires two signatures."
+   },
+   {
+    "fr": "Elle a apposé sa signature au bas de la page.",
+    "en": "She affixed her signature to the bottom of the page."
+   },
+   {
+    "fr": "Le parfum est devenu la signature de la marque.",
+    "en": "The perfume became the signature of the brand."
+   }
+  ]
+ },
+ {
+  "rank": 3166,
+  "word": "pensons",
+  "usage": "Pensons is the first-person plural imperative form of penser, meaning 'let's think.' It is used in everyday, polite, or reflective contexts to encourage shared consideration.",
+  "examples": [
+   {
+    "fr": "Pensons à notre avenir.",
+    "en": "Let's think about our future."
+   },
+   {
+    "fr": "Pensons positivement.",
+    "en": "Let's think positively."
+   },
+   {
+    "fr": "Pensons aux conséquences.",
+    "en": "Let's think about the consequences."
+   },
+   {
+    "fr": "Ne pensons pas au pire.",
+    "en": "Let's not think about the worst."
+   },
+   {
+    "fr": "Pensons-y un instant.",
+    "en": "Let's think about it for a moment."
+   },
+   {
+    "fr": "Pensons à nos amis.",
+    "en": "Let's think of our friends."
+   }
+  ]
+ },
+ {
+  "rank": 3167,
+  "word": "parker",
+  "usage": "The verb 'parker' is a common colloquialism derived from English, meaning to park a car. While widely understood in casual speech, standard French prefers 'garer'.",
+  "examples": [
+   {
+    "fr": "Je vais parker la voiture ici.",
+    "en": "I am going to park the car here."
+   },
+   {
+    "fr": "Tu peux parker ton vélo dans le garage.",
+    "en": "You can park your bike in the garage."
+   },
+   {
+    "fr": "C'est interdit de parker ici.",
+    "en": "It is forbidden to park here."
+   },
+   {
+    "fr": "Il a du mal à parker son camion.",
+    "en": "He has trouble parking his truck."
+   },
+   {
+    "fr": "Où est-ce qu'on peut parker ?",
+    "en": "Where can we park?"
+   },
+   {
+    "fr": "Elle a parké juste devant l'entrée.",
+    "en": "She parked right in front of the entrance."
+   }
+  ]
+ },
+ {
+  "rank": 3168,
+  "word": "donnée",
+  "usage": "\"Donnée\" primarily means \"data\" in a scientific, statistical, or technical context, usually used in the plural (données). As an adjective, it means \"given\" or \"specified\".",
+  "examples": [
+   {
+    "fr": "Ces données sont confidentielles.",
+    "en": "This data is confidential."
+   },
+   {
+    "fr": "L'analyse des données prend du temps.",
+    "en": "Data analysis takes time."
+   },
+   {
+    "fr": "À une date donnée.",
+    "en": "On a given date."
+   },
+   {
+    "fr": "Il faut protéger vos données personnelles.",
+    "en": "You must protect your personal data."
+   },
+   {
+    "fr": "La base de données est en panne.",
+    "en": "The database is down."
+   },
+   {
+    "fr": "Étant donnée la situation, nous restons prudents.",
+    "en": "Given the situation, we remain cautious."
+   }
+  ]
+ },
+ {
+  "rank": 3169,
+  "word": "assistante",
+  "usage": "The word \"assistante\" refers to a female assistant, often used in administrative, medical, or academic contexts. Note that the masculine form is \"assistant\".",
+  "examples": [
+   {
+    "fr": "Ma nouvelle assistante commence lundi.",
+    "en": "My new assistant starts on Monday."
+   },
+   {
+    "fr": "Elle travaille comme assistante de direction.",
+    "en": "She works as an executive assistant."
+   },
+   {
+    "fr": "L'assistante sociale m'a aidé avec les documents.",
+    "en": "The social worker helped me with the paperwork."
+   },
+   {
+    "fr": "Je peux laisser un message à votre assistante ?",
+    "en": "Can I leave a message with your assistant?"
+   },
+   {
+    "fr": "L'assistante du professeur a corrigé les copies.",
+    "en": "The professor's assistant graded the papers."
+   },
+   {
+    "fr": "Il cherche une assistante parlant anglais.",
+    "en": "He is looking for an assistant who speaks English."
+   }
+  ]
+ },
+ {
+  "rank": 3170,
+  "word": "éloigner",
+  "usage": "Éloigner means to move someone or something away, often used literally or figuratively (e.g., éloigner le danger). When used reflexively as 's'éloigner', it means to move away oneself, such as walking away from a place.",
+  "examples": [
+   {
+    "fr": "Il faut éloigner les enfants du feu.",
+    "en": "We must keep the children away from the fire."
+   },
+   {
+    "fr": "Elle a décidé de s'éloigner de la ville.",
+    "en": "She decided to move away from the city."
+   },
+   {
+    "fr": "Cette décision va éloigner nos clients.",
+    "en": "This decision will drive our customers away."
+   },
+   {
+    "fr": "Il s'est éloigné sans dire au revoir.",
+    "en": "He walked away without saying goodbye."
+   },
+   {
+    "fr": "Éloignez ces objets fragiles.",
+    "en": "Move these fragile objects away."
+   },
+   {
+    "fr": "Le doute commence à s'éloigner.",
+    "en": "Doubt is beginning to fade away."
+   }
+  ]
+ },
+ {
+  "rank": 3171,
+  "word": "trahi",
+  "usage": "Trahis is the past participle of trahir (to betray) and means betrayed. It is standard register used in both literal and figurative contexts, and agrees in gender and number with the object or subject depending on the auxiliary verb.",
+  "examples": [
+   {
+    "fr": "Il s'est senti trahi par son meilleur ami.",
+    "en": "He felt betrayed by his best friend."
+   },
+   {
+    "fr": "Elle a trahi mon secret.",
+    "en": "She betrayed my secret."
+   },
+   {
+    "fr": "Ses yeux ont trahi sa peur.",
+    "en": "His eyes betrayed his fear."
+   },
+   {
+    "fr": "Nous avons été trahis.",
+    "en": "We were betrayed."
+   },
+   {
+    "fr": "Il a trahi sa patrie.",
+    "en": "He betrayed his homeland."
+   },
+   {
+    "fr": "La mémoire me trahit.",
+    "en": "My memory is failing me."
+   }
+  ]
+ },
+ {
+  "rank": 3172,
+  "word": "jo",
+  "usage": "Jo is a common French nickname or diminutive for the given name Josiane or Josette. It is used in informal contexts among friends and family.",
+  "examples": [
+   {
+    "fr": "Jo, tu viens avec nous ?",
+    "en": "Jo, are you coming with us?"
+   },
+   {
+    "fr": "J'ai rendez-vous avec Jo ce soir.",
+    "en": "I'm meeting Jo tonight."
+   },
+   {
+    "fr": "C'est le projet de Jo.",
+    "en": "This is Jo's project."
+   },
+   {
+    "fr": "Tu as des nouvelles de Jo ?",
+    "en": "Do you have any news from Jo?"
+   },
+   {
+    "fr": "Jo adore cuisiner.",
+    "en": "Jo loves to cook."
+   },
+   {
+    "fr": "On attend Jo pour commencer.",
+    "en": "We are waiting for Jo to start."
+   }
+  ]
+ },
+ {
+  "rank": 3173,
+  "word": "enterré",
+  "usage": "Enterré is the past participle of enterrer (to bury) and functions as an adjective meaning buried or hidden. It is standard register, often used literally for graves or objects, but also metaphorically for secrets or memories.",
+  "examples": [
+   {
+    "fr": "Le trésor est enterré sous cet arbre.",
+    "en": "The treasure is buried under this tree."
+   },
+   {
+    "fr": "Son passé est enterré pour toujours.",
+    "en": "His past is buried forever."
+   },
+   {
+    "fr": "Il a gardé ce secret enterré en lui.",
+    "en": "He kept that secret buried inside him."
+   },
+   {
+    "fr": "Le village a été enterré par l'avalanche.",
+    "en": "The village was buried by the avalanche."
+   },
+   {
+    "fr": "Ces souvenirs restent enterrés dans ma mémoire.",
+    "en": "These memories remain buried in my memory."
+   },
+   {
+    "fr": "La hache de guerre est enfin enterrée.",
+    "en": "The hatchet is finally buried."
+   }
+  ]
+ },
+ {
+  "rank": 3174,
+  "word": "adaptation",
+  "usage": "The noun 'adaptation' is a feminine word used in formal and everyday contexts to describe the process of adjusting to new conditions or a film/book version. A common false friend pitfall to avoid is using it to mean a personal accommodation, which is usually translated as 'aménagement' or 'logement'.",
+  "examples": [
+   {
+    "fr": "Cette adaptation du roman est réussie.",
+    "en": "This adaptation of the novel is successful."
+   },
+   {
+    "fr": "L'adaptation au climat prend du temps.",
+    "en": "Adaptation to the climate takes time."
+   },
+   {
+    "fr": "C'est une libre adaptation de l'histoire.",
+    "en": "It is a loose adaptation of the story."
+   },
+   {
+    "fr": "Le film est une adaptation théâtrale.",
+    "en": "The film is a theatrical adaptation."
+   },
+   {
+    "fr": "Une bonne adaptation est essentielle ici.",
+    "en": "Good adaptation is essential here."
+   },
+   {
+    "fr": "Ils facilitent l'adaptation des nouveaux salariés.",
+    "en": "They facilitate the adaptation of new employees."
+   }
+  ]
+ },
+ {
+  "rank": 3175,
+  "word": "brave",
+  "usage": "While 'brave' means courageous when placed after the noun, placing it *before* the noun changes its meaning to 'good-hearted', 'worthy', or sometimes slightly patronizing ('good old'). Register is standard.",
+  "examples": [
+   {
+    "fr": "C'est un soldat brave.",
+    "en": "He is a courageous soldier."
+   },
+   {
+    "fr": "C'est un brave homme.",
+    "en": "He is a good, kind man."
+   },
+   {
+    "fr": "Le brave chien a attendu toute la journée.",
+    "en": "The good old dog waited all day."
+   },
+   {
+    "fr": "Il faut être brave pour faire ce métier.",
+    "en": "You have to be brave to do this job."
+   },
+   {
+    "fr": "Elle a été très brave chez le dentiste.",
+    "en": "She was very brave at the dentist."
+   },
+   {
+    "fr": "Remercie ce brave monsieur.",
+    "en": "Thank this kind gentleman."
+   }
+  ]
+ },
+ {
+  "rank": 3176,
+  "word": "jeunesse",
+  "usage": "Jeunesse means youth and can refer either to the time of life or to young people as a collective group. It is a feminine noun of standard register.",
+  "examples": [
+   {
+    "fr": "La jeunesse a beaucoup d'énergie.",
+    "en": "Youth has a lot of energy."
+   },
+   {
+    "fr": "Il a passé sa jeunesse à la campagne.",
+    "en": "He spent his youth in the countryside."
+   },
+   {
+    "fr": "Ce livre s'adresse à la jeunesse.",
+    "en": "This book is aimed at young people."
+   },
+   {
+    "fr": "Elle a conservé son âme de jeunesse.",
+    "en": "She has kept her youthful spirit."
+   },
+   {
+    "fr": "Les mouvements de jeunesse sont très actifs.",
+    "en": "Youth movements are very active."
+   },
+   {
+    "fr": "C'est une erreur de jeunesse.",
+    "en": "It is a youthful mistake."
+   }
+  ]
+ },
+ {
+  "rank": 3177,
+  "word": "guérir",
+  "usage": "\"Guérir\" means to heal or cure, and can be used both transitively (curing someone or something) and intransitively (recovering from an illness). It belongs to standard register and is regular with a -ir ending.",
+  "examples": [
+   {
+    "fr": "Le médecin peut guérir cette maladie.",
+    "en": "The doctor can cure this illness."
+   },
+   {
+    "fr": "Il a du mal à guérir de sa grippe.",
+    "en": "He is having a hard time recovering from his flu."
+   },
+   {
+    "fr": "Le temps guérit toutes les blessures.",
+    "en": "Time heals all wounds."
+   },
+   {
+    "fr": "Cette plante aide à guérir plus vite.",
+    "en": "This plant helps to heal faster."
+   },
+   {
+    "fr": "Elle est guérie depuis la semaine dernière.",
+    "en": "She has been cured since last week."
+   },
+   {
+    "fr": "Il faut se reposer pour bien guérir.",
+    "en": "You need to rest to heal properly."
+   }
+  ]
+ },
+ {
+  "rank": 3178,
+  "word": "officiers",
+  "usage": "Officiers refers to military, police, or corporate officers and is standard in both formal and professional contexts. Note that the singular is officier, and the final 's' is silent in standard pronunciation.",
+  "examples": [
+   {
+    "fr": "Les officiers sont en réunion.",
+    "en": "The officers are in a meeting."
+   },
+   {
+    "fr": "Il parle aux officiers.",
+    "en": "He is speaking to the officers."
+   },
+   {
+    "fr": "Ces officiers sont très respectés.",
+    "en": "These officers are very respected."
+   },
+   {
+    "fr": "Les officiers ont pris une décision.",
+    "en": "The officers made a decision."
+   },
+   {
+    "fr": "Elle salue les officiers.",
+    "en": "She greets the officers."
+   },
+   {
+    "fr": "Plusieurs officiers manquent à l'appel.",
+    "en": "Several officers are missing."
+   }
+  ]
+ },
+ {
+  "rank": 3179,
+  "word": "recule",
+  "usage": "Recule is the imperative or present tense form of reculer, meaning to back up or move backward. It is used in everyday conversation for both physical movement and backing up vehicles.",
+  "examples": [
+   {
+    "fr": "Recule un peu s'il te plaît.",
+    "en": "Back up a little bit please."
+   },
+   {
+    "fr": "La voiture recule lentement.",
+    "en": "The car is backing up slowly."
+   },
+   {
+    "fr": "Reculez pour laisser passer les piétons.",
+    "en": "Back up to let the pedestrians pass."
+   },
+   {
+    "fr": "Il a peur et recule.",
+    "en": "He is afraid and backs away."
+   },
+   {
+    "fr": "Ne recule pas devant les difficultés.",
+    "en": "Don't back down from difficulties."
+   },
+   {
+    "fr": "Recule ta chaise, tu es trop près.",
+    "en": "Move your chair back, you are too close."
+   }
+  ]
+ },
+ {
+  "rank": 3180,
+  "word": "toby",
+  "usage": "Toby is a male given name in French, though it is much more common as a pet name (especially for dogs) than for humans.",
+  "examples": [
+   {
+    "fr": "Toby est un très bon chien.",
+    "en": "Toby is a very good dog."
+   },
+   {
+    "fr": "Je promène Toby tous les matins.",
+    "en": "I walk Toby every morning."
+   },
+   {
+    "fr": "Où est la laisse de Toby ?",
+    "en": "Where is Toby's leash?"
+   },
+   {
+    "fr": "Toby a-t-il mangé ses croquettes ?",
+    "en": "Has Toby eaten his kibble?"
+   },
+   {
+    "fr": "Mon chat s'appelle Toby.",
+    "en": "My cat is named Toby."
+   },
+   {
+    "fr": "Viens ici, Toby !",
+    "en": "Come here, Toby!"
+   }
+  ]
+ },
+ {
+  "rank": 3181,
+  "word": "machines",
+  "usage": "Machines is a feminine plural noun used just like its English counterpart to refer to mechanical devices or automated systems. It is pronounced /ma.ʃin/, and the final 's' is silent unless followed by a vowel for liaison.",
+  "examples": [
+   {
+    "fr": "Les machines fonctionnent bien.",
+    "en": "The machines are working well."
+   },
+   {
+    "fr": "Il répare des machines.",
+    "en": "He repairs machines."
+   },
+   {
+    "fr": "Ces machines sont très bruyantes.",
+    "en": "These machines are very noisy."
+   },
+   {
+    "fr": "Nous avons acheté de nouvelles machines.",
+    "en": "We bought new machines."
+   },
+   {
+    "fr": "Les machines à laver sont ici.",
+    "en": "The washing machines are here."
+   },
+   {
+    "fr": "L'usine utilise des machines modernes.",
+    "en": "The factory uses modern machines."
+   }
+  ]
+ },
+ {
+  "rank": 3182,
+  "word": "justin",
+  "usage": "Justin is a standard male given name in French, pronounced with a silent 'n' and a nasal 'in' sound at the end. Note that it is not a common noun or adjective, so its use is strictly limited to addressing or referring to people named Justin.",
+  "examples": [
+   {
+    "fr": "Justin est mon meilleur ami.",
+    "en": "Justin is my best friend."
+   },
+   {
+    "fr": "Est-ce que tu connais Justin ?",
+    "en": "Do you know Justin?"
+   },
+   {
+    "fr": "Justin a oublié ses clés.",
+    "en": "Justin forgot his keys."
+   },
+   {
+    "fr": "Je vais chez Justin ce soir.",
+    "en": "I am going to Justin's place tonight."
+   },
+   {
+    "fr": "C'est le frère de Justin.",
+    "en": "This is Justin's brother."
+   },
+   {
+    "fr": "Bravo, Justin !",
+    "en": "Well done, Justin!"
+   }
+  ]
+ },
+ {
+  "rank": 3183,
+  "word": "sommet",
+  "usage": "Sommet refers to the top of a mountain, a physical peak, or a high-level political meeting. It is standard and widely used in both literal and figurative contexts.",
+  "examples": [
+   {
+    "fr": "Ils ont atteint le sommet à l'aube.",
+    "en": "They reached the summit at dawn."
+   },
+   {
+    "fr": "Le sommet européen a lieu à Bruxelles.",
+    "en": "The European summit is taking place in Brussels."
+   },
+   {
+    "fr": "Cette entreprise est au sommet de son art.",
+    "en": "This company is at the peak of its art."
+   },
+   {
+    "fr": "La neige recouvre le sommet de la montagne.",
+    "en": "Snow covers the top of the mountain."
+   },
+   {
+    "fr": "Les dirigeants se réunissent pour un sommet extraordinaire.",
+    "en": "The leaders are meeting for an extraordinary summit."
+   },
+   {
+    "fr": "Il contemple le paysage depuis le sommet.",
+    "en": "He contemplates the landscape from the summit."
+   }
+  ]
+ },
+ {
+  "rank": 3184,
+  "word": "géant",
+  "usage": "Géant translates to giant and can be used as both a noun and an adjective in standard contexts. Note that when used as an adjective, it generally remains invariable in feminine forms depending on modern usage, though traditional grammar sometimes applies an 'e'.",
+  "examples": [
+   {
+    "fr": "Ce magasin est un géant de la distribution.",
+    "en": "This store is a retail giant."
+   },
+   {
+    "fr": "Le géant a un grand cœur.",
+    "en": "The giant has a big heart."
+   },
+   {
+    "fr": "C'est un succès géant.",
+    "en": "It is a gigantic success."
+   },
+   {
+    "fr": "Ils ont construit un écran géant.",
+    "en": "They built a giant screen."
+   },
+   {
+    "fr": "Il y a un pas de géant à faire.",
+    "en": "There is a giant leap to be made."
+   },
+   {
+    "fr": "Le géant de fer veille sur la ville.",
+    "en": "The iron giant watches over the city."
+   }
+  ]
+ },
+ {
+  "rank": 3185,
+  "word": "démons",
+  "usage": "Demons refers to malevolent supernatural beings or, more figuratively, inner struggles and vices. It is a standard masculine noun, with the singular being démon.",
+  "examples": [
+   {
+    "fr": "Il essaie de chasser ses démons.",
+    "en": "He is trying to banish his demons."
+   },
+   {
+    "fr": "Ces vieux démons le hantent encore.",
+    "en": "Those old demons still haunt him."
+   },
+   {
+    "fr": "Elle a affronté ses peurs et ses démons.",
+    "en": "She faced her fears and demons."
+   },
+   {
+    "fr": "Le film raconte l'histoire d'un exorcisme de démons.",
+    "en": "The movie tells the story of an exorcism of demons."
+   },
+   {
+    "fr": "Chacun a ses propres démons intérieurs.",
+    "en": "Everyone has their own inner demons."
+   },
+   {
+    "fr": "Il faut savoir faire face à ses démons.",
+    "en": "You must know how to face your demons."
+   }
+  ]
+ },
+ {
+  "rank": 3186,
+  "word": "taper",
+  "usage": "Taper primarily means 'to hit' or 'to type' (on a keyboard). It is a standard, everyday verb, but be careful: 'taper sur' can mean to get on someone's nerves.",
+  "examples": [
+   {
+    "fr": "Je dois taper mon rapport.",
+    "en": "I need to type my report."
+   },
+   {
+    "fr": "Il tape vite sur le clavier.",
+    "en": "He types fast on the keyboard."
+   },
+   {
+    "fr": "Le ballon a tapé contre le mur.",
+    "en": "The ball hit against the wall."
+   },
+   {
+    "fr": "Ne tape pas ton frère !",
+    "en": "Don't hit your brother!"
+   },
+   {
+    "fr": "Tape ton mot de passe ici.",
+    "en": "Type your password here."
+   },
+   {
+    "fr": "Ce bruit me tape sur les nerfs.",
+    "en": "This noise is getting on my nerves."
+   }
+  ]
+ },
+ {
+  "rank": 3187,
+  "word": "linda",
+  "usage": "Linda is a female given name of Germanic origin meaning 'gentle' or 'soft'. It is used in the same context as in English, with no special register considerations.",
+  "examples": [
+   {
+    "fr": "Linda est une amie d'enfance.",
+    "en": "Linda is a childhood friend."
+   },
+   {
+    "fr": "J'ai vu Linda ce matin.",
+    "en": "I saw Linda this morning."
+   },
+   {
+    "fr": "Linda adore voyager.",
+    "en": "Linda loves to travel."
+   },
+   {
+    "fr": "C'est le livre de Linda.",
+    "en": "This is Linda's book."
+   },
+   {
+    "fr": "Linda viendra demain.",
+    "en": "Linda will come tomorrow."
+   },
+   {
+    "fr": "Merci pour tout, Linda.",
+    "en": "Thanks for everything, Linda."
+   }
+  ]
+ },
+ {
+  "rank": 3188,
+  "word": "territoire",
+  "usage": "Territoire means territory or area, used in both geographical and figurative senses. It belongs to standard register and is masculine.",
+  "examples": [
+   {
+    "fr": "Ce chat défend son territoire.",
+    "en": "This cat defends its territory."
+   },
+   {
+    "fr": "Le territoire français est vaste.",
+    "en": "French territory is vast."
+   },
+   {
+    "fr": "Il explore un nouveau territoire.",
+    "en": "He is exploring a new territory."
+   },
+   {
+    "fr": "Chaque animal a son territoire.",
+    "en": "Every animal has its territory."
+   },
+   {
+    "fr": "Nous traversons un territoire inconnu.",
+    "en": "We are crossing unknown territory."
+   },
+   {
+    "fr": "Ce projet couvre tout le territoire.",
+    "en": "This project covers the entire territory."
+   }
+  ]
+ },
+ {
+  "rank": 3189,
+  "word": "organisé",
+  "usage": "\"Organisé\" means organized and is used to describe orderly people, places, or plans. It agrees in gender and number (e.g., organisée, organisés), and it is a standard, everyday term suitable for both personal and professional contexts.",
+  "examples": [
+   {
+    "fr": "Je suis très organisé.",
+    "en": "I am very organized."
+   },
+   {
+    "fr": "Elle a un bureau bien organisé.",
+    "en": "She has a well-organized office."
+   },
+   {
+    "fr": "C'est un voyage bien organisé.",
+    "en": "It is a well-organized trip."
+   },
+   {
+    "fr": "Nous devons être plus organisés.",
+    "en": "We need to be more organized."
+   },
+   {
+    "fr": "Tu es toujours aussi organisée ?",
+    "en": "Are you still as organized?"
+   },
+   {
+    "fr": "Ils sont très organisés pour leur travail.",
+    "en": "They are very organized for their work."
+   }
+  ]
+ },
+ {
+  "rank": 3190,
+  "word": "portefeuille",
+  "usage": "Portefeuille translates to wallet for carrying money and cards. Be careful not to confuse it with porte-monnaie, which specifically refers to a small coin purse.",
+  "examples": [
+   {
+    "fr": "J'ai oublié mon portefeuille à la maison.",
+    "en": "I forgot my wallet at home."
+   },
+   {
+    "fr": "Son portefeuille est en cuir noir.",
+    "en": "His wallet is made of black leather."
+   },
+   {
+    "fr": "On m'a volé mon portefeuille dans le métro.",
+    "en": "My wallet was stolen in the subway."
+   },
+   {
+    "fr": "Il y a trop de cartes dans mon portefeuille.",
+    "en": "There are too many cards in my wallet."
+   },
+   {
+    "fr": "Elle a ouvert son portefeuille pour payer.",
+    "en": "She opened her wallet to pay."
+   },
+   {
+    "fr": "Ce portefeuille est un cadeau de mon frère.",
+    "en": "This wallet is a gift from my brother."
+   }
+  ]
+ },
+ {
+  "rank": 3191,
+  "word": "sally",
+  "usage": "In French, 'sally' can function as a noun meaning a sudden charge, sortie, or witty remark, though it is relatively formal or literary. Be careful not to confuse it with the proper given name Sally.",
+  "examples": [
+   {
+    "fr": "Les soldats ont préparé une sally contre l'ennemi.",
+    "en": "The soldiers prepared a sortie against the enemy."
+   },
+   {
+    "fr": "Il a lancé une sally spirituelle qui a fait rire tout le monde.",
+    "en": "He made a witty remark that made everyone laugh."
+   },
+   {
+    "fr": "Cette sally imprévue a surpris les défenseurs.",
+    "en": "This unexpected sally surprised the defenders."
+   },
+   {
+    "fr": "Elle est connue pour ses sallys mordantes.",
+    "en": "She is known for her biting retorts."
+   },
+   {
+    "fr": "La sally des troupes a été repoussée rapidement.",
+    "en": "The troops' sortie was quickly repelled."
+   },
+   {
+    "fr": "Chaque sally verbale révélait son esprit vif.",
+    "en": "Each verbal sally revealed his sharp wit."
+   }
+  ]
+ },
+ {
+  "rank": 3192,
+  "word": "adorer",
+  "usage": "Adorer means 'to adore' or 'to love' and is very common in everyday French for strong preferences. Unlike English, it is often used for inanimate things and activities without sounding overly dramatic.",
+  "examples": [
+   {
+    "fr": "J'adore le chocolat.",
+    "en": "I love chocolate."
+   },
+   {
+    "fr": "Elle adore voyager.",
+    "en": "She loves traveling."
+   },
+   {
+    "fr": "Tu adores cette chanson ?",
+    "en": "Do you love this song?"
+   },
+   {
+    "fr": "Nous adorons passer du temps ici.",
+    "en": "We love spending time here."
+   },
+   {
+    "fr": "Ils adorent leurs nouveaux voisins.",
+    "en": "They adore their new neighbors."
+   },
+   {
+    "fr": "J'adore quand il fait beau.",
+    "en": "I love it when the weather is nice."
+   }
+  ]
+ },
+ {
+  "rank": 3193,
+  "word": "scénario",
+  "usage": "Scénario translates to script, screenplay, or scenario. It is a masculine noun used in both everyday contexts and professional film or project settings.",
+  "examples": [
+   {
+    "fr": "Le scénario de ce film est fascinant.",
+    "en": "The script of this movie is fascinating."
+   },
+   {
+    "fr": "Nous devons écrire un nouveau scénario.",
+    "en": "We need to write a new scenario."
+   },
+   {
+    "fr": "Quel est le scénario catastrophe ?",
+    "en": "What is the worst-case scenario?"
+   },
+   {
+    "fr": "L'acteur a adoré le scénario.",
+    "en": "The actor loved the screenplay."
+   },
+   {
+    "fr": "Ce scénario semble très réaliste.",
+    "en": "This scenario seems very realistic."
+   },
+   {
+    "fr": "Ils ont changé la fin du scénario.",
+    "en": "They changed the end of the script."
+   }
+  ]
+ },
+ {
+  "rank": 3194,
+  "word": "emprunter",
+  "usage": "Emprunter means to borrow. Note that it directly takes a direct object (what you are borrowing), so you do not need a preposition like 'de' after the verb.",
+  "examples": [
+   {
+    "fr": "Je voudrais emprunter ce livre.",
+    "en": "I would like to borrow this book."
+   },
+   {
+    "fr": "Puis-je emprunter ton stylo ?",
+    "en": "Can I borrow your pen?"
+   },
+   {
+    "fr": "Il a emprunté de l'argent à la banque.",
+    "en": "He borrowed money from the bank."
+   },
+   {
+    "fr": "Elle a emprunté le chemin le plus court.",
+    "en": "She took the shortest path."
+   },
+   {
+    "fr": "Nous avons emprunté cette route par erreur.",
+    "en": "We took this road by mistake."
+   },
+   {
+    "fr": "Tu peux m'emprunter ma voiture.",
+    "en": "You can borrow my car."
+   }
+  ]
+ },
+ {
+  "rank": 3195,
+  "word": "tours",
+  "usage": "Tours is the plural of tour, meaning towers. Be careful with gender: la tour (f.) means tower, whereas le tour (m.) means tour, trip, or trick.",
+  "examples": [
+   {
+    "fr": "Les tours de la cathédrale sont impressionnantes.",
+    "en": "The cathedral's towers are impressive."
+   },
+   {
+    "fr": "Nous avons visité plusieurs tours médiévales.",
+    "en": "We visited several medieval towers."
+   },
+   {
+    "fr": "Paris est célèbre pour ses tours et ses musées.",
+    "en": "Paris is famous for its towers and museums."
+   },
+   {
+    "fr": "Le château fort possède quatre tours de défense.",
+    "en": "The fortified castle has four defensive towers."
+   },
+   {
+    "fr": "Les tours de verre brillent sous le soleil.",
+    "en": "The glass towers shine in the sun."
+   },
+   {
+    "fr": "Elle a grimpé au sommet de l'une des tours.",
+    "en": "She climbed to the top of one of the towers."
+   }
+  ]
+ },
+ {
+  "rank": 3196,
+  "word": "etes",
+  "usage": "etes (properly spelled êtes) is the second-person plural or polite singular form of the verb être (to be). It is used with 'vous' and drops the circumflex in casual text or modern informal writing.",
+  "examples": [
+   {
+    "fr": "Vous êtes très aimable.",
+    "en": "You are very kind."
+   },
+   {
+    "fr": "Où êtes-vous ?",
+    "en": "Where are you?"
+   },
+   {
+    "fr": "Vous êtes prêts ?",
+    "en": "Are you ready?"
+   },
+   {
+    "fr": "Vous êtes canadien ?",
+    "en": "Are you Canadian?"
+   },
+   {
+    "fr": "Vous êtes en retard.",
+    "en": "You are late."
+   },
+   {
+    "fr": "Qui êtes-vous ?",
+    "en": "Who are you?"
+   }
+  ]
+ },
+ {
+  "rank": 3197,
+  "word": "nate",
+  "usage": "Nate is a male given name of English origin, typically used as a short form for Nathan or Nathaniel. It is informal and used in everyday conversation.",
+  "examples": [
+   {
+    "fr": "Nate est mon meilleur ami.",
+    "en": "Nate is my best friend."
+   },
+   {
+    "fr": "Où est Nate ?",
+    "en": "Where is Nate?"
+   },
+   {
+    "fr": "J'ai vu Nate hier.",
+    "en": "I saw Nate yesterday."
+   },
+   {
+    "fr": "C'est la voiture de Nate.",
+    "en": "This is Nate's car."
+   },
+   {
+    "fr": "Nate aime le football.",
+    "en": "Nate likes soccer."
+   },
+   {
+    "fr": "Merci, Nate.",
+    "en": "Thank you, Nate."
+   }
+  ]
+ },
+ {
+  "rank": 3198,
+  "word": "alibi",
+  "usage": "The French word 'alibi' translates to 'alibi' and is used in both legal and everyday contexts to mean an excuse or proof of absence. It is a masculine noun ('un alibi') and is pronounced with a silent 's' at the end.",
+  "examples": [
+   {
+    "fr": "L'accusé a un alibi solide.",
+    "en": "The accused has a solid alibi."
+   },
+   {
+    "fr": "Il cherche un alibi pour ce soir.",
+    "en": "He is looking for an excuse for tonight."
+   },
+   {
+    "fr": "Mon travail me sert d'alibi.",
+    "en": "My work serves as my alibi."
+   },
+   {
+    "fr": "Son alibi a été vérifié par la police.",
+    "en": "His alibi was checked by the police."
+   },
+   {
+    "fr": "Elle a un parfait alibi pour le meurtre.",
+    "en": "She has a perfect alibi for the murder."
+   },
+   {
+    "fr": "Tu dois inventer un autre alibi.",
+    "en": "You need to invent another excuse."
+   }
+  ]
+ },
+ {
+  "rank": 3199,
+  "word": "respecter",
+  "usage": "Respecter is a regular -er verb meaning to respect, to abide by, or to comply with. It is used in both formal and everyday contexts for people, rules, and deadlines.",
+  "examples": [
+   {
+    "fr": "Il faut respecter les règles.",
+    "en": "We must respect the rules."
+   },
+   {
+    "fr": "Je respecte ses opinions.",
+    "en": "I respect his opinions."
+   },
+   {
+    "fr": "Elle essaie de respecter les délais.",
+    "en": "She tries to meet the deadlines."
+   },
+   {
+    "fr": "Il faut respecter l'environnement.",
+    "en": "We must respect the environment."
+   },
+   {
+    "fr": "Les enfants doivent respecter leurs parents.",
+    "en": "Children must respect their parents."
+   },
+   {
+    "fr": "Il est important de respecter les autres.",
+    "en": "It is important to respect others."
+   }
+  ]
+ },
+ {
+  "rank": 3200,
+  "word": "marchera",
+  "usage": "Marchera is the future tense of marcher, meaning 'to walk' or, in an informal register, 'to work' or 'function' (like a plan or machine). Be careful not to use it for people working in a professional sense; use travailler instead.",
+  "examples": [
+   {
+    "fr": "Mon plan marchera.",
+    "en": "My plan will work."
+   },
+   {
+    "fr": "Est-ce que ça marchera ?",
+    "en": "Will that work?"
+   },
+   {
+    "fr": "Cette machine marchera demain.",
+    "en": "This machine will work tomorrow."
+   },
+   {
+    "fr": "Rien ne marchera sans électricité.",
+    "en": "Nothing will work without electricity."
+   },
+   {
+    "fr": "Ton idée marchera très bien.",
+    "en": "Your idea will work very well."
+   },
+   {
+    "fr": "Le truc marchera à coup sûr.",
+    "en": "The trick will work for sure."
+   }
+  ]
  }
 ]
