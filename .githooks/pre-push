@@ -1,0 +1,11 @@
+#!/bin/sh
+# This repository is public: nothing that names the employer, a client or an internal system
+# leaves this machine. `@leakguard` (env, private) holds the words; without it, nothing is pushed.
+__refs=$(cat)
+command -v @leakguard >/dev/null 2>&1 || { echo "pre-push: @leakguard is not on PATH, so the leak check cannot run. Push blocked." >&2; exit 1; }
+echo "$__refs" | while read -r _l lsha _r rsha; do
+  case $lsha in *[!0]*) @leakguard push "$rsha" "$lsha" || exit 1 ;; esac
+done || exit 1
+exec <<__EOF__
+$__refs
+__EOF__

@@ -2,7 +2,6 @@ BEGIN:VCARD
 VERSION:3.0
 N:Makris;Petros;;;
 FN:Petros Makris
-ORG:Acme
 TITLE:Software Engineer
 TEL;TYPE=CELL:+41783184697
 URL:https://petmakris.github.io/me
