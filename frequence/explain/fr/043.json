@@ -2850,5 +2850,67 @@
     "en": "The coffin was lowered slowly."
    }
   ]
+ },
+ {
+  "rank": 4393,
+  "word": "cm",
+  "usage": "The abbreviation \"cm\" stands for \"centimètre\" and is used in everyday language, commerce, and science. It is an invariable masculine noun.",
+  "examples": [
+   {
+    "fr": "La table mesure 120 cm de long.",
+    "en": "The table is 120 cm long."
+   },
+   {
+    "fr": "Je mesure 175 cm.",
+    "en": "I am 175 cm tall."
+   },
+   {
+    "fr": "Coupez les rubans en morceaux de 5 cm.",
+    "en": "Cut the ribbons into 5 cm pieces."
+   },
+   {
+    "fr": "La cicatrice fait à peine un cm.",
+    "en": "The scar is barely a cm long."
+   },
+   {
+    "fr": "L'écran de la tablette fait 25 cm.",
+    "en": "The tablet screen is 25 cm."
+   },
+   {
+    "fr": "Tracez une ligne de dix cm.",
+    "en": "Draw a ten cm line."
+   }
+  ]
+ },
+ {
+  "rank": 4394,
+  "word": "enquêter",
+  "usage": "Enquêter means to investigate, typically used in journalistic, police, or administrative contexts. It is a regular -er verb usually followed by the preposition 'sur' when specifying the subject of the investigation.",
+  "examples": [
+   {
+    "fr": "La police enquête sur le vol.",
+    "en": "The police are investigating the theft."
+   },
+   {
+    "fr": "Les journalistes enquêtent sur cette affaire.",
+    "en": "The journalists are investigating this case."
+   },
+   {
+    "fr": "Il aime enquêter sur les mystères du passé.",
+    "en": "He likes to investigate the mysteries of the past."
+   },
+   {
+    "fr": "Elle enquête pour le compte d'un magazine.",
+    "en": "She is investigating on behalf of a magazine."
+   },
+   {
+    "fr": "Les autorités enquêtent sur les causes de l'accident.",
+    "en": "The authorities are investigating the causes of the accident."
+   },
+   {
+    "fr": "Il faut enquêter avant de tirer des conclusions.",
+    "en": "We must investigate before drawing conclusions."
+   }
+  ]
  }
 ]
