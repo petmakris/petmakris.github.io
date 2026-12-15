@@ -17,7 +17,7 @@ history is in git if the content is ever needed. The diet guides at
 `dieting/el/` and `dieting/fr/` were deleted on 2026-12-06 for the same reason.)
 
 Vocabulaire illustré (the printed French vocabulary book, once `livre/` and `frequence/livre/`)
-is never published here. Since 2026-12-06 it lives only on the Mac, in `~/projects/vocabulaire-illustre`.
+is never published here. Its source is in a private repository.
 
 `frequence/audio/fr/` holds an Azure recording of every French word (fr-FR-DeniseNeural, made by
 `frequence/record_audio.py`, listed in `frequence/audio/fr/index.json`). Never delete or rewrite
