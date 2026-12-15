@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dictate</title>
+<meta name="description" content="Speak, and get the text to paste. Speech to text with Azure, edited as you go.">
+<meta name="theme-color" content="#f4f6f9">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- The backdrop library, at the version the page was made with. -->
+<link rel="stylesheet" href="backdrop.min.css">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body class="bd-snow">
+
+<header class="bar">
+  <b class="bar__name">Dictate</b>
+  <span class="bar__hint">Click the text to change it, even while you speak</span>
+  <span class="bar__words"><span data-words>0</span> words</span>
+  <button class="bar__icon" type="button" data-open-settings title="Azure key and region" aria-label="Settings">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <!-- Lucide "settings-2" (ISC) -->
+      <path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>
+    </svg>
+  </button>
+</header>
+
+<main class="page" data-page>
+  <div class="text"><span class="ed" contenteditable="plaintext-only" spellcheck="true" data-text
+      data-empty="Press Start and speak."></span><span class="partial" data-partial></span><span class="caret" data-caret aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+  <p class="error" data-error hidden></p>
+</main>
+
+<!-- First visit, or the key was refused: where the key goes. -->
+<section class="setup" data-setup hidden>
+  <form class="setup__card" data-setup-form>
+    <h1>Connect Azure Speech</h1>
+    <p>Dictate sends your voice to Azure Speech and shows the words as you say them. Paste your Speech key once.
+      It stays in this browser and goes to Azure only.</p>
+    <label>Speech key
+      <input type="password" name="key" autocomplete="off" spellcheck="false" required placeholder="32 characters from the Azure portal">
+    </label>
+    <label>Region
+      <input type="text" name="region" autocomplete="off" spellcheck="false" required value="switzerlandwest">
+    </label>
+    <p class="setup__error" data-form-error role="alert" hidden></p>
+    <div class="setup__actions">
+      <button type="submit" class="btn btn--dark">Save and start</button>
+      <button type="button" class="btn" data-forget>Forget the key</button>
+      <button type="button" class="btn btn--quiet" data-close-settings>Close</button>
+    </div>
+  </form>
+</section>
+
+<nav class="dock" aria-label="Dictation">
+  <span class="dock__live" data-live><i></i><span data-time>0:00</span></span>
+  <span class="dock__sep"></span>
+  <span class="dock__langs" role="group" aria-label="Language">
+    <button type="button" data-lang="en-US">English</button>
+    <button type="button" data-lang="el-GR">Greek</button>
+  </span>
+  <span class="dock__sep dock__opt"></span>
+  <button type="button" data-clear>Clear</button>
+  <button type="button" data-copy>Copy</button>
+  <button type="button" class="dock__main" data-main title="Ctrl+Enter, or Cmd+Enter on a Mac">Start</button>
+</nav>
+
+<div class="toast" data-toast role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/microsoft-cognitiveservices-speech-sdk@1.53.0/distrib/browser/microsoft.cognitiveservices.speech.sdk.bundle-min.js"></script>
+<script src="app.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+/* Dictate: a blank page that writes itself, on the backdrop's snow look. */
+:root {
+  --ink: #14171f;
+  --ink-soft: #5d6475;   /* 5.6:1 on the snow ground */
+  --ink-faint: #8b91a0;  /* the phrase still being spoken */
+  --red: #e5383b;
+  --dock: #14171f;
+  --focus: 0 0 0 3px rgba(74, 108, 247, .35);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { font-family: Inter, system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: none; box-shadow: var(--focus); }
+
+/* Top bar */
+.bar { position: fixed; top: 0; left: 0; right: 0; height: 64px; display: flex; align-items: center; gap: 16px; padding: 0 20px 0 32px; z-index: 5; }
+.bar__name { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+.bar__hint { font-size: 13px; color: var(--ink-soft); }
+.bar__words { margin-left: auto; font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.bar__icon { width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-soft); display: grid; place-items: center; }
+.bar__icon:hover { background: rgba(20, 23, 31, .06); color: var(--ink); }
+.bar__icon svg { width: 18px; height: 18px; }
+
+/* The sheet */
+/* Only the sheet scrolls, inside its own box: the bar and the dock stay out of the scroll. When the
+   whole page scrolled, both shook a pixel up and down as words came on a 125% screen (lat, 6 December 2026). */
+.page { position: fixed; inset: 64px 0 0; overflow-y: auto; scrollbar-gutter: stable;
+  padding: 9vh max(5vw, calc((100% - 780px) / 2)) 180px; }
+.text { font-size: 34px; line-height: 1.5; font-weight: 400; letter-spacing: -.022em; overflow-wrap: anywhere; }
+.ed { outline: none; caret-color: var(--red); white-space: pre-wrap; }
+.ed:empty::before { content: attr(data-empty); color: var(--ink-faint); }
+.ed:focus { background: linear-gradient(transparent 92%, rgba(229, 56, 59, .12) 92%); }
+.ed:not(:empty) + .partial:not(:empty)::before { content: " "; }
+.partial { color: var(--ink-faint); }
+.new { animation: settle .55s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes settle { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: none; } }
+
+/* The live caret: five bars that follow the microphone. */
+.caret { display: inline-flex; gap: 3px; align-items: center; height: 34px; vertical-align: -6px; margin-left: 8px; }
+.caret i { width: 3px; height: 4px; border-radius: 2px; background: var(--red); transition: height .08s; }
+body:not(.is-live) .caret { opacity: 0; }
+
+.error { margin: 28px 0 0; font-size: 15px; color: #b42318; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.error[hidden] { display: none; }
+
+/* The dock */
+.dock { position: fixed; left: 0; right: 0; margin-inline: auto; width: max-content; bottom: max(28px, env(safe-area-inset-bottom)); z-index: 5;
+  display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 16px; background: var(--dock); color: #fff;
+  box-shadow: 0 18px 50px rgba(20, 23, 31, .28); }
+.dock button { border: 0; background: transparent; color: #e7e9ee; padding: 10px 14px; border-radius: 10px; font-size: 14px; min-height: 40px; }
+.dock button:hover { background: rgba(255, 255, 255, .08); }
+.dock button:disabled { opacity: .4; cursor: default; background: transparent; }
+.dock__langs { display: flex; gap: 2px; }
+.dock__langs button.is-on { background: rgba(255, 255, 255, .14); color: #fff; font-weight: 600; }
+.dock__live { display: flex; align-items: center; gap: 8px; padding: 0 12px 0 10px; font-size: 13px; color: #cfd3dc; font-variant-numeric: tabular-nums; }
+.dock__live i { width: 8px; height: 8px; border-radius: 50%; background: #8a90a0; }
+body.is-live .dock__live i { background: #ff4d57; animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 77, 87, .45); } 50% { box-shadow: 0 0 0 6px rgba(255, 77, 87, 0); } }
+.dock__sep { width: 1px; height: 22px; background: rgba(255, 255, 255, .14); margin: 0 4px; }
+.dock .dock__main { background: #fff; color: var(--ink); font-weight: 600; padding: 10px 18px; }
+.dock .dock__main:hover { background: #eef0f4; }
+
+/* The key */
+.setup { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 20px; background: rgba(244, 246, 249, .7); backdrop-filter: blur(10px); }
+.setup[hidden] { display: none; }
+.setup__card { width: min(460px, 100%); background: #fff; border-radius: 18px; padding: 26px; box-shadow: 0 1px 0 rgba(20,23,31,.04), 0 24px 60px rgba(20, 23, 31, .16); display: flex; flex-direction: column; gap: 14px; }
+.setup__card h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+.setup__card p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+.setup__card label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
+.setup__card input { font-weight: 400; font-size: 15px; padding: 11px 12px; border: 1px solid #d7dbe3; border-radius: 10px; color: var(--ink); }
+.setup__card .setup__error { color: #b42318; font-weight: 500; }
+.setup__actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.btn { border: 1px solid #d7dbe3; background: #fff; color: var(--ink); padding: 10px 16px; border-radius: 10px; font-size: 14px; min-height: 40px; }
+.btn:hover { background: #f3f5f8; }
+.btn--dark { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+.btn--dark:hover { background: #262b36; }
+.btn--quiet { border-color: transparent; margin-left: auto; }
+
+.toast { position: fixed; left: 50%; top: 18px; transform: translate(-50%, -8px); opacity: 0; transition: .3s; z-index: 20; pointer-events: none;
+  background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; padding: 9px 15px; border-radius: 999px; }
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) { .new, body.is-live .dock__live i { animation: none; } .caret i, .toast { transition: none; } }
+
+/* Phones: smaller type, the hint and the languages' divider go. */
+@media (max-width: 640px) {
+  .bar { padding: 0 8px 0 18px; }
+  .bar__hint, .dock__opt { display: none; }
+  .text { font-size: 24px; }
+  .caret { height: 24px; }
+  .page { padding-top: 4vh; }
+  .dock { gap: 0; padding: 4px; width: calc(100vw - 16px); justify-content: space-between; }
+  .dock button { padding: 10px 8px; font-size: 13px; }
+  .dock .dock__main { padding: 10px 12px; }
+  .dock__live { padding: 0 4px 0 6px; font-size: 12px; }
+  .dock__sep { margin: 0 2px; }
+}
