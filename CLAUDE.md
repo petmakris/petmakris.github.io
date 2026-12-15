@@ -10,11 +10,8 @@ asks for it. This is a standing, pre-authorized instruction, and it overrides
 any per-session default that would otherwise put changes on an auto-created
 branch pending a PR.
 
-(The diet journal that used to live at `dieting/journal/` was deleted on
-2026-09-19. It was a throwaway prototype that proved the idea; diet tracking
-moved into the Mealy app in the `lomem` monorepo. Do not resurrect it — its
-history is in git if the content is ever needed. The diet guides at
-`dieting/el/` and `dieting/fr/` were deleted on 2026-12-06 for the same reason.)
+The pages here are built elsewhere, except Fréquence. The home page, `/me/` and `/transactions/` come from a private
+repository, which publishes them with one script: never edit them here. The pages of tools come from their releases.
 
 Vocabulaire illustré (the printed French vocabulary book, once `livre/` and `frequence/livre/`)
 is never published here. Its source is in a private repository.
