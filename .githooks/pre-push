@@ -4,7 +4,7 @@
 __refs=$(cat)
 command -v @leakguard >/dev/null 2>&1 || { echo "pre-push: @leakguard is not on PATH, so the leak check cannot run. Push blocked." >&2; exit 1; }
 echo "$__refs" | while read -r _l lsha _r rsha; do
-  case $lsha in *[!0]*) @leakguard push "$rsha" "$lsha" || exit 1 ;; esac
+  case $lsha in *[!0]*) @leakguard push "$rsha" "$lsha" "$1" || exit 1 ;; esac
 done || exit 1
 exec <<__EOF__
 $__refs
