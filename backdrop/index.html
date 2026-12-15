@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>backdrop: light from above and a fine grain</title>
+<meta name="description" content="One CSS class for a backdrop with a soft pool of light and a fine grain. Ten looks, five strengths, dark partners, the same values for JavaScript and React Native.">
+<meta property="og:title" content="@petmakris/backdrop">
+<meta property="og:description" content="Light from above and a fine grain, in one class.">
+<meta property="og:image" content="https://petmakris.github.io/backdrop/media/looks.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='0%25' r='110%25'%3E%3Cstop offset='0' stop-color='%23DCE1E8'/%3E%3Cstop offset='.55' stop-color='%23BCC4CF'/%3E%3Cstop offset='1' stop-color='%23798396'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="dist/backdrop.css">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--bd-on); transition: color .3s; min-height: 100vh; }
+  code, pre { font: 13px/1.6 "JetBrains Mono", ui-monospace, Menlo, monospace; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+
+  .hero { padding: 96px 0 56px; }
+  .hero h1 { font-size: clamp(56px, 9vw, 112px); line-height: .95; font-weight: 750; letter-spacing: -.045em; margin: 0; color: var(--bd-on); }
+  .hero p { font-size: 20px; max-width: 34ch; margin: 20px 0 0; color: var(--bd-on-faint); }
+
+  .stage { margin-top: 44px; padding: 22px; display: grid; gap: 18px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .row > .lbl { width: 88px; font-size: 13px; color: var(--bd-on-faint); }
+  .sw { --s: 44px; width: var(--s); height: var(--s); border-radius: 12px; border: 1px solid rgba(15, 29, 48, .25); cursor: pointer; padding: 0; position: relative; background-attachment: scroll; }
+  .sw[aria-pressed="true"] { outline: 2px solid var(--bd-on); outline-offset: 3px; }
+  .swi { display: grid; justify-items: center; gap: 6px; }
+  .swi span { font-size: 11px; color: var(--bd-on-faint); white-space: nowrap; }
+  .looks { gap: 12px 14px; align-items: start; }
+  .looks > .lbl { padding-top: 12px; }
+  .pill { font: 600 13px/1 Inter, system-ui, sans-serif; padding: 9px 14px; border-radius: 99px; border: 1px solid var(--bd-edge); background: var(--bd-card-paper); color: var(--bd-on); cursor: pointer; }
+  .pill[aria-pressed="true"] { background: var(--bd-on); color: var(--bd-card); border-color: var(--bd-on); }
+  .line { display: flex; gap: 12px; align-items: center; background: var(--bd-card-paper); border: 1px solid var(--bd-card-line); border-radius: 10px; padding: 10px 10px 10px 16px; }
+  .line code { flex: 1; overflow-x: auto; white-space: nowrap; }
+  .copy { font: 600 12px/1 Inter, system-ui, sans-serif; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--bd-edge); background: var(--bd-card); color: var(--bd-on); cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+  .copy svg { width: 14px; height: 14px; }
+
+  h2 { font-size: 28px; font-weight: 700; letter-spacing: -.02em; margin: 88px 0 18px; color: var(--bd-on); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+  .tile { height: 200px; border-radius: 16px; border: 1px solid rgba(15, 29, 48, .2); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; text-align: left; font: inherit; }
+  .tile b { font-size: 19px; font-weight: 650; color: var(--bd-on); }
+  .tile small { display: block; font-size: 13px; color: var(--bd-on-faint); margin-top: 2px; }
+  .tile .bd-card { padding: 10px 12px; color: var(--bd-on); }
+
+  .use { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+  .use .bd-card { padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+  .use h3 { margin: 0; font-size: 16px; font-weight: 650; color: var(--bd-on); }
+  .use p { margin: 0; font-size: 14px; color: var(--bd-on-faint); }
+  .use pre { margin: 0; padding: 14px 16px; border-radius: 10px; background: #0D1117; color: #E6EDF3; white-space: pre-wrap; overflow-wrap: anywhere; flex: 1; }
+  .use pre .c { color: #8B949E; } .use pre .s { color: #A5D6FF; } .use pre .k { color: #FF7B72; }
+  .use .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .api { padding: 6px 22px; overflow-x: auto; }
+  td { padding: 12px 0; border-top: 1px solid var(--bd-card-line); vertical-align: top; }
+  tr:first-child td { border-top: 0; }
+  td:first-child { width: 290px; padding-right: 20px; } td code { white-space: nowrap; }
+
+  footer { padding: 72px 0 56px; font-size: 14px; color: var(--bd-on-faint); display: flex; gap: 22px; flex-wrap: wrap; }
+  footer a { color: var(--bd-on); }
+  :focus-visible { outline: 2px solid var(--bd-on); outline-offset: 3px; }
+  @media (max-width: 700px) { .wrap { padding: 0 16px; } .hero { padding: 56px 0 32px; } .row > .lbl { width: 100%; } td:first-child { width: auto; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body class="bd">
+<div class="wrap">
+  <header class="hero">
+    <h1>backdrop</h1>
+    <p>A fine grain over an even ground, in one class. You are looking at it.</p>
+
+    <div class="stage bd-card">
+      <div class="row looks" id="looks"><span class="lbl">Look</span></div>
+      <div class="row" id="lights"><span class="lbl">Light</span></div>
+      <div class="row" id="strengths"><span class="lbl">Grain</span></div>
+      <div class="row" id="themes"><span class="lbl">Dark page</span></div>
+      <div class="line"><code id="classes">class="bd"</code><button class="copy" data-copy="#classes">Copy</button></div>
+    </div>
+  </header>
+
+  <h2>Ten looks</h2>
+  <div class="grid" id="tiles"></div>
+
+  <h2>Use it</h2>
+  <div class="use">
+    <div class="bd-card">
+      <div class="head"><h3>In an app</h3><button class="copy" data-copy="#u1">Copy</button></div>
+      <p>Install it, import the stylesheet once, put a look on the body.</p>
+<pre id="u1"><span class="c"># npm i @petmakris/backdrop</span>
+<span class="k">import</span> <span class="s">"@petmakris/backdrop/backdrop.css"</span>;
+
+&lt;body class=<span class="s">"bd bd-mist bd-themed"</span>&gt;
+  &lt;div class=<span class="s">"bd-card"</span>&gt;…&lt;/div&gt;</pre>
+    </div>
+    <div class="bd-card">
+      <div class="head"><h3>In a single HTML file</h3><button class="copy" data-copy="#u2">Copy</button></div>
+      <p>Pin the version when the file is made, so it never changes under it.</p>
+<pre id="u2">&lt;link rel=<span class="s">"stylesheet"</span>
+  href=<span class="s">"https://cdn.jsdelivr.net/npm/@petmakris/backdrop@<span class="ver">0.1.0</span>/dist/backdrop.min.css"</span>&gt;
+
+&lt;body class=<span class="s">"bd bd-dusk"</span>&gt;</pre>
+    </div>
+    <div class="bd-card">
+      <div class="head"><h3>In code and on phones</h3><button class="copy" data-copy="#u3">Copy</button></div>
+      <p>The same values as JavaScript. React Native gets the ground without the grain.</p>
+<pre id="u3"><span class="k">import</span> { background, nativeGround } <span class="k">from</span> <span class="s">"@petmakris/backdrop"</span>;
+
+&lt;div style={{ background: background(<span class="s">"storm"</span>) }} /&gt;
+&lt;View style={nativeGround(<span class="s">"mist"</span>)} /&gt;</pre>
+    </div>
+  </div>
+
+  <h2>Every class</h2>
+  <div class="bd-card api">
+    <table>
+      <tr><td><code>bd</code></td><td>The default look, mist, with its soft grain.</td></tr>
+      <tr><td><code>bd-slate</code> <code>bd-dusk</code> <code>bd-mist</code> …</td><td>A look by name. Ten of them, above.</td></tr>
+      <tr><td><code>bd-plain</code> <code>bd-whisper</code> <code>bd-soft</code> <code>bd-medium</code> <code>bd-strong</code></td><td>The grain's weight, over any look.</td></tr>
+      <tr><td><code>bd-above</code></td><td>Light from above: a soft pool of light at the top. Without it the ground is even, the look's own colour under the grain.</td></tr>
+      <tr><td><code>bd-themed</code></td><td>Turns into the look's dark partner when the page is dark: <code>data-theme="dark"</code>, or the system's dark scheme.</td></tr>
+      <tr><td><code>bd-scroll</code></td><td>Scrolls with the content. By default the backdrop stays fixed to the window.</td></tr>
+      <tr><td><code>bd-card</code></td><td>A card on the backdrop, with a hairline and a soft shadow in the look's colours.</td></tr>
+      <tr><td><code>bd-on</code> <code>bd-on-faint</code></td><td>Text set straight on the backdrop, readable on every look.</td></tr>
+      <tr><td><code>--bd-base</code> <code>--bd-top</code> <code>--bd-mid</code> <code>--bd-foot</code></td><td>The ground's colour and the light's three stops, to make a look of your own.</td></tr>
+    </table>
+  </div>
+
+  <footer>
+    <a href="https://www.npmjs.com/package/@petmakris/backdrop">npm</a>
+    <a href="https://www.npmjs.com/package/@petmakris/backdrop">npm</a>
+    <span>MIT</span>
+    <span class="ver-line">v<span class="ver">0.1.0</span></span>
+  </footer>
+</div>
+
+<script type="module">
+  import { LOOKS, STRENGTHS, VERSION } from "./dist/index.js";
+  const $ = (s) => document.querySelector(s);
+  const state = { look: "mist", above: false, strength: null, themed: false };
+  const COPY = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>`;
+
+  function apply() {
+    const cls = ["bd"];
+    if (state.look !== "mist") cls.push(`bd-${state.look}`);
+    if (state.above) cls.push("bd-above");
+    if (state.strength) cls.push(`bd-${state.strength}`);
+    if (state.themed) cls.push("bd-themed");
+    document.body.className = cls.join(" ");
+    document.documentElement.dataset.theme = state.themed ? "dark" : "light";
+    $("#classes").textContent = `class="${cls.join(" ")}"`;
+    document.querySelectorAll("[data-look]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.look === state.look));
+    document.querySelectorAll("[data-strength]").forEach((b) => b.setAttribute("aria-pressed", (b.dataset.strength || null) === state.strength));
+    document.querySelectorAll("[data-above]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.above === "on") === String(state.above)));
+    document.querySelectorAll("[data-themed]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themed === "on") === String(state.themed)));
+  }
+
+  $("#looks").insertAdjacentHTML("beforeend", Object.keys(LOOKS).map((n) =>
+    `<div class="swi"><button class="sw bd-${n} bd-scroll" data-look="${n}" title="bd-${n}" aria-label="${n}"></button><span>${n}</span></div>`).join(""));
+  $("#strengths").insertAdjacentHTML("beforeend", [["", "look's own"], ...["plain", ...Object.keys(STRENGTHS)].map((s) => [s, s])].map(([v, t]) =>
+    `<button class="pill" data-strength="${v}">${t}</button>`).join(""));
+  $("#lights").insertAdjacentHTML("beforeend", `<button class="pill" data-above="off">Even</button><button class="pill" data-above="on">From above</button>`);
+  $("#themes").insertAdjacentHTML("beforeend", `<button class="pill" data-themed="off">Off</button><button class="pill" data-themed="on">Show the dark partner</button>`);
+  $("#tiles").innerHTML = Object.entries(LOOKS).map(([n, l]) =>
+    `<button class="tile bd-${n} bd-scroll" data-look="${n}"><div><b>${n}</b><small>${l.about}</small></div><div class="bd-card"><code>bd-${n}</code></div></button>`).join("");
+
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.look) { state.look = b.dataset.look; if (b.classList.contains("tile")) scrollTo({ top: 0 }); }
+    else if ("strength" in b.dataset) state.strength = b.dataset.strength || null;
+    else if (b.dataset.above) state.above = b.dataset.above === "on";
+    else if (b.dataset.themed) state.themed = b.dataset.themed === "on";
+    else if (b.dataset.copy) {
+      const t = $(b.dataset.copy).innerText.replace(/^# /, "");
+      await navigator.clipboard.writeText(t).catch(() => {});
+      b.innerHTML = "Copied"; setTimeout(() => (b.innerHTML = COPY + "Copy"), 1200); return;
+    }
+    apply();
+  });
+  document.querySelectorAll(".copy").forEach((b) => (b.innerHTML = COPY + "Copy"));
+  document.querySelectorAll(".ver").forEach((e) => (e.textContent = VERSION));
+  apply();
+</script>
+</body>
+</html>
