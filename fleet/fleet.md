@@ -156,8 +156,14 @@ script that rewrites `settings.json` can apply it again.
 **Compare logins** (`GET /api/accounts`, `fleet_accounts.py`; added 12 December 2026 as the Skills tab's second view,
 its own tab `#logins` right after Profiles since 0.8.2, because a tester could not find it inside Skills; `#accounts`
 and `#compare` open it too). One column per config folder, always: folders that share one `settings.json` are still separate logins with their own `.claude.json`, MCP servers and claude.ai connectors, so each gets its own column, marked "same plugin switches as" the others (12 December 2026) and one row per plugin, MCP
-server and skill, so what one account has and another lacks shows at once. It opens on "Needs attention" when an MCP
-server says "needs sign-in" or "failed" somewhere, else on "Only differences". A config folder whose `.claude.json`
+server and skill, so what one account has and another lacks shows at once. The tab has three sections in this order
+(19 December 2026): the Comparison, which opens on "Only differences" and shows one kind of tool at a time (MCP
+servers, Plugins or Skills, each tab counting its differing rows); Logins, one small card per login (start command,
+folder, profile, shared settings, how many MCP servers connect or need a sign-in); and Clean-ups, one row per login
+listing the servers that need a sign-in you do and the ones that can be hidden in its profile, with a separate line for
+an entry on several logins. A map of the three sits at the top. The page keeps its last reading in
+`accounts-last.json` in the fleet home (`GET /api/accounts/last`) and shows it at once with its age while the live
+read runs (on opening the tab, on "Read again" and after a Save; no timer). A config folder whose `.claude.json`
 holds no `oauthAccount` has nobody signed in (a tool's own folder named like one) and gets no column; a note names it.
 The clean-ups below are its only writes. Above the table a legend says each word in plain words (connected, needs
 sign-in, failed, absent, hidden); each column head gives the start command and the plain line `about` from the
@@ -166,8 +172,7 @@ the table scrolls. "Removed by Fleet" is always shown, empty or not, so Add back
 removed; a staged removal already shows there, dimmed, as "will be listed here after Save". The count in the card's
 head is the rows where the logins differ, and a line says how it differs from "Needs attention" (tools that do not
 work somewhere). While the logins are read the legend and a moving skeleton stay on screen with one line saying what
-is read; the page runs no timer for it. A clean-up with only sign-in steps is marked "To do yourself", not
-"Recommended". On a phone the tab bar scrolls sideways and never breaks a label.
+is read; the page runs no timer for it. On a phone the tab bar scrolls sideways and never breaks a label.
 
 | Rows | Words | Read from |
 |---|---|---|
