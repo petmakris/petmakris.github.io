@@ -134,7 +134,8 @@ transcripts of every account folder (`~/.claude` and each `~/.claude-<name>`) an
 profile is the nearest `.claude-launch` up from it. A file that holds one `profile <name>` line, with only comments
 and `root` lines around it, is standard; any other file is shown as hand-written and is never rewritten. A profile is
 `<root>/claude/profiles/<name>.args` (plugin folders, one `--settings` file) and its `<name>.json` (MCP servers denied,
-plugins off). A save rewrites those two files, commits only them and pushes when the repository has a remote. The
+plugins off). It belongs to folders, not to a login: the start command picks the login, the folder picks the profile,
+and the profile's switches apply whatever login the session uses. The Profiles tab says so above the profile cards. A save rewrites those two files, commits only them and pushes when the repository has a remote. The
 roots and the locked plugin folders are set in `$FLEET_HOME/profiles.json`; without that file the view says how to
 write it:
 
@@ -159,11 +160,14 @@ and `#compare` open it too). One column per config folder, always: folders that 
 server and skill, so what one account has and another lacks shows at once. The tab has three sections in this order
 (19 December 2026): the Comparison, which opens on "Only differences" and shows one kind of tool at a time (MCP
 servers, Plugins or Skills, each tab counting its differing rows); Logins, one small card per login (start command,
-folder, profile, shared settings, how many MCP servers connect or need a sign-in); and Clean-ups, one row per login
+folder, the profiles whose default start command signs in to it, shared settings, how many MCP servers connect or
+need a sign-in; each label sits above its value, so a value has the card's full width); and Clean-ups, one row per login
 listing the servers that need a sign-in you do and the ones that can be hidden in its profile, with a separate line for
 an entry on several logins. A map of the three sits at the top. The page keeps its last reading in
 `accounts-last.json` in the fleet home (`GET /api/accounts/last`) and shows it at once with its age while the live
-read runs (on opening the tab, on "Read again" and after a Save; no timer). A config folder whose `.claude.json`
+read runs (on opening the tab, on "Read again" and after a Save; no timer). A live read takes as long as the
+slowest login's `claude mcp list`, about 6 s. Fleet runs it with Claude Code's `MCP_TIMEOUT` at 10 s, unless the
+environment sets one, so a server that hangs holds a read 10 s instead of Claude Code's 30 s. A config folder whose `.claude.json`
 holds no `oauthAccount` has nobody signed in (a tool's own folder named like one) and gets no column; a note names it.
 The clean-ups below are its only writes. Above the table a legend says each word in plain words (connected, needs
 sign-in, failed, absent, hidden); each column head gives the start command and the plain line `about` from the
