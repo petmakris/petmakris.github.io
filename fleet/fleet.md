@@ -71,8 +71,8 @@ with one line on stderr, 2 bad arguments.
 | `fleet_profiles.py`, `ui/profiles.js` | Launch profiles: each folder's `.claude-launch`, each profile's `.args` and `.json`, saving a profile. |
 | `fleet_start.py`, `ui/start.js` | Where to start: what every start command and profile gives, joined; the Profiles tab's first screen. |
 | `fleet_skills.py`, `fleet_skills_ctl.py`, `ui/skills.js` | The skills tree and its cost per account, and the switches, edits, undo and commit the Skills view makes. |
-| `fleet_accounts.py`, `ui/accounts.js` | Compare logins: plugins, MCP servers and skills per login, the differences marked, and the clean-ups. |
-| `fleet_cleanup.py` | Clean-ups in that view: hide a server in a profile, remove a login's entry and add it back, the suggestions. |
+| `fleet_accounts.py`, `ui/accounts.js` | Compare logins: the grid of plugins, MCP servers and skills per login, and the fix menu of a cell. |
+| `fleet_cleanup.py` | The fixes a cell offers: hide a server in a profile, remove a login's entry (kept for add back through the API), the suggestions. |
 | `fleet_doctor.py` | `fleet doctor` and `fleet install`: the checks, the `fleet` command it writes, the `PATH` line. |
 
 ## Profiles and Skills
@@ -157,26 +157,22 @@ script that rewrites `settings.json` can apply it again.
 **Compare logins** (`GET /api/accounts`, `fleet_accounts.py`; added 12 December 2026 as the Skills tab's second view,
 its own tab `#logins` right after Profiles since 0.8.2, because a tester could not find it inside Skills; `#accounts`
 and `#compare` open it too). One column per config folder, always: folders that share one `settings.json` are still separate logins with their own `.claude.json`, MCP servers and claude.ai connectors, so each gets its own column, marked "same plugin switches as" the others (12 December 2026) and one row per plugin, MCP
-server and skill, so what one account has and another lacks shows at once. The tab has three sections in this order
-(19 December 2026): the Comparison, which opens on "Only differences" and shows one kind of tool at a time (MCP
-servers, Plugins or Skills, each tab counting its differing rows); Logins, one small card per login (start command,
-folder, the profiles whose default start command signs in to it, shared settings, how many MCP servers connect or
-need a sign-in; each label sits above its value, so a value has the card's full width); and Clean-ups, one row per login
-listing the servers that need a sign-in you do and the ones that can be hidden in its profile, with a separate line for
-an entry on several logins. A map of the three sits at the top. The page keeps its last reading in
-`accounts-last.json` in the fleet home (`GET /api/accounts/last`) and shows it at once with its age while the live
-read runs (on opening the tab, on "Read again" and after a Save; no timer). A live read takes as long as the
-slowest login's `claude mcp list`, about 6 s. Fleet runs it with Claude Code's `MCP_TIMEOUT` at 10 s, unless the
-environment sets one, so a server that hangs holds a read 10 s instead of Claude Code's 30 s. A config folder whose `.claude.json`
-holds no `oauthAccount` has nobody signed in (a tool's own folder named like one) and gets no column; a note names it.
-The clean-ups below are its only writes. Above the table a legend says each word in plain words (connected, needs
-sign-in, failed, absent, hidden); each column head gives the start command and the plain line `about` from the
-config's `commands`. On a narrow screen the name column stays put while the logins scroll sideways, and a line says
-the table scrolls. "Removed by Fleet" is always shown, empty or not, so Add back can be found before anything is
-removed; a staged removal already shows there, dimmed, as "will be listed here after Save". The count in the card's
-head is the rows where the logins differ, and a line says how it differs from "Needs attention" (tools that do not
-work somewhere). While the logins are read the legend and a moving skeleton stay on screen with one line saying what
-is read; the page runs no timer for it. On a phone the tab bar scrolls sideways and never breaks a label.
+server and skill, so what one account has and another lacks shows at once. Since 19 December 2026 the tab is the grid
+and its filters only: one purpose per screen, and no helper text (the owner's rule). The head holds the kind of tool
+(MCP servers, Plugins, Skills, each with a badge counting its differing rows), the rows shown (Needs attention, Hidden,
+Differences, All, the first two with a count) and a refresh icon. A column head is the start command alone; the folder,
+the `about` line, the profiles and the shared settings are its tooltip. A cell is an icon in the state's colour, and
+its word is the tooltip and the accessible name: a check (on, connected, every session), a dotted circle (name only,
+typed only), a sign-in arrow (needs sign-in), a crossed circle (failed), a question mark (unknown), a ban sign (off,
+denied), a dash (absent, not installed), a crossed eye (hidden). Rows are tinted only under All, where they mark the
+rows that differ. An empty result is a large check. The page keeps its last reading in `accounts-last.json` in the
+fleet home (`GET /api/accounts/last`) and shows it at once while the live read runs, with the refresh icon spinning
+(on opening the tab, on refresh and after a Save; no timer). A live read takes as long as the slowest login's
+`claude mcp list`, about 6 s. Fleet runs it with Claude Code's `MCP_TIMEOUT` at 10 s, unless the environment sets one,
+so a server that hangs holds a read 10 s instead of Claude Code's 30 s. A config folder whose `.claude.json` holds no
+`oauthAccount` has nobody signed in (a tool's own folder named like one) and gets no column. On a narrow screen the name
+column stays put while the logins scroll sideways, and a fade on the right edge shows there is more. A read error is
+the one sentence the tab shows. On a phone the tab bar scrolls sideways and never breaks a label.
 
 | Rows | Words | Read from |
 |---|---|---|
@@ -186,19 +182,18 @@ is read; the page runs no timer for it. On a phone the tab bar scrolls sideways 
 
 The accounts are read at once, one thread each; `claude mcp list` checks every server's health, so a read takes a
 few seconds. Only a server's name and status are kept, never its command, address, arguments, environment or
-headers. A cell is `unknown` when that account's command failed, and a note says so. When `~/.claude` has both
-`~/.claude/.claude.json` and `~/.claude.json`, a note says that a session started with `CLAUDE_CONFIG_DIR=~/.claude`
-and one started without it see different user MCP servers; the view reads the first.
+headers. A cell is `unknown` when that account's command failed. When `~/.claude` has both `~/.claude/.claude.json`
+and `~/.claude.json`, the view reads the first; the answer's `notes` say so, and the page does not show them.
 
 **Clean-ups** (`fleet_cleanup.py`, `POST /api/accounts/save`; 0.8.0, 12 December 2026). A "needs sign-in" or "failed"
-label is a button. Its menu offers, the recommended one first with a one-line why:
+or "hidden" cell is a button. Its menu offers actions by name, the recommended one first with a badge whose tooltip says why:
 
 | Action | What Save does | Undo |
 |---|---|---|
 | Hide in profile *p* | adds `{"serverName": <name>}` to `deniedMcpServers` in the profile's settings file (and the `--settings` line to its `.args` when missing), commits those files in the profile's repository and pushes | the label turns "hidden"; the Hidden filter lists it; Show again drops the line |
-| Remove from this login | copies the entry into `$FLEET_HOME/removed-servers.json` (mode 600: an entry can hold a token), then `claude mcp remove <name> -s user` with `CLAUDE_CONFIG_DIR` set to the login | Removed by Fleet lists it; Add back writes the copy into the login's `.claude.json` |
+| Remove from this login | copies the entry into `$FLEET_HOME/removed-servers.json` (mode 600: an entry can hold a token), then `claude mcp remove <name> -s user` with `CLAUDE_CONFIG_DIR` set to the login | the page has no Add back since 19 December 2026; the copy stays in that file, and `POST /api/accounts/save` still takes `{"kind": "addback", "id": ...}` |
 | Sign in… | nothing: it shows the steps (`/mcp` in a session of that login, or claude.ai's Connectors for a connector) | |
-| Leave it | nothing: shown first for a server whose address is on this computer, which answers only while its app runs | |
+| (a note) | nothing: shown first for a server whose address is on this computer, which answers only while its app runs | |
 
 Hiding uses `deniedMcpServers`, never a `permissions.deny` rule: measured with `claude -p --output-format stream-json
 --verbose` and `--settings`, the init event still listed a not-signed-in server under `"permissions": {"deny":
@@ -207,15 +202,11 @@ Add back edits `.claude.json` itself (a fresh read, refused when the name is bac
 file's mode) because `claude mcp add-json <name> -` refuses stdin inside a Claude Code session, and an entry on the
 command line would show its token to `ps`.
 
-The suggestions card above the table is derived on every read: for each profile whose preferred start command
-(`prefer` in profiles.json) uses a login, the servers that need a sign-in there, as a tick list to stage (names in
-`cleanup.keep` start unticked, with its `why`); server entries that failed in every login that lists them; and entries
-that need a sign-in while another login has a server of the same name (prefix, case and punctuation aside) signed in.
-Every change waits in the bar, said in plain words with how to undo it after Save; what it writes where shows under
-Details. A staged label or button takes its change back when pressed again; every staged button reads "Staged · undo". On a narrow screen the bar folds to its
-count, Revert and Save, and "Show the N changes" opens the list. Nothing is written before Save. Each change in a
-Save stands alone, so a refused one is reported and the rest still happen. The page sends only names: a profile, a
-login, a server, or a removed entry's id.
+`fleet_cleanup.suggest` still derives suggestions on every read (sign-ins, hides for a profile's preferred login,
+entries that fail everywhere); the page uses them only for the recommended badge and its tooltip. Every change waits
+in the bar: its count, one line per change, Show or Hide for the list, Revert and Save. A staged cell takes its change
+back when pressed again. Nothing is written before Save. Each change in a Save stands alone, so a refused one is
+reported and the rest still happen. The page sends only names: a profile, a login, a server.
 
     "cleanup": {"keep": {"office": {"names": ["claude.ai Calendar"], "why": "work may need it"}}}
 
