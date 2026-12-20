@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lomem Markdown: a Markdown editor for VS Code, IntelliJ and Chrome</title>
+<meta name="description" content="A Markdown editor that shows the finished document while you type, in VS Code, IntelliJ and Chrome. It never rewrites your file.">
+<meta property="og:title" content="Lomem Markdown">
+<meta property="og:description" content="A Markdown editor that shows the finished document while you type, in VS Code, IntelliJ and Chrome.">
+<meta property="og:image" content="https://petmakris.github.io/lomem-markdown/media/vscode.png">
+<link rel="icon" href="media/icon.svg">
+<link rel="stylesheet" href="app/page.css">
+</head>
+<body class="bd bd-mist bd-soft">
+<div class="wrap">
+  <header class="top"><img src="media/icon.svg" alt="">Lomem Markdown</header>
+  <main>
+    <section class="intro">
+      <h1>A Markdown editor that shows the finished document while you type</h1>
+      <!-- A store's button gets its href when the store lists the editor. -->
+      <div class="stores">
+        <a class="store" data-store="vscode">VS Code <small>soon</small></a>
+        <a class="store" data-store="intellij">IntelliJ <small>soon</small></a>
+        <a class="store" data-store="chrome">Chrome <small>soon</small></a>
+      </div>
+    </section>
+    <section class="sheet" aria-label="The editor">
+      <div class="bar">harbour.md
+        <div class="views">
+          <button type="button" data-view="live" aria-pressed="true" title="Document" aria-label="Document"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg></button>
+          <button type="button" data-view="source" aria-pressed="false" title="Markdown" aria-label="Markdown"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></button>
+        </div>
+      </div>
+      <div id="editor"></div>
+    </section>
+    <section class="three">
+      <h2>The same document in three places</h2>
+      <figure class="shot"><figcaption>VS Code</figcaption><img src="media/vscode.png" alt="A Markdown file in VS Code, drawn as a finished document" loading="lazy"></figure>
+      <figure class="shot"><figcaption>IntelliJ</figcaption><img src="media/intellij.png" alt="The same file in IntelliJ" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Chrome</figcaption><img src="media/chrome.png" alt="The same file in Chrome" loading="lazy"></figure>
+    </section>
+  </main>
+  <footer>
+    <span class="by"><img src="media/icon.svg" alt="">Lo Mem Studio</span>
+    <a href="https://mealy.fit" target="_blank" rel="noopener">Mealy</a>
+    <a href="https://tunatutor.com" target="_blank" rel="noopener">tunatutor</a>
+    <a href="https://github.com/petmakris/lomem-markdown" target="_blank" rel="noopener">Source</a>
+    <a href="privacy.html">Privacy</a>
+  </footer>
+</div>
+<script type="module" src="app/page.js"></script>
+</body>
+</html>

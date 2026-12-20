@@ -1,0 +1,1 @@
+import{Aa as j,Ba as k,Ca as l,ra as a,sa as b,ta as c,ua as d,va as e,wa as f,xa as g,ya as h,za as i}from"./chunk-D77EQFTW.js";export{k as autoCloseTags,d as completionPath,l as esLint,j as javascript,f as javascriptLanguage,h as jsxLanguage,c as localCompletionSource,e as scopeCompletionSource,a as snippets,i as tsxLanguage,g as typescriptLanguage,b as typescriptSnippets};
