@@ -1,0 +1,208 @@
+/* @petmakris/live-markdown: the look of the live and the source view. Every colour and font is a variable,
+   set on .lm: a page changes one with a rule on .lm. class="lm-dark" on an element around the editor sets the dark values. */
+:where(.lm, .lm-light) {
+  --lm-text: #16181d; --lm-body: #23272e; --lm-quote: #4b535f; --lm-muted: #69717d; --lm-faint: #9aa2ae;
+  --lm-line: #dfe3e8; --lm-wash: #f5f6f8; --lm-surface: #ffffff;
+  --lm-accent: #2f5fe0; --lm-mono: #b02a6b;
+  --lm-stop: #c62828; --lm-warn: #b25e00; --lm-ok: #1c7c3c; --lm-info: var(--lm-accent);
+  --lm-code-keyword: #9a2fb0; --lm-code-string: #1c7c3c; --lm-code-number: #a4500a; --lm-code-name: #2456c9; --lm-code-type: #0b6e7c;
+}
+:where(.lm-dark, .lm-dark .lm) {
+  color-scheme: dark;
+  --lm-text: #f1f3f6; --lm-body: #d6dbe2; --lm-quote: #b3bbc6; --lm-muted: #98a1ad; --lm-faint: #737c88;
+  --lm-line: #3a4049; --lm-wash: #262a31; --lm-surface: #1d2026;
+  --lm-accent: #8fb0ff; --lm-mono: #f29ac4;
+  --lm-stop: #ff8f87; --lm-warn: #f2b25c; --lm-ok: #7fd497;
+  --lm-code-keyword: #d9a2ea; --lm-code-string: #9bd8a8; --lm-code-number: #f0b47c; --lm-code-name: #9dbcff; --lm-code-type: #7fd0dc;
+}
+:where(.lm) {
+  --lm-quote-font: "IBM Plex Sans", system-ui, sans-serif;
+  --lm-font: inherit; --lm-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* --lm-gap is the height of a blank line, --lm-item the air above a list item. */
+  --lm-leading: 1.75; --lm-gap: 1.2; --lm-item: 0.75em; --lm-radius: 8px; --lm-source-size: 0.86em;
+}
+.lm .cm-editor, .lm .cm-editor.cm-focused { outline: none; }
+.lm .cm-content { color: var(--lm-body); caret-color: var(--lm-accent); }
+.lm .cm-cursor { border-left: 2px solid var(--lm-accent); }
+.lm .cm-selectionBackground, .lm .cm-focused .cm-selectionBackground { background: color-mix(in srgb, var(--lm-accent) 18%, transparent) !important; }
+
+/* Live. A line has no vertical margin: CodeMirror measures lines without it and a click would land beside its target. */
+.lm--live .cm-editor { font-size: inherit; background: none; }
+.lm--live .cm-scroller { font-family: var(--lm-font); line-height: var(--lm-leading); overflow: visible; }
+.lm--live .cm-content { padding: 0; }
+.lm--live .cm-line { padding: 0; }
+/* CodeMirror puts this spacer beside hidden marks. At its own height of 1em it makes a title's line taller, and the title moves when the cursor enters it. */
+.lm.lm--live .cm-widgetBuffer { height: 0.7em; }
+.cm-lp-h { color: var(--lm-text); font-weight: 700; }
+.lm--live .cm-lp-h1 { font-size: 2.1em; letter-spacing: -0.03em; line-height: 1.2; padding-bottom: 0.35em; }
+.lm--live .cm-lp-h-in { padding-top: 0.5em; }
+.lm--live .cm-lp-h2 { font-size: 1.4em; letter-spacing: -0.015em; line-height: 1.4; padding-top: 0.75em; padding-bottom: 0.05em; }
+.lm--live .cm-lp-h3 { font-size: 1.2em; padding-top: 0.8em; }
+.lm--live .cm-lp-gap { line-height: var(--lm-gap); }
+.lm--live .cm-lp-gap-title { line-height: calc(var(--lm-gap) * 0.8); }
+.lm--live .cm-lp-gap-heading { line-height: calc(var(--lm-gap) * 0.5); }
+.lm--live .cm-lp-li-gap { padding-top: var(--lm-item); }
+.lm--live .cm-lp-li-in { padding-top: calc(var(--lm-item) * 0.45); }
+.cm-lp-strong { font-weight: 650; color: var(--lm-text); }
+.cm-lp-em { font-style: italic; color: var(--lm-text); }
+.cm-lp-del { text-decoration: line-through; color: var(--lm-muted); }
+.cm-lp-code, .cm-lp-table code { font-family: var(--lm-font-mono); font-size: 0.86em; background: color-mix(in srgb, var(--lm-text) 7%, transparent); color: var(--lm-text); border-radius: 4px; padding: 1px 4px; }
+.cm-lp-link { color: var(--lm-accent); font-weight: 500; text-decoration: underline transparent; text-underline-offset: 0.25em; transition: text-decoration-color 0.15s; }
+.cm-lp-link:hover { text-decoration-color: currentColor; }
+/* A title is a title first: its link shows as a fine dotted line. */
+.cm-lp-h .cm-lp-link { color: inherit; font-weight: inherit; text-decoration: underline dotted 1.5px color-mix(in srgb, var(--lm-accent) 55%, transparent); text-underline-offset: 0.3em; }
+.cm-lp-h .cm-lp-link:hover { text-decoration: underline solid 1.5px var(--lm-accent); }
+.cm-lp-label { font-size: 0.89em; font-weight: 600; color: var(--lm-text); padding: 2px 8px; border: 1px solid color-mix(in srgb, var(--lm-text) 14%, transparent); border-radius: 6px; background: color-mix(in srgb, var(--lm-text) 5%, transparent); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.cm-lp-link .cm-lp-label, .cm-lp-label:has(.cm-lp-link) { color: color-mix(in srgb, var(--lm-accent) 75%, var(--lm-text)); border-color: color-mix(in srgb, var(--lm-accent) 30%, transparent); background: color-mix(in srgb, var(--lm-accent) 9%, transparent); }
+.cm-lp-label .cm-lp-link { color: inherit; font-weight: inherit; }
+.cm-lp-link:hover .cm-lp-label, .cm-lp-label:has(.cm-lp-link):hover { border-color: var(--lm-accent); }
+.cm-lp-label-end { color: var(--lm-faint); margin-left: 1px; }
+.cm-lp-source, .cm-lp-source .cm-lp-em, .cm-lp-em .cm-lp-source { color: var(--lm-muted); }
+.cm-lp-source { font-size: 0.89em; }
+.cm-lp-site { font-size: 0.9em; }
+/* Quoted words are another voice: other letters, slanted, a step back from the text. The line height keeps the line as tall as its neighbours. */
+.cm-lp-quote { color: var(--lm-quote); font-family: var(--lm-quote-font); font-style: italic; font-weight: 450; font-size: 1.03em; line-height: 1; }
+.cm-lp-quote .cm-lp-strong, .cm-lp-quote .cm-lp-em, .cm-lp-quote strong, .cm-lp-link .cm-lp-quote { color: inherit; }
+.cm-lp-quote .cm-lp-link { font-weight: inherit; }
+/* The marks « and » stand in for the file's own, which lies hidden under each so that a click and the cursor find it. */
+.cm-lp-quote-open, .cm-lp-quote-close { position: relative; font-style: normal; font-weight: 600; opacity: 0.8; }
+.cm-lp-quote-open { margin-right: 0.06em; }
+.cm-lp-quote-close { margin-left: 0.06em; }
+.cm-lp-quote-open::before { content: "«"; }
+.cm-lp-quote-close::before { content: "»"; }
+.cm-lp-quote-raw { position: absolute; left: 0; text-indent: 0; opacity: 0; }
+.cm-lp-ref { color: var(--lm-accent); font-family: var(--lm-font-mono); font-size: 0.92em; font-weight: 500; }
+.cm-lp-bullet { display: inline-block; width: 1.05em; color: var(--lm-muted); text-indent: 0; }
+/* The spaces before a nested item are widened and the wrapped lines follow them, so the indent is the same with
+   and without the cursor. --lm-lead is their number. */
+.lm--live .cm-lp-li { --lm-hang: 1.25em; --lm-step: calc(var(--lm-lead, 0) * 0.68em); padding-left: calc(var(--lm-hang) + 0.05em + var(--lm-step)); text-indent: calc(0em - var(--lm-hang) - var(--lm-step)); }
+/* A task: its box is wider than a bullet, and a done one steps back. */
+.lm--live .cm-lp-li:has(> .cm-lp-check) { --lm-hang: 1.65em; }
+.lm--live .cm-lp-li:has(> .cm-lp-check:checked) { color: var(--lm-muted); }
+.cm-lp-lead { word-spacing: 0.4em; }
+.cm-lp-alert { font-weight: 650; color: var(--lm-co); }
+/* The box is drawn here: the browser's own does not grow with the text and looks different on every system. */
+.cm-lp-check { appearance: none; box-sizing: border-box; position: relative; display: inline-block; width: 1.1em; height: 1.1em; margin: 0 0.27em 0 0; vertical-align: -0.19em; font: inherit; line-height: 1; text-indent: 0; border: max(1.5px, 0.085em) solid color-mix(in srgb, var(--lm-text) 42%, var(--lm-surface)); border-radius: 0.3em; background: var(--lm-surface); cursor: pointer; transition: background-color 0.12s, border-color 0.12s; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.cm-lp-check:hover:not(:disabled) { border-color: var(--lm-accent); background: color-mix(in srgb, var(--lm-accent) 10%, var(--lm-surface)); }
+.cm-lp-check:checked, .cm-lp-check:checked:hover:not(:disabled) { border-color: var(--lm-accent); background: var(--lm-accent); }
+.cm-lp-check:checked::before { content: ""; position: absolute; left: 50%; top: 44%; box-sizing: border-box; width: 0.38em; height: 0.66em; translate: -50% -50%; border: solid var(--lm-surface); border-width: 0 0.14em 0.14em 0; transform: rotate(42deg); }
+.cm-lp-check:focus-visible { outline: 2px solid color-mix(in srgb, var(--lm-accent) 45%, transparent); outline-offset: 2px; }
+.cm-lp-check:disabled { cursor: default; }
+@media (forced-colors: active) { .cm-lp-check { appearance: auto; } .cm-lp-check::before { display: none; } }
+.cm-lp-hrw { display: inline-block; width: 100%; vertical-align: middle; border-top: 1px solid var(--lm-line); }
+.cm-lp-img { max-width: 100%; border-radius: var(--lm-radius); vertical-align: top; }
+.cm-lp-tsrc, .cm-lp-pre { font-family: var(--lm-font-mono); font-size: 0.86em; background: var(--lm-wash); }
+.lm--live .cm-lp-pre { padding: 0 14px; }
+.cm-lp-pre-first { border-radius: var(--lm-radius) var(--lm-radius) 0 0; }
+.cm-lp-pre-last { border-radius: 0 0 var(--lm-radius) var(--lm-radius); }
+.lm--live .cm-lp-pre-first:not(.cm-lp-pre-name) { padding-top: 8px; }
+.lm--live .cm-lp-pre-last:not(:has(.cm-lp-fence)) { padding-bottom: 8px; }
+.lm--live .cm-lp-pre-name { position: relative; font-size: 0.75em; color: transparent; line-height: 1.2; padding-top: 4px; }
+.lm--live .cm-lp-pre-on { color: var(--lm-muted); }
+.lm--live .cm-lp-pre-name:not(.cm-lp-pre-on) * { color: transparent; }
+.lm--live .cm-lp-pre:has(.cm-lp-fence) { position: relative; min-height: 0.8em; }
+.lm--live .cm-lp-pre-last:has(.cm-lp-fence) { line-height: 1; }
+.cm-lp-fm { color: var(--lm-faint); }
+.cm-lp-fence { position: absolute; white-space: pre; right: calc(100% + 6px); color: var(--lm-faint); opacity: 0; }
+.cm-lp-fence-on { opacity: 1; }
+.lm--live .cm-lp-hang { position: absolute; right: 100%; white-space: pre; font-weight: 400; color: var(--lm-faint); }
+.lm--live .cm-lp-h { position: relative; }
+.lm--live .cm-lp-cont { padding-left: calc(1.3em + var(--lm-lead, 0) * 0.68em); }
+.lm--live .cm-lp-bq.cm-lp-cont { padding-left: calc(17px + 1.3em + var(--lm-lead, 0) * 0.68em); }
+.cm-lp-table { position: relative; padding: 6px 0 10px; white-space: normal; cursor: default; }
+.lm--live .cm-lp-table-in { padding-left: calc(1.3em + var(--lm-lead, 0) * 0.68em); }
+.cm-lp-tablewrap { overflow: auto; border: 1px solid var(--lm-line); border-radius: var(--lm-radius); background: var(--lm-surface); }
+.cm-lp-table table { border-collapse: collapse; width: 100%; font-size: 0.95em; }
+/* A wide table scrolls in its frame and never widens the page. */
+.lm .cm-content { min-width: 0; }
+.cm-lp-table th, .cm-lp-table td { box-sizing: border-box; text-align: left; vertical-align: top; line-height: 1.5; padding: 9px 12px; border-bottom: 1px solid var(--lm-line); cursor: text; overflow-wrap: anywhere; min-width: 2.5em; }
+.cm-lp-table th { font-size: 0.86em; font-weight: 650; color: var(--lm-muted); background: var(--lm-wash); padding-block: 8px; }
+.cm-lp-table th:empty::before, .cm-lp-table td:empty::before { content: "\200b"; }
+.cm-lp-table tbody tr:last-child td { border-bottom: 0; }
+.cm-lp-table [contenteditable]:focus { white-space: pre-wrap; outline: 2px solid var(--lm-accent); outline-offset: -2px; border-radius: 3px; caret-color: var(--lm-accent); }
+.cm-lp-row-on > * { background: color-mix(in srgb, var(--lm-accent) 10%, transparent); }
+/* Over the line above the table, so the table does not move when they show. */
+.cm-lp-tools { position: absolute; right: 0; bottom: calc(100% - 4px); z-index: 2; display: none; gap: 2px; padding: 3px; border: 1px solid var(--lm-line); border-radius: 8px; background: var(--lm-surface); box-shadow: 0 2px 8px rgb(0 0 0 / .12); }
+.cm-lp-table:focus-within .cm-lp-tools { display: flex; }
+.cm-lp-tools button { border: 0; background: none; width: 28px; height: 28px; padding: 5px; border-radius: 5px; color: var(--lm-body); cursor: pointer; }
+.cm-lp-tools button:hover { background: var(--lm-wash); color: var(--lm-accent); }
+.cm-lp-tools svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+/* CodeMirror's own tooltip colours are light. */
+.lm .cm-tooltip.cm-lp-address { display: flex; gap: 2px; padding: 3px; margin-bottom: 4px; border: 1px solid var(--lm-line); border-radius: 8px; background: var(--lm-surface); box-shadow: 0 2px 8px rgb(0 0 0 / .12); }
+.cm-lp-address input { width: min(420px, 60vw); border: 0; outline: 0; background: none; color: var(--lm-text); font: 13px/1.4 var(--lm-font-mono); padding: 4px 8px; }
+.cm-lp-address button { border: 0; background: none; border-radius: 5px; width: 28px; color: var(--lm-accent); font-size: 15px; cursor: pointer; }
+.cm-lp-address button:hover { background: var(--lm-wash); }
+.cm-lp-drawn { cursor: pointer; }
+span.cm-lp-formula { display: inline-block; border-radius: 4px; }
+.cm-lp-formula math, .cm-lp-block math { font-size: 1.12em; color: var(--lm-text); }
+.cm-lp-block { padding: 10px 0; text-align: center; white-space: normal; }
+.cm-lp-block math { font-size: 1.3em; }
+.cm-lp-diagram { display: flex; justify-content: center; padding: 14px; border: 1px solid var(--lm-line); border-radius: var(--lm-radius); white-space: normal; line-height: 1.4; }
+.cm-lp-diagram svg { display: block; max-width: 100%; height: auto; }
+.cm-lp-diagram .node rect { rx: 6px; ry: 6px; }
+.cm-lp-html { padding: 6px 0; white-space: normal; }
+.cm-lp-html p { margin: 0; }
+.cm-lp-html :is(p, h1, h2, h3, h4, h5, h6, ul, ol, table, div) + * { margin-top: 0.6em; }
+.cm-lp-html :is(h1, h2, h3, h4, h5, h6) { margin: 0; color: var(--lm-text); line-height: 1.25; }
+.cm-lp-html :is(ul, ol) { margin: 0; padding-left: 1.4em; }
+.cm-lp-html td, .cm-lp-html th { padding: 6px 10px; border: 1px solid var(--lm-line); }
+.cm-lp-html table { border-collapse: collapse; }
+.cm-lp-html code { font-family: var(--lm-font-mono); font-size: 0.86em; }
+.cm-lp-html kbd { padding: 1px 6px; border: 1px solid var(--lm-line); border-bottom-width: 2px; border-radius: 5px; font: 0.8em var(--lm-font-mono); }
+.cm-lp-html::after { content: ""; display: block; clear: both; }
+.cm-lp-drawn:hover { background: color-mix(in srgb, var(--lm-accent) 6%, transparent); }
+.cm-lp-bad { outline: 1px dashed var(--lm-stop); outline-offset: 2px; color: var(--lm-stop); font-family: var(--lm-font-mono); font-size: 0.86em; white-space: pre-wrap; }
+.lm .cm-tooltip.cm-lp-code-field { margin-top: 6px; }
+.cm-lp-code-field textarea { box-sizing: border-box; display: block; field-sizing: content; min-width: 24ch; max-width: min(80vw, 76ch); max-height: 24em; resize: none; border: 0; outline: 0; background: none; color: var(--lm-text); font: 13px/1.5 var(--lm-font-mono); padding: 4px 8px; }
+/* A footnote's number is drawn over its own text, as a quotation mark is, so a line never breaks before it. */
+.cm-lp-note { position: relative; top: -0.42em; padding: 0 2px; border-radius: 4px; font-size: 0.7em; font-weight: 650; line-height: 1; color: var(--lm-accent); cursor: pointer; }
+.cm-lp-note::before, .cm-lp-note-n::before { content: attr(data-n); }
+.cm-lp-note:hover, .cm-lp-note-n:hover { background: color-mix(in srgb, var(--lm-accent) 14%, transparent); }
+.cm-lp-note-raw { position: absolute; left: 0; text-indent: 0; opacity: 0; }
+.lm--live .cm-lp-note-line { font-size: 0.86em; color: var(--lm-muted); padding-left: 1.7em; text-indent: -1.7em; }
+.cm-lp-note-n { position: relative; display: inline-block; min-width: 1.3em; margin-right: 0.4em; border-radius: 4px; text-align: center; text-indent: 0; font-weight: 650; color: var(--lm-accent); cursor: pointer; }
+/* A part that folds is a card. Its box is drawn behind the text (foldCards in live.ts); a line only keeps its distance, 18px a card. */
+.cm-lp-card { box-sizing: border-box; border: 1px solid var(--lm-line); border-radius: 10px; box-shadow: 0 1px 3px rgb(16 24 40 / .07); }
+.lm--live .cm-lp-fold { position: relative; padding: 10px 56px 10px 18px; }
+.lm--live .cm-lp-fold-open { padding-bottom: 0; }
+.cm-lp-fold-name { font-weight: 650; color: var(--lm-text); }
+.cm-lp-turn { font: inherit; position: absolute; right: 12px; top: calc(10px + 0.5lh); translate: 0 -50%; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--lm-accent) 10%, transparent); color: var(--lm-accent); cursor: pointer; transition: background 0.12s; }
+.cm-lp-turn::before { content: ""; position: absolute; inset: -9px; }
+.cm-lp-turn:hover { background: color-mix(in srgb, var(--lm-accent) 22%, transparent); }
+.cm-lp-turn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transform: rotate(90deg); transition: transform 0.12s; }
+.cm-lp-turn[aria-expanded="true"] svg { transform: rotate(-90deg); }
+.cm-lp-in-1 { --lm-in: 18px; } .cm-lp-in-2 { --lm-in: 36px; } .cm-lp-in-3 { --lm-in: 54px; } .cm-lp-in-4 { --lm-in: 72px; }
+.lm--live .cm-lp-fold-body { margin-inline: var(--lm-in); }
+/* A table or a picture is as far in as the line before it. */
+.cm-lp-fold-open + div:not(.cm-line), .cm-lp-in-1 + div:not(.cm-line) { margin-inline: 18px; }
+.cm-lp-in-1.cm-lp-fold-open + div:not(.cm-line), .cm-lp-in-2 + div:not(.cm-line) { margin-inline: 36px; }
+.cm-lp-in-2.cm-lp-fold-open + div:not(.cm-line), .cm-lp-in-3 + div:not(.cm-line) { margin-inline: 54px; }
+.lm--live .cm-lp-fold-end { font-size: 8px; line-height: 1; }
+.cm-lp-bq, .cm-src-bq { --lm-co: var(--lm-faint); }
+.lm--live .cm-lp-bq { border-left: 3px solid var(--lm-co); background: color-mix(in srgb, var(--lm-co) 8%, transparent); padding-left: 17px; padding-right: 17px; }
+.lm--live .cm-lp-bq-first { padding-top: 12px; border-top-right-radius: var(--lm-radius); }
+.lm--live .cm-lp-bq-last { padding-bottom: 12px; border-bottom-right-radius: var(--lm-radius); }
+.lm--live .cm-lp-bq.cm-lp-h { color: var(--lm-co); font-size: 1.05em; }
+.lm--live .cm-lp-bq.cm-lp-li { padding-left: calc(17px + var(--lm-hang) + 0.05em + var(--lm-step)); }
+.cm-lp-bq--stop, .cm-src-bq--stop { --lm-co: var(--lm-stop); }
+.cm-lp-bq--warn, .cm-src-bq--warn { --lm-co: var(--lm-warn); }
+.cm-lp-bq--ok, .cm-src-bq--ok { --lm-co: var(--lm-ok); }
+.cm-lp-bq--info, .cm-src-bq--info { --lm-co: var(--lm-info); }
+
+/* Source. */
+.lm--source .cm-editor { font-size: var(--lm-source-size); background: var(--lm-surface); }
+.lm--source .cm-scroller { font-family: var(--lm-font-mono); line-height: 1.65; overflow: visible; }
+.lm--source .cm-content { padding: 10px 0; }
+.lm--source .cm-line { padding: 0 16px 0 10px; }
+.lm--source .cm-gutters { background: var(--lm-wash); border-right: 1px solid var(--lm-line); color: var(--lm-faint); }
+.lm--source .cm-lineNumbers .cm-gutterElement { padding: 0 8px 0 12px; min-width: 34px; }
+.lm--source .cm-foldGutter .cm-gutterElement { padding: 0 6px 0 2px; cursor: pointer; }
+.lm--source .cm-foldGutter .cm-gutterElement:hover { color: var(--lm-accent); }
+.lm--source .cm-activeLine, .lm--source .cm-activeLineGutter { background: none; }
+.lm--source .cm-focused .cm-activeLine { background: color-mix(in srgb, var(--lm-accent) 5%, transparent); }
+.lm--source .cm-focused .cm-activeLineGutter { background: color-mix(in srgb, var(--lm-accent) 12%, transparent); color: var(--lm-accent); }
+.lm .cm-foldPlaceholder { background: var(--lm-wash); border: 1px solid var(--lm-line); color: var(--lm-muted); border-radius: 4px; padding: 0 6px; }
+.cm-src-hline { background: var(--lm-wash); }
+.cm-src-bq { box-shadow: inset 3px 0 0 var(--lm-co); background: color-mix(in srgb, var(--lm-co) 6%, transparent); }
+.cm-src-table { background: color-mix(in srgb, var(--lm-mono) 3%, transparent); }
+.cm-src-ref, .cm-src-ref * { color: var(--lm-accent); font-weight: 600; }
