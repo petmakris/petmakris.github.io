@@ -2292,5 +2292,811 @@
     "en": "The party was a bit lame."
    }
   ]
+ },
+ {
+  "rank": 7375,
+  "word": "june",
+  "usage": "Juin is the French word for the month of June. Note that months in French are not capitalized unless they start a sentence.",
+  "examples": [
+   {
+    "fr": "Mon anniversaire est en juin.",
+    "en": "My birthday is in June."
+   },
+   {
+    "fr": "Nous allons en vacances en juin.",
+    "en": "We are going on vacation in June."
+   },
+   {
+    "fr": "Le mois de juin est souvent chaud.",
+    "en": "The month of June is often warm."
+   },
+   {
+    "fr": "Le mariage aura lieu fin juin.",
+    "en": "The wedding will take place at the end of June."
+   },
+   {
+    "fr": "Juin marque le début de l'été.",
+    "en": "June marks the beginning of summer."
+   },
+   {
+    "fr": "Ils se sont rencontrés un jour de juin.",
+    "en": "They met on a day in June."
+   }
+  ]
+ },
+ {
+  "rank": 7376,
+  "word": "bœuf",
+  "usage": "Le mot 'bœuf' refers to beef as meat or an ox as an animal. In informal French, 'avoir le bœuf' is not used, but expressions like 'c'est fort de café' or slang like 'bosser' (to work hard, like a workhorse) are common.",
+  "examples": [
+   {
+    "fr": "Je voudrais un steak de bœuf, s'il vous plaît.",
+    "en": "I would like a beef steak, please."
+   },
+   {
+    "fr": "Le bœuf bourguignon est un plat traditionnel français.",
+    "en": "Beef bourguignon is a traditional French dish."
+   },
+   {
+    "fr": "Il travaille comme un bœuf.",
+    "en": "He works like a horse."
+   },
+   {
+    "fr": "Ce n'est pas ta spécialité, ne fais pas ton bœuf.",
+    "en": "That's not your specialty, don't be stubborn."
+   },
+   {
+    "fr": "Nous avons acheté un morceau de bœuf pour le déjeuner.",
+    "en": "We bought a cut of beef for lunch."
+   },
+   {
+    "fr": "Le fermier élève des bœufs dans la vallée.",
+    "en": "The farmer raises oxen in the valley."
+   }
+  ]
+ },
+ {
+  "rank": 7377,
+  "word": "plaise",
+  "usage": "Plaise is the subjunctive form of the verb 'plaire' (to please), most commonly found in fixed polite expressions like 's'il vous plaît' (please). Be careful not to use it as a direct translation for the English word 'please' in other contexts.",
+  "examples": [
+   {
+    "fr": "S'il vous plaît, fermez la porte.",
+    "en": "Please close the door."
+   },
+   {
+    "fr": "Dieu plaise que nous réussissions.",
+    "en": "God grant that we succeed."
+   },
+   {
+    "fr": "À d'autres, si ça vous plaît !",
+    "en": "Tell that to someone else if you like!"
+   },
+   {
+    "fr": "Il fait ce que bon lui plaît.",
+    "en": "He does as he pleases."
+   },
+   {
+    "fr": "Qu'il me plaise ou non, je dois y aller.",
+    "en": "Whether it pleases me or not, I have to go."
+   },
+   {
+    "fr": "Comme il vous plaira.",
+    "en": "As you please."
+   }
+  ]
+ },
+ {
+  "rank": 7378,
+  "word": "composé",
+  "usage": "Composé is the past participle of composer (to compose) and is frequently used as an adjective meaning complex, mixed, or compound. It is standard register and commonly appears in grammar (passé composé) and everyday descriptions.",
+  "examples": [
+   {
+    "fr": "J'ai étudié le passé composé.",
+    "en": "I studied the compound past tense."
+   },
+   {
+    "fr": "C'est un mot composé.",
+    "en": "It is a compound word."
+   },
+   {
+    "fr": "Il est resté composé malgré la nouvelle.",
+    "en": "He remained composed despite the news."
+   },
+   {
+    "fr": "Ce plat est composé de légumes frais.",
+    "en": "This dish is made of fresh vegetables."
+   },
+   {
+    "fr": "Le jardin a un style composé.",
+    "en": "The garden has a mixed style."
+   },
+   {
+    "fr": "Elle a composé une belle chanson.",
+    "en": "She composed a beautiful song."
+   }
+  ]
+ },
+ {
+  "rank": 7379,
+  "word": "nadia",
+  "usage": "Nadia is a traditional and widely used female given name of Slavic and Arabic origin, meaning hope or tender. It is used in everyday, informal contexts.",
+  "examples": [
+   {
+    "fr": "Nadia est une amie d'enfance.",
+    "en": "Nadia is a childhood friend."
+   },
+   {
+    "fr": "J'ai vu Nadia ce matin.",
+    "en": "I saw Nadia this morning."
+   },
+   {
+    "fr": "Nadia aime cuisiner pour sa famille.",
+    "en": "Nadia likes to cook for her family."
+   },
+   {
+    "fr": "C'est le manteau de Nadia.",
+    "en": "This is Nadia's coat."
+   },
+   {
+    "fr": "Nadia a réussi tous ses examens.",
+    "en": "Nadia passed all her exams."
+   },
+   {
+    "fr": "Dis bonjour à Nadia de ma part.",
+    "en": "Say hello to Nadia for me."
+   }
+  ]
+ },
+ {
+  "rank": 7380,
+  "word": "stevie",
+  "usage": "Stevie is a personal given name used in French, often as a diminutive for Etienne or Stephane, or as an independent name. It is informal and used in everyday conversation.",
+  "examples": [
+   {
+    "fr": "Stevie est mon meilleur ami.",
+    "en": "Stevie is my best friend."
+   },
+   {
+    "fr": "J'ai vu Stevie ce matin.",
+    "en": "I saw Stevie this morning."
+   },
+   {
+    "fr": "C'est le livre de Stevie.",
+    "en": "This is Stevie's book."
+   },
+   {
+    "fr": "Stevie aime beaucoup la musique.",
+    "en": "Stevie really likes music."
+   },
+   {
+    "fr": "Tu connais Stevie ?",
+    "en": "Do you know Stevie?"
+   },
+   {
+    "fr": "Stevie va venir avec nous.",
+    "en": "Stevie is going to come with us."
+   }
+  ]
+ },
+ {
+  "rank": 7381,
+  "word": "kara",
+  "usage": "Kara is a female given name of various origins, most commonly used in English-speaking regions. In French contexts, it is pronounced with standard French phonetics and requires no special grammatical agreement.",
+  "examples": [
+   {
+    "fr": "Kara est une amie d'enfance.",
+    "en": "Kara is a childhood friend."
+   },
+   {
+    "fr": "J'ai rencontré Kara hier.",
+    "en": "I met Kara yesterday."
+   },
+   {
+    "fr": "Où est la valise de Kara ?",
+    "en": "Where is Kara's suitcase?"
+   },
+   {
+    "fr": "Kara adore voyager en Europe.",
+    "en": "Kara loves traveling in Europe."
+   },
+   {
+    "fr": "C'est le livre de Kara.",
+    "en": "This is Kara's book."
+   },
+   {
+    "fr": "Merci pour ton aide, Kara.",
+    "en": "Thank you for your help, Kara."
+   }
+  ]
+ },
+ {
+  "rank": 7382,
+  "word": "appartements",
+  "usage": "Appartements is the plural form of appartement, meaning apartments or flats. It is a standard, everyday noun used in both formal and casual contexts.",
+  "examples": [
+   {
+    "fr": "Ils cherchent deux appartements.",
+    "en": "They are looking for two apartments."
+   },
+   {
+    "fr": "Ces appartements sont très lumineux.",
+    "en": "These apartments are very bright."
+   },
+   {
+    "fr": "Il y a de nouveaux appartements dans le quartier.",
+    "en": "There are new apartments in the neighborhood."
+   },
+   {
+    "fr": "Les loyers de ces appartements sont élevés.",
+    "en": "The rents of these apartments are high."
+   },
+   {
+    "fr": "Nous avons visité plusieurs appartements hier.",
+    "en": "We visited several apartments yesterday."
+   },
+   {
+    "fr": "Tous ces appartements ont un balcon.",
+    "en": "All these apartments have a balcony."
+   }
+  ]
+ },
+ {
+  "rank": 7383,
+  "word": "sonde",
+  "usage": "Sonde primarily means probe or sensor, used in scientific, medical, or technical contexts. Be careful not to confuse it with the possessive adjective 'son' or 'sa'.",
+  "examples": [
+   {
+    "fr": "La sonde spatiale a atteint Mars.",
+    "en": "The space probe reached Mars."
+   },
+   {
+    "fr": "Le médecin a inséré une sonde.",
+    "en": "The doctor inserted a probe."
+   },
+   {
+    "fr": "Cette sonde mesure la température de l'eau.",
+    "en": "This sensor measures the water temperature."
+   },
+   {
+    "fr": "Ils ont lancé une sonde pour explorer les fonds marins.",
+    "en": "They launched a probe to explore the seabed."
+   },
+   {
+    "fr": "La sonde de cuisson est très pratique.",
+    "en": "The cooking probe is very practical."
+   },
+   {
+    "fr": "Les données de la sonde sont arrivées.",
+    "en": "The probe's data has arrived."
+   }
+  ]
+ },
+ {
+  "rank": 7384,
+  "word": "noel",
+  "usage": "Noël translates to Christmas and is used in both formal and casual contexts. Remember to include the circumflex accent over the 'e' and note that it is typically preceded by the preposition 'à' (à Noël).",
+  "examples": [
+   {
+    "fr": "Joyeux Noël !",
+    "en": "Merry Christmas!"
+   },
+   {
+    "fr": "Nous fêtons Noël en famille.",
+    "en": "We celebrate Christmas with family."
+   },
+   {
+    "fr": "Que fais-tu pour Noël ?",
+    "en": "What are you doing for Christmas?"
+   },
+   {
+    "fr": "Le Père Noël apporte des cadeaux.",
+    "en": "Santa Claus brings gifts."
+   },
+   {
+    "fr": "J'adore l'ambiance de Noël.",
+    "en": "I love the Christmas atmosphere."
+   },
+   {
+    "fr": "Ils voyagent pendant Noël.",
+    "en": "They are traveling during Christmas."
+   }
+  ]
+ },
+ {
+  "rank": 7385,
+  "word": "mimi",
+  "usage": "\"Mimi\" is a hypocoristic or pet name in French, typically used as a diminutive for Marie, Michelle, or similar female names, but it can also be used as an adjective meaning \"cute\" in informal speech.",
+  "examples": [
+   {
+    "fr": "Bonjour, Mimi.",
+    "en": "Hello, Mimi."
+   },
+   {
+    "fr": "Où est Mimi ?",
+    "en": "Where is Mimi?"
+   },
+   {
+    "fr": "J'ai vu Mimi hier.",
+    "en": "I saw Mimi yesterday."
+   },
+   {
+    "fr": "C'est un chaton bien mimi.",
+    "en": "It is a very cute kitten."
+   },
+   {
+    "fr": "Tu es trop mimi avec ce chapeau.",
+    "en": "You are too cute in that hat."
+   },
+   {
+    "fr": "Mimi m'a appelé ce matin.",
+    "en": "Mimi called me this morning."
+   }
+  ]
+ },
+ {
+  "rank": 7386,
+  "word": "pdg",
+  "usage": "PDG stands for 'Président-Directeur Général', which translates to CEO. It is a formal title used in professional contexts, and the acronym is pronounced letter by letter (P-D-G).",
+  "examples": [
+   {
+    "fr": "Le PDG a annoncé une restructuration.",
+    "en": "The CEO announced a restructuring."
+   },
+   {
+    "fr": "Je dois rencontrer le PDG demain.",
+    "en": "I need to meet the CEO tomorrow."
+   },
+   {
+    "fr": "Elle est devenue PDG de l'entreprise à trente ans.",
+    "en": "She became CEO of the company at thirty."
+   },
+   {
+    "fr": "Le discours du PDG était très inspirant.",
+    "en": "The CEO's speech was very inspiring."
+   },
+   {
+    "fr": "C'est le bureau du PDG.",
+    "en": "This is the CEO's office."
+   },
+   {
+    "fr": "Le PDG a pris sa retraite.",
+    "en": "The CEO has retired."
+   }
+  ]
+ },
+ {
+  "rank": 7387,
+  "word": "burns",
+  "usage": "The French noun for physical burns is 'brulures' (usually plural). It is standard register, but be careful with the accent on the u and spelling.",
+  "examples": [
+   {
+    "fr": "Il a des brulures sur les mains.",
+    "en": "He has burns on his hands."
+   },
+   {
+    "fr": "Ces brulures sont très douloureuses.",
+    "en": "These burns are very painful."
+   },
+   {
+    "fr": "Le médecin soigne ses brulures.",
+    "en": "The doctor is treating her burns."
+   },
+   {
+    "fr": "Attention aux brulures avec ce four.",
+    "en": "Watch out for burns with this oven."
+   },
+   {
+    "fr": "Il faut refroidir les brulures immédiatement.",
+    "en": "You must cool burns immediately."
+   },
+   {
+    "fr": "Elle garde des cicatrices de ses brulures.",
+    "en": "She keeps scars from her burns."
+   }
+  ]
+ },
+ {
+  "rank": 7388,
+  "word": "bouts",
+  "usage": "Bouts means 'ends' or 'bits' and is the plural of 'bout'. It is a common, everyday word often used in idioms like 'joindre les deux bouts' (to make ends meet).",
+  "examples": [
+   {
+    "fr": "Tenez les deux bouts de la corde.",
+    "en": "Hold both ends of the rope."
+   },
+   {
+    "fr": "Il a coupé les bouts de ses cheveux.",
+    "en": "He cut the ends of his hair."
+   },
+   {
+    "fr": "Nous avons marché jusqu'au bout du chemin.",
+    "en": "We walked to the end of the path."
+   },
+   {
+    "fr": "Elle a des bouts de crayon partout sur son bureau.",
+    "en": "She has pencil bits all over her desk."
+   },
+   {
+    "fr": "C'est difficile de joindre les deux bouts ce mois-ci.",
+    "en": "It is hard to make ends meet this month."
+   },
+   {
+    "fr": "Mettez ces morceaux bout à bout.",
+    "en": "Put these pieces end to end."
+   }
+  ]
+ },
+ {
+  "rank": 7389,
+  "word": "plombs",
+  "usage": "In everyday French, 'les plombs' most commonly refers to electrical fuses. The idiom 'péter les plombs' means to blow a fuse or lose one's temper, and is used in familiar or colloquial contexts.",
+  "examples": [
+   {
+    "fr": "Il faut changer les plombs du tableau électrique.",
+    "en": "We need to change the fuses in the electrical panel."
+   },
+   {
+    "fr": "J'ai sauté les plombs en branchant trop d'appareils.",
+    "en": "I blew the fuses by plugging in too many appliances."
+   },
+   {
+    "fr": "Mon patron a failli péter les plombs ce matin.",
+    "en": "My boss almost lost his temper this morning."
+   },
+   {
+    "fr": "Ne pète pas les plombs pour si peu !",
+    "en": "Don't blow a fuse over something so small!"
+   },
+   {
+    "fr": "Le fusible a grillé, ce sont les vieux plombs qui sautent.",
+    "en": "The fuse blew, it's the old plugs tripping."
+   },
+   {
+    "fr": "Il a complètement perdu les plombs après cette nouvelle.",
+    "en": "He completely lost his mind after this news."
+   }
+  ]
+ },
+ {
+  "rank": 7390,
+  "word": "défauts",
+  "usage": "Le mot 'défauts' translates to 'flaws' or 'faults' in English. It is a standard, everyday term used to describe imperfections in people or objects, and is the plural form of 'défaut'.",
+  "examples": [
+   {
+    "fr": "Tout le monde a des défauts.",
+    "en": "Everyone has flaws."
+   },
+   {
+    "fr": "Je connais mes défauts.",
+    "en": "I know my faults."
+   },
+   {
+    "fr": "Ce produit a quelques défauts.",
+    "en": "This product has a few flaws."
+   },
+   {
+    "fr": "Il faut accepter les défauts des autres.",
+    "en": "We must accept other people's flaws."
+   },
+   {
+    "fr": "Ses défauts font partie de sa personnalité.",
+    "en": "Her flaws are part of her personality."
+   },
+   {
+    "fr": "Le contrôle qualité a trouvé des défauts.",
+    "en": "Quality control found some defects."
+   }
+  ]
+ },
+ {
+  "rank": 7391,
+  "word": "saucisses",
+  "usage": "Saucisses refers to sausages, typically used in everyday culinary contexts. Be careful with gender: it is feminine plural (les saucisses).",
+  "examples": [
+   {
+    "fr": "J'aime manger des saucisses.",
+    "en": "I like to eat sausages."
+   },
+   {
+    "fr": "Ces saucisses sont délicieuses.",
+    "en": "These sausages are delicious."
+   },
+   {
+    "fr": "Il achète des saucisses au marché.",
+    "en": "He is buying sausages at the market."
+   },
+   {
+    "fr": "Nous faisons des saucisses au barbecue.",
+    "en": "We are making sausages on the barbecue."
+   },
+   {
+    "fr": "Elle coupe les saucisses en morceaux.",
+    "en": "She cuts the sausages into pieces."
+   },
+   {
+    "fr": "Le chien adore les saucisses.",
+    "en": "The dog loves sausages."
+   }
+  ]
+ },
+ {
+  "rank": 7392,
+  "word": "interdite",
+  "usage": "Interdite is the feminine singular past participle and adjective form of interdire (to forbid). It is standard register, often seen on signs, and changes to interdit for masculine subjects.",
+  "examples": [
+   {
+    "fr": "Cette zone est interdite au public.",
+    "en": "This area is forbidden to the public."
+   },
+   {
+    "fr": "Le stationnement est interdit ici.",
+    "en": "Parking is forbidden here."
+   },
+   {
+    "fr": "La pêche y est strictement interdite.",
+    "en": "Fishing is strictly forbidden there."
+   },
+   {
+    "fr": "Cette rue est interdite aux voitures.",
+    "en": "This street is closed to cars."
+   },
+   {
+    "fr": "L'entrée lui est formellement interdite.",
+    "en": "Entry is strictly forbidden to him."
+   },
+   {
+    "fr": "Toute sortie est interdite après 22 heures.",
+    "en": "All going out is forbidden after 10 PM."
+   }
+  ]
+ },
+ {
+  "rank": 7393,
+  "word": "convention",
+  "usage": "The French word 'convention' can mean a standard agreement, treaty, or formal convention. It is commonly used in formal, legal, and professional contexts.",
+  "examples": [
+   {
+    "fr": "La convention a été signée ce matin.",
+    "en": "The agreement was signed this morning."
+   },
+   {
+    "fr": "Nous respectons la convention collective.",
+    "en": "We respect the collective bargaining agreement."
+   },
+   {
+    "fr": "Cette règle est une simple convention.",
+    "en": "This rule is a simple convention."
+   },
+   {
+    "fr": "Ils participent à une convention de jeux vidéo.",
+    "en": "They are attending a video game convention."
+   },
+   {
+    "fr": "Le stage nécessite une convention de stage.",
+    "en": "The internship requires an internship agreement."
+   },
+   {
+    "fr": "C'est une question de convention sociale.",
+    "en": "It is a matter of social convention."
+   }
+  ]
+ },
+ {
+  "rank": 7394,
+  "word": "condamnation",
+  "usage": "Condamnation means condemnation or a guilty verdict, commonly used in legal, moral, or political contexts. Note that it is feminine and distinct from the false friend 'condamnation à mort' which refers to a death sentence.",
+  "examples": [
+   {
+    "fr": "Cette décision a provoqué une vive condamnation.",
+    "en": "This decision provoked sharp condemnation."
+   },
+   {
+    "fr": "Le tribunal a prononcé sa condamnation.",
+    "en": "The court handed down his guilty verdict."
+   },
+   {
+    "fr": "Il a exprimé sa condamnation de la violence.",
+    "en": "He expressed his condemnation of violence."
+   },
+   {
+    "fr": "La condamnation des bâtiments insalubres est nécessaire.",
+    "en": "The sealing off of uninhabitable buildings is necessary."
+   },
+   {
+    "fr": "Cette erreur entraîne la condamnation du dossier.",
+    "en": "This error results in the rejection of the file."
+   },
+   {
+    "fr": "Elle a fait appel de sa condamnation.",
+    "en": "She appealed her conviction."
+   }
+  ]
+ },
+ {
+  "rank": 7395,
+  "word": "couvertures",
+  "usage": "Couvertures generally refers to bed blankets or, in publishing and security, to covers. Be careful not to confuse it with 'couverts', which means cutlery or place settings.",
+  "examples": [
+   {
+    "fr": "Il fait froid, apporte-moi deux couvertures.",
+    "en": "It is cold, bring me two blankets."
+   },
+   {
+    "fr": "Les couvertures sont rangées dans l'armoire.",
+    "en": "The blankets are stored in the closet."
+   },
+   {
+    "fr": "J'aime lire sous les couvertures.",
+    "en": "I like to read under the covers."
+   },
+   {
+    "fr": "Ces livres ont de belles couvertures.",
+    "en": "These books have beautiful covers."
+   },
+   {
+    "fr": "Le journal a plusieurs couvertures différentes.",
+    "en": "The newspaper has several different front pages."
+   },
+   {
+    "fr": "Nous devons changer toutes les couvertures de lit.",
+    "en": "We need to change all the bed covers."
+   }
+  ]
+ },
+ {
+  "rank": 7396,
+  "word": "célèbres",
+  "usage": "Célèbres is the plural form of célèbre (famous), used for both masculine and feminine plural nouns. It is standard and neutral in register, agreeing in gender and number with the noun it describes.",
+  "examples": [
+   {
+    "fr": "Ces peintres sont très célèbres.",
+    "en": "These painters are very famous."
+   },
+   {
+    "fr": "Ce sont des chansons célèbres.",
+    "en": "These are famous songs."
+   },
+   {
+    "fr": "Paris attire des écrivains célèbres.",
+    "en": "Paris attracts famous writers."
+   },
+   {
+    "fr": "Elles sont devenues des actrices célèbres.",
+    "en": "They became famous actresses."
+   },
+   {
+    "fr": "Nous avons visité des monuments célèbres.",
+    "en": "We visited famous monuments."
+   },
+   {
+    "fr": "Il collectionne des objets célèbres.",
+    "en": "He collects famous objects."
+   }
+  ]
+ },
+ {
+  "rank": 7397,
+  "word": "saints",
+  "usage": "The word 'saints' is the masculine plural form of 'saint' (saint), used for holy figures in the Christian tradition. Note that the final 's' is silent in standard speech, but is pronounced with a liaison before a vowel sound.",
+  "examples": [
+   {
+    "fr": "Tous les saints sont honorés aujourd'hui.",
+    "en": "All the saints are honored today."
+   },
+   {
+    "fr": "Ces hommes étaient considérés comme des saints.",
+    "en": "These men were considered saints."
+   },
+   {
+    "fr": "L'église est dédiée à plusieurs saints.",
+    "en": "The church is dedicated to several saints."
+   },
+   {
+    "fr": "Il prie souvent les saints pour obtenir de l'aide.",
+    "en": "He often prays to the saints for help."
+   },
+   {
+    "fr": "Les statues des saints ornent la cathédrale.",
+    "en": "The statues of the saints adorn the cathedral."
+   },
+   {
+    "fr": "Le calendrier chrétien commémore de nombreux saints.",
+    "en": "The Christian calendar commemorates numerous saints."
+   }
+  ]
+ },
+ {
+  "rank": 7398,
+  "word": "testé",
+  "usage": "Testé is the past participle of tester, meaning 'tested' or 'tried out'. It is commonly used for products, software, or hypotheses in both standard and informal contexts.",
+  "examples": [
+   {
+    "fr": "J'ai testé cette nouvelle application.",
+    "en": "I tested this new app."
+   },
+   {
+    "fr": "Le vaccin a été testé avec succès.",
+    "en": "The vaccine was successfully tested."
+   },
+   {
+    "fr": "Nous avons testé le prototype ce matin.",
+    "en": "We tested the prototype this morning."
+   },
+   {
+    "fr": "Ce produit n'a pas été testé sur les animaux.",
+    "en": "This product was not tested on animals."
+   },
+   {
+    "fr": "Il a testé mes limites.",
+    "en": "He tested my limits."
+   },
+   {
+    "fr": "Le code a été rigoureusement testé.",
+    "en": "The code was rigorously tested."
+   }
+  ]
+ },
+ {
+  "rank": 7399,
+  "word": "soulager",
+  "usage": "Soulager means to relieve or alleviate physical pain, emotional distress, or financial burden. It is standard in register and can be used both literally and figuratively.",
+  "examples": [
+   {
+    "fr": "Ce médicament va soulager votre douleur.",
+    "en": "This medicine will relieve your pain."
+   },
+   {
+    "fr": "Ces mots m'ont beaucoup soulagé.",
+    "en": "These words relieved me a lot."
+   },
+   {
+    "fr": "Il faut soulager les personnes dans le besoin.",
+    "en": "We must help those in need."
+   },
+   {
+    "fr": "Ouvrir la fenêtre va soulager la chaleur.",
+    "en": "Opening the window will ease the heat."
+   },
+   {
+    "fr": "Le vent a soulagé l'atmosphère étouffante.",
+    "en": "The wind relieved the suffocating atmosphere."
+   },
+   {
+    "fr": "Cette nouvelle a soulagé toute l'équipe.",
+    "en": "This news relieved the whole team."
+   }
+  ]
+ },
+ {
+  "rank": 7400,
+  "word": "hétéro",
+  "usage": "The word \"hétéro\" is a common, informal abbreviation for \"hétérosexuel(le)\" in French. It can be used as both an adjective and a noun, but caution should be exercised in formal contexts where the full term is preferred.",
+  "examples": [
+   {
+    "fr": "Il est hétéro.",
+    "en": "He is straight."
+   },
+   {
+    "fr": "C'est un couple hétéro.",
+    "en": "It's a straight couple."
+   },
+   {
+    "fr": "Elle est ouvertement hétéro.",
+    "en": "She is openly straight."
+   },
+   {
+    "fr": "Le bar accueille des hétéros et des homos.",
+    "en": "The bar welcomes heterosexuals and homosexuals."
+   },
+   {
+    "fr": "Est-ce qu'il est hétéro ?",
+    "en": "Is he straight?"
+   },
+   {
+    "fr": "Beaucoup d'hétéros soutiennent cette cause.",
+    "en": "Many straight people support this cause."
+   }
+  ]
  }
 ]
