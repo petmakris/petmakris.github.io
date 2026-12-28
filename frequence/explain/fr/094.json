@@ -2943,5 +2943,160 @@
     "en": "We are waiting for Shelly for dinner."
    }
   ]
+ },
+ {
+  "rank": 9496,
+  "word": "usines",
+  "usage": "Usines refers to industrial factories or manufacturing plants. It is a feminine noun commonly used in standard register, and the 's' is silent in the plural unless followed by a vowel-starting word via liaison.",
+  "examples": [
+   {
+    "fr": "Les usines polluent l'environnement.",
+    "en": "Factories pollute the environment."
+   },
+   {
+    "fr": "Beaucoup d'usines ont fermé.",
+    "en": "Many factories have closed."
+   },
+   {
+    "fr": "Elle travaille dans une de ces usines.",
+    "en": "She works in one of these factories."
+   },
+   {
+    "fr": "Ces usines produisent des voitures.",
+    "en": "These factories produce cars."
+   },
+   {
+    "fr": "Les usines modernes sont automatisées.",
+    "en": "Modern factories are automated."
+   },
+   {
+    "fr": "Il visite les usines de la région.",
+    "en": "He is visiting the factories in the region."
+   }
+  ]
+ },
+ {
+  "rank": 9497,
+  "word": "malle",
+  "usage": "\"Malle\" refers to a large trunk or chest used for traveling or storage. Note that it is also commonly used in the phrase \"faire ses malles,\" which means to pack one's bags and leave.",
+  "examples": [
+   {
+    "fr": "Il a rangé ses vieux vêtements dans une grande malle.",
+    "en": "He stored his old clothes in a large trunk."
+   },
+   {
+    "fr": "Cette malle appartenait à mon grand-père.",
+    "en": "This trunk belonged to my grandfather."
+   },
+   {
+    "fr": "Elle a fait ses malles et elle est partie.",
+    "en": "She packed her bags and left."
+   },
+   {
+    "fr": "La malle de la voiture est pleine.",
+    "en": "The car trunk is full."
+   },
+   {
+    "fr": "Nous avons trouvé une vieille malle au grenier.",
+    "en": "We found an old trunk in the attic."
+   },
+   {
+    "fr": "Il a verrouillé la malle avec un cadenas.",
+    "en": "He locked the trunk with a padlock."
+   }
+  ]
+ },
+ {
+  "rank": 9498,
+  "word": "peluche",
+  "usage": "Peluche means a stuffed animal or plush toy, commonly used in everyday conversation. Note that it is a feminine noun (la peluche), unlike some English toy terms.",
+  "examples": [
+   {
+    "fr": "J'ai acheté une peluche pour ma fille.",
+    "en": "I bought a stuffed animal for my daughter."
+   },
+   {
+    "fr": "Son lit est rempli de peluches.",
+    "en": "His bed is full of plush toys."
+   },
+   {
+    "fr": "Cette peluche est extrêmement douce.",
+    "en": "This stuffed animal is extremely soft."
+   },
+   {
+    "fr": "Elle dort toujours avec sa peluche préférée.",
+    "en": "She always sleeps with her favorite plush toy."
+   },
+   {
+    "fr": "Le chien a déchiré la peluche.",
+    "en": "The dog tore up the stuffed animal."
+   },
+   {
+    "fr": "Il faut laver cette peluche en machine.",
+    "en": "We need to machine wash this plush toy."
+   }
+  ]
+ },
+ {
+  "rank": 9499,
+  "word": "employeur",
+  "usage": "The noun 'employeur' means employer and is masculine. It is used in standard and professional registers, very similar to its English counterpart.",
+  "examples": [
+   {
+    "fr": "Mon employeur est très flexible.",
+    "en": "My employer is very flexible."
+   },
+   {
+    "fr": "Elle a contacté son employeur.",
+    "en": "She contacted her employer."
+   },
+   {
+    "fr": "L'employeur doit respecter la loi.",
+    "en": "The employer must respect the law."
+   },
+   {
+    "fr": "C'est un bon employeur.",
+    "en": "He is a good employer."
+   },
+   {
+    "fr": "Ils cherchent un nouvel employeur.",
+    "en": "They are looking for a new employer."
+   },
+   {
+    "fr": "L'employeur a refusé ma demande.",
+    "en": "The employer refused my request."
+   }
+  ]
+ },
+ {
+  "rank": 9500,
+  "word": "pouvant",
+  "usage": "Pouvant is the present participle of 'pouvoir' (to be able to). It is frequently used in formal or written French to mean 'capable of' or 'by being able to', agreeing in meaning with the subject.",
+  "examples": [
+   {
+    "fr": "Pouvant travailler à distance, elle a déménagé.",
+    "en": "Being able to work remotely, she moved."
+   },
+   {
+    "fr": "Tout citoyen pouvant voter doit s'inscrire.",
+    "en": "Any citizen able to vote must register."
+   },
+   {
+    "fr": "Des erreurs pouvant survenir, veuillez vérifier.",
+    "en": "Errors being able to occur, please check."
+   },
+   {
+    "fr": "Il cherche un logement pouvant loger sa famille.",
+    "en": "He is looking for housing capable of accommodating his family."
+   },
+   {
+    "fr": "Ne pouvant pas venir, il a envoyé un message.",
+    "en": "Not being able to come, he sent a message."
+   },
+   {
+    "fr": "Cette machine, pouvant traiter l'acier, est très lourde.",
+    "en": "This machine, capable of processing steel, is very heavy."
+   }
+  ]
  }
 ]
