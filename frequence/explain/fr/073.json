@@ -2358,31 +2358,31 @@
  {
   "rank": 7377,
   "word": "plaise",
-  "usage": "Plaise is the subjunctive form of the verb 'plaire' (to please), most commonly found in fixed polite expressions like 's'il vous plaît' (please). Be careful not to use it as a direct translation for the English word 'please' in other contexts.",
+  "usage": "\"Plaise\" is the subjunctive form of the verb \"plaire\" (to please). It is most commonly used in polite set phrases like \"S'il vous plaît\" (if it pleases you) and can trip learners up because of its irregular conjugation.",
   "examples": [
    {
     "fr": "S'il vous plaît, fermez la porte.",
     "en": "Please close the door."
    },
    {
-    "fr": "Dieu plaise que nous réussissions.",
-    "en": "God grant that we succeed."
+    "fr": "S'il te plaît, aide-moi.",
+    "en": "Please help me."
    },
    {
-    "fr": "À d'autres, si ça vous plaît !",
-    "en": "Tell that to someone else if you like!"
-   },
-   {
-    "fr": "Il fait ce que bon lui plaît.",
-    "en": "He does as he pleases."
-   },
-   {
-    "fr": "Qu'il me plaise ou non, je dois y aller.",
-    "en": "Whether it pleases me or not, I have to go."
+    "fr": "À Dieu ne plaise !",
+    "en": "God forbid!"
    },
    {
     "fr": "Comme il vous plaira.",
     "en": "As you please."
+   },
+   {
+    "fr": "Plaît-il ?",
+    "en": "Pardon? / What was that?"
+   },
+   {
+    "fr": "Faites comme il vous plaira.",
+    "en": "Do as you please."
    }
   ]
  },

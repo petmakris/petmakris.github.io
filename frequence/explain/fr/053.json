@@ -343,31 +343,31 @@
  {
   "rank": 5312,
   "word": "duke",
-  "usage": "The French word for 'duke' is 'duc'. It is used in historical, noble, and geographical contexts, and is often capitalized when referring to a specific title.",
+  "usage": "The French word for 'duke' is 'duc'. It is a masculine noun used in historical, aristocratic, and formal contexts, and it is followed by the name of the duchy or territory.",
   "examples": [
    {
-    "fr": "Le duc de Bourgogne a voyage.",
-    "en": "The Duke of Burgundy traveled."
+    "fr": "Le duc de Bourgogne aimait voyager.",
+    "en": "The Duke of Burgundy loved to travel."
    },
    {
-    "fr": "C'est un grand palais du duc.",
-    "en": "This is a large palace of the duke."
+    "fr": "Ce château appartenait autrefois à un grand duc.",
+    "en": "This castle once belonged to a grand duke."
    },
    {
-    "fr": "Le duc a prononce un discours.",
-    "en": "The duke gave a speech."
+    "fr": "Le duc a prononcé un discours important.",
+    "en": "The duke gave an important speech."
    },
    {
-    "fr": "Ils ont rencontre le duc hier.",
-    "en": "They met the duke yesterday."
+    "fr": "Nous avons rencontré le duc hier.",
+    "en": "We met the duke yesterday."
    },
    {
-    "fr": "Le titre de duc est hereditaire.",
-    "en": "The title of duke is hereditary."
+    "fr": "La duchesse et le duc sont arrivés.",
+    "en": "The duchess and the duke have arrived."
    },
    {
-    "fr": "Le duc dirigeait la province.",
-    "en": "The duke ruled the province."
+    "fr": "Il a hérité du titre de duc.",
+    "en": "He inherited the title of duke."
    }
   ]
  },

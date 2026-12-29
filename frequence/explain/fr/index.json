@@ -46,5 +46,29 @@
  "date": "2026-12-29",
  "made_by": "frequence/make_explanations.py",
  "source": "frequence/data/translations.txt",
- "note": "Made with gemini-flash-lite-latest, the model the page itself calls. gemini-flash-latest (gemini-3.8-flash) was asked first but answered 503 'high demand' or took 80-220 s per word. The Gemini Batch API was refused for this key (400 'Precondition check failed'). The key is on Google's free tier: 500 requests a day, so the words were made over several days."
+ "note": "Made with gemini-flash-lite-latest, the model the page itself calls. gemini-flash-latest (gemini-3.8-flash) was asked first but answered 503 'high demand' or took 80-220 s per word. The Gemini Batch API was refused for this key (400 'Precondition check failed'). The key is on Google's free tier: 500 requests a day, so the words were made over several days.",
+ "hand_corrected": [
+  {
+   "rank": 1864,
+   "word": "reposer",
+   "what": "the usage note misspelled the word ('Reposons means'); fixed to 'Reposer means'"
+  },
+  {
+   "rank": 2585,
+   "word": "bite",
+   "what": "the model kept writing examples without the word; the 6 examples are written by hand"
+  },
+  {
+   "rank": 4649,
+   "word": "vaudrait",
+   "what": "the usage note misspelled the word ('Vudrait'); fixed"
+  },
+  {
+   "rank": 7015,
+   "word": "hart",
+   "what": "the list gives it as a name; the model kept inventing a 'deer' meaning; usage and examples written by hand"
+  }
+ ],
+ "review": "All 10,000 passed the checks or were read by hand: 187 words kept a failed check after 3 tries and were read; a random sample of 200 (seed 20261229) was read against data/translations.txt. 12 were made again; 4 of them were then corrected by hand.",
+ "date_started": "2026-12-06"
 }

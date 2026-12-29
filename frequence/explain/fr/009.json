@@ -1521,31 +1521,31 @@
  {
   "rank": 950,
   "word": "ie",
-  "usage": "The abbreviation i.e. (from the Latin 'id est') is used in English to clarify or specify a previous statement, meaning 'that is' or 'in other words'. It is common in both formal and informal writing, and should not be confused with 'e.g.', which means 'for example'.",
+  "usage": "The abbreviation i.e. (standing for the Latin 'id est') is used in English to clarify or specify a statement. In French, you should instead use 'c'est-à-dire' or its abbreviation 'c.-à-d.'",
   "examples": [
    {
-    "fr": "I need to finish this report by Friday, i.e., in three days.",
-    "en": "I need to finish this report by Friday, i.e., in three days."
+    "fr": "J'adore les fruits d'été, c'est-à-dire les pêches et les abricots.",
+    "en": "I love summer fruits, i.e., peaches and apricots."
    },
    {
-    "fr": "Our main goal, i.e., increasing sales, is within reach.",
-    "en": "Our main goal, i.e., increasing sales, is within reach."
+    "fr": "Mon patron est absent aujourd'hui, c.-à-d. qu'il ne signera pas les contrats.",
+    "en": "My boss is away today, i.e., he won't sign the contracts."
    },
    {
-    "fr": "She is an omnivore, i.e., she eats both plants and animals.",
-    "en": "She is an omnivore, i.e., she eats both plants and animals."
+    "fr": "Il travaille dans l'informatique, c'est-à-dire qu'il est développeur web.",
+    "en": "He works in IT, i.e., he is a web developer."
    },
    {
-    "fr": "The event is strictly formal, i.e., black tie only.",
-    "en": "The event is strictly formal, i.e., black tie only."
+    "fr": "Nous partons au nord, c.-à-d. en Écosse.",
+    "en": "We are heading north, i.e., to Scotland."
    },
    {
-    "fr": "He is a nocturnal animal, i.e., active at night.",
-    "en": "He is a nocturnal animal, i.e., active at night."
+    "fr": "Le musée est fermé le lundi, c'est-à-dire aujourd'hui.",
+    "en": "The museum is closed on Mondays, i.e., today."
    },
    {
-    "fr": "We need more data, i.e., user feedback.",
-    "en": "We need more data, i.e., user feedback."
+    "fr": "Elle parle trois langues, c.-à-d. le français, l'anglais et l'espagnol.",
+    "en": "She speaks three languages, i.e., French, English, and Spanish."
    }
   ]
  },

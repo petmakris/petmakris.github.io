@@ -994,31 +994,31 @@
  {
   "rank": 6433,
   "word": "merdes",
-  "usage": "Merdes is the plural, vulgar form of merde (shit). It is often used informally to express bad luck, multiple failures, or deep frustration.",
+  "usage": "Merdes is the plural form of merde, an informal and vulgar term meaning shit or crap. It is often used to express strong frustration, anger, or dismissiveness, and should be avoided in polite company.",
   "examples": [
    {
-    "fr": "Quelnes merdes !",
-    "en": "What a bunch of crap!"
+    "fr": "Qu'est-ce que c'est que toutes ces merdes ?",
+    "en": "What is all this crap?"
    },
    {
-    "fr": "Il est encore dans les merdes.",
-    "en": "He is in deep trouble again."
+    "fr": "Il y a trop de merdes à gérer en ce moment.",
+    "en": "There is too much shit to deal with right now."
+   },
+   {
+    "fr": "Je ne veux pas de tes merdes.",
+    "en": "I don't want your crap."
    },
    {
     "fr": "Arrête de raconter des merdes.",
     "en": "Stop talking bullshit."
    },
    {
-    "fr": "Toutes ces merdes ne m'intéressent pas.",
-    "en": "All this crap doesn't interest me."
+    "fr": "Il achète toujours plein de merdes inutiles.",
+    "en": "He always buys a lot of useless crap."
    },
    {
-    "fr": "Il m'est arrivées plein de merdes aujourd'hui.",
-    "en": "I had a ton of bad luck today."
-   },
-   {
-    "fr": "Je n'ai pas le temps pour ces merdes.",
-    "en": "I don't have time for this crap."
+    "fr": "Range toutes ces merdes dans le garage.",
+    "en": "Clean up all this junk in the garage."
    }
   ]
  },

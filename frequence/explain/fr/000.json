@@ -1490,31 +1490,31 @@
  {
   "rank": 49,
   "word": "ils",
-  "usage": "Ils is the third-person masculine plural subject pronoun meaning 'they'. It is used for groups of males or mixed-gender groups, and also as a generic 'they' in general statements.",
+  "usage": "Ils is the third-person masculine plural subject pronoun used to mean \"they\". It is used for groups of males, mixed-gender groups, or masculine nouns, and it drops the 's' sound in pronunciation unless followed by a vowel.",
   "examples": [
    {
-    "fr": "Ils arrivent demain.",
-    "en": "They are arriving tomorrow."
+    "fr": "Ils mangent une pomme.",
+    "en": "They are eating an apple."
    },
    {
-    "fr": "Ils ont faim.",
-    "en": "They are hungry."
-   },
-   {
-    "fr": "Où sont les clés ? Ils sont sur la table.",
-    "en": "Where are the keys? They are on the table."
+    "fr": "Où sont-ils ?",
+    "en": "Where are they?"
    },
    {
     "fr": "Ils parlent français.",
     "en": "They speak French."
    },
    {
-    "fr": "Qu'est-ce qu'ils font ?",
-    "en": "What are they doing?"
+    "fr": "Ils ont deux chats.",
+    "en": "They have two cats."
    },
    {
-    "fr": "Ils habitent à Paris.",
-    "en": "They live in Paris."
+    "fr": "Ils arrivent demain.",
+    "en": "They are arriving tomorrow."
+   },
+   {
+    "fr": "Ils aiment le chocolat.",
+    "en": "They like chocolate."
    }
   ]
  },

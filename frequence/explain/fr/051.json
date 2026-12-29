@@ -1583,31 +1583,31 @@
  {
   "rank": 5152,
   "word": "are",
-  "usage": "In French, 'are' is a unit of measurement for land area equal to 100 square meters. It is rarely used in daily conversation outside of real estate contexts.",
+  "usage": "The French word 'are' is a unit of measurement for land equal to 100 square meters. It is a formal term, mainly used in real estate, and should not be confused with the verb 'être' (to be).",
   "examples": [
    {
     "fr": "Ce terrain mesure dix ares.",
     "en": "This plot of land measures ten ares."
    },
    {
-    "fr": "Il a acheté un terrain de cinq ares.",
-    "en": "He bought a five-are plot of land."
+    "fr": "Il a vendu deux ares de jardin.",
+    "en": "He sold two ares of garden."
    },
    {
-    "fr": "Le jardin fait environ deux ares.",
-    "en": "The garden is about two ares in size."
+    "fr": "La propriété fait cinq ares.",
+    "en": "The property is five ares in size."
    },
    {
-    "fr": "Combien d'ares fait cette parcelle ?",
-    "en": "How many ares is this parcel of land?"
+    "fr": "Un hectare vaut cent ares.",
+    "en": "One hectare is equal to one hundred ares."
    },
    {
-    "fr": "La propriété s'étend sur huit ares.",
-    "en": "The property covers eight ares."
+    "fr": "Ils possèdent plusieurs ares de vignes.",
+    "en": "They own several ares of vineyards."
    },
    {
-    "fr": "Chaque are vaut cent mètres carrés.",
-    "en": "Each are is worth one hundred square meters."
+    "fr": "Le prix est indiqué par are.",
+    "en": "The price is indicated per are."
    }
   ]
  },

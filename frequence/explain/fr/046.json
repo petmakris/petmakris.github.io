@@ -1490,31 +1490,31 @@
  {
   "rank": 4649,
   "word": "vaudrait",
-  "usage": "Vudrait is the conditional form of valoir (to be worth), commonly used to give advice, suggest what is preferable, or express value in hypothetical situations. It belongs to standard register and is frequently used in the impersonal construction 'il vaudrait mieux' (it would be better).",
+  "usage": "Vaudrait is the conditional form of 'valoir' (to be worth) and is commonly used in polite suggestions, advice, or hypothetical evaluations. It is standard register and often seen in the fixed phrase 'il vaudrait mieux' (it would be better).",
   "examples": [
    {
-    "fr": "Il vaudrait mieux partir tôt.",
-    "en": "It would be better to leave early."
-   },
-   {
-    "fr": "Cette voiture vaudrait une petite fortune.",
-    "en": "This car would be worth a small fortune."
-   },
-   {
-    "fr": "Ça vaudrait la peine d'essayer.",
+    "fr": "Cela vaudrait la peine d'essayer.",
     "en": "It would be worth a try."
    },
    {
-    "fr": "Qu'est-ce qui vaudrait le coup ?",
-    "en": "What would be worth it?"
+    "fr": "Il vaudrait mieux partir maintenant.",
+    "en": "It would be better to leave now."
    },
    {
-    "fr": "Il vaudrait mieux ne rien dire.",
-    "en": "It would be better to say nothing."
+    "fr": "Cette voiture vaudrait une fortune.",
+    "en": "This car would be worth a fortune."
    },
    {
-    "fr": "Un tel effort ne vaudrait pas la peine.",
-    "en": "Such an effort would not be worth the trouble."
+    "fr": "Qu'est-ce qui vaudrait le plus ?",
+    "en": "What would be worth the most?"
+   },
+   {
+    "fr": "Mon temps vaudrait de l'or ici.",
+    "en": "My time would be worth gold here."
+   },
+   {
+    "fr": "Ça ne vaudrait rien sans toi.",
+    "en": "That would be worthless without you."
    }
   ]
  },

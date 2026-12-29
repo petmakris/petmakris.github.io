@@ -1955,31 +1955,31 @@
  {
   "rank": 1864,
   "word": "reposer",
-  "usage": "Reposet means to rest or relax, but its reflexive form 'se reposer' is typically used when talking about resting oneself. Be careful not to confuse it with 'rester', which means to stay.",
+  "usage": "Reposer means 'to rest' or 'to give a rest'. When used reflexively as 'se reposer', it means 'to rest oneself' or 'to relax'.",
   "examples": [
    {
     "fr": "Je dois me reposer.",
     "en": "I need to rest."
    },
    {
-    "fr": "Tu devrais te reposer un peu.",
-    "en": "You should rest a bit."
+    "fr": "Il faut se reposer un peu.",
+    "en": "We must rest a little."
    },
    {
-    "fr": "Il aime se reposer le dimanche.",
-    "en": "He likes to rest on Sundays."
+    "fr": "Tu as l'air fatigué, repose-toi.",
+    "en": "You look tired, get some rest."
    },
    {
     "fr": "Elle se repose dans sa chambre.",
     "en": "She is resting in her room."
    },
    {
-    "fr": "Nous allons nous reposer ce weekend.",
-    "en": "We are going to rest this weekend."
+    "fr": "Ce weekend, je vais me reposer.",
+    "en": "This weekend, I am going to rest."
    },
    {
-    "fr": "Repose-toi bien !",
-    "en": "Rest well!"
+    "fr": "Les enfants se reposent après l'école.",
+    "en": "The children are resting after school."
    }
   ]
  },

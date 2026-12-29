@@ -994,31 +994,31 @@
  {
   "rank": 9533,
   "word": "lancée",
-  "usage": "Lancée is the feminine past participle of lancer (to launch, throw, or start). It is commonly used in general, journalistic, and professional contexts to describe initiatives, products, or campaigns that have been officially initiated.",
+  "usage": "Lancée is the feminine past participle of lancer (to launch, throw, or start), used both literally and figuratively for projects, trends, or objects. It is standard in register and must agree in gender and number with the noun it modifies.",
   "examples": [
    {
     "fr": "La fusée a été lancée ce matin.",
     "en": "The rocket was launched this morning."
    },
    {
-    "fr": "Une nouvelle campagne a été lancée.",
-    "en": "A new campaign has been launched."
+    "fr": "Cette entreprise a lancé une nouvelle application.",
+    "en": "This company launched a new application."
    },
    {
-    "fr": "L'entreprise a lancée une application.",
-    "en": "The company launched an app."
+    "fr": "Une enquête a été lancée pour comprendre l'accident.",
+    "en": "An investigation was launched to understand the accident."
    },
    {
-    "fr": "Cette idée a été lancée par hasard.",
-    "en": "This idea was thrown out by chance."
+    "fr": "La campagne publicitaire est enfin lancée.",
+    "en": "The advertising campaign is finally launched."
    },
    {
-    "fr": "La balle a été lancée très loin.",
-    "en": "The ball was thrown very far."
+    "fr": "Elle a lancé une idée intéressante pendant la réunion.",
+    "en": "She threw out an interesting idea during the meeting."
    },
    {
-    "fr": "Une enquête a été lancée hier.",
-    "en": "An investigation was launched yesterday."
+    "fr": "Le nouveau produit sera lancé le mois prochain.",
+    "en": "The new product will be launched next month."
    }
   ]
  },
