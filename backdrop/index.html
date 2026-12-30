@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>backdrop: light from above and a fine grain</title>
-<meta name="description" content="One CSS class for a backdrop with a soft pool of light and a fine grain. Ten looks, five strengths, dark partners, the same values for JavaScript and React Native.">
+<meta name="description" content="One CSS class for a backdrop with a soft pool of light and a fine grain, and code on black in Dark+ colours. Ten looks, five strengths, dark partners, the same values for JavaScript and React Native.">
 <meta property="og:title" content="@petmakris/backdrop">
 <meta property="og:description" content="Light from above and a fine grain, in one class.">
 <meta property="og:image" content="https://petmakris.github.io/backdrop/media/looks.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='0%25' r='110%25'%3E%3Cstop offset='0' stop-color='%23DCE1E8'/%3E%3Cstop offset='.55' stop-color='%23BCC4CF'/%3E%3Cstop offset='1' stop-color='%23798396'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="dist/backdrop.css">
+<link rel="stylesheet" href="dist/code.css">
 <style>
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -44,24 +45,30 @@
   .tile small { display: block; font-size: 13px; color: var(--bd-on-faint); margin-top: 2px; }
   .tile .bd-card { padding: 10px 12px; color: var(--bd-on); }
 
-  .use { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+  .use { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 18px; }
   .use .bd-card { padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
   .use h3 { margin: 0; font-size: 16px; font-weight: 650; color: var(--bd-on); }
   .use p { margin: 0; font-size: 14px; color: var(--bd-on-faint); }
-  .use pre { margin: 0; padding: 14px 16px; border-radius: 10px; background: #0D1117; color: #E6EDF3; white-space: pre-wrap; overflow-wrap: anywhere; flex: 1; }
-  .use pre .c { color: #8B949E; } .use pre .s { color: #A5D6FF; } .use pre .k { color: #FF7B72; }
+  .use pre { flex: 1; }
+  .use .pair { display: grid; gap: 8px; flex: 1; }
+  .kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kind { padding: 14px; display: grid; gap: 10px; justify-items: start; }
+  .kind .bd-code-chip { font-size: 15px; }
+  .kind > span { font: 12px/1.3 "JetBrains Mono", ui-monospace, Menlo, monospace; color: var(--bd-on-faint); }
+  .kind i { display: inline-block; width: .8em; height: .8em; border-radius: 3px; vertical-align: -1px; margin-right: 6px; font-style: normal; }
+  .sample { font-size: 14px; }
   .use .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
   .api { padding: 6px 22px; overflow-x: auto; }
   td { padding: 12px 0; border-top: 1px solid var(--bd-card-line); vertical-align: top; }
   tr:first-child td { border-top: 0; }
-  td:first-child { width: 290px; padding-right: 20px; } td code { white-space: nowrap; }
+  td:first-child { width: 290px; padding-right: 20px; } td code.bd-code-chip { white-space: nowrap; line-height: 2; }
 
   footer { padding: 72px 0 56px; font-size: 14px; color: var(--bd-on-faint); display: flex; gap: 22px; flex-wrap: wrap; }
   footer a { color: var(--bd-on); }
   :focus-visible { outline: 2px solid var(--bd-on); outline-offset: 3px; }
-  @media (max-width: 700px) { .wrap { padding: 0 16px; } .hero { padding: 56px 0 32px; } .row > .lbl { width: 100%; } td:first-child { width: auto; } }
+  @media (max-width: 700px) { .use { grid-template-columns: 1fr; } .wrap { padding: 0 16px; } .hero { padding: 56px 0 32px; } .row > .lbl { width: 100%; } td:first-child { width: auto; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -87,48 +94,76 @@
   <div class="use">
     <div class="bd-card">
       <div class="head"><h3>In an app</h3><button class="copy" data-copy="#u1">Copy</button></div>
-      <p>Install it, import the stylesheet once, put a look on the body.</p>
-<pre id="u1"><span class="c"># npm i @petmakris/backdrop</span>
-<span class="k">import</span> <span class="s">"@petmakris/backdrop/backdrop.css"</span>;
-
-&lt;body class=<span class="s">"bd bd-mist bd-themed"</span>&gt;
-  &lt;div class=<span class="s">"bd-card"</span>&gt;…&lt;/div&gt;</pre>
+      <p>Install it, import the stylesheets once, put a look on the body.</p>
+<div class="pair" id="u1"><pre class="bd-code" data-lang="js"><code><span class="bd-code-line"><span class="bd-code-comment">// npm i @petmakris/backdrop</span></span>
+<span class="bd-code-line"><span class="bd-code-control">import</span> <span class="bd-code-string">&quot;@petmakris/backdrop/backdrop.css&quot;</span>;</span>
+<span class="bd-code-line"><span class="bd-code-control">import</span> <span class="bd-code-string">&quot;@petmakris/backdrop/code.css&quot;</span>;</span></code></pre>
+<pre class="bd-code" data-lang="html"><code><span class="bd-code-line"><span class="bd-code-tag">&lt;</span><span class="bd-code-keyword">body</span> <span class="bd-code-property">class</span>=<span class="bd-code-string">&quot;bd bd-mist bd-themed&quot;</span><span class="bd-code-tag">&gt;</span></span>
+<span class="bd-code-line">  <span class="bd-code-tag">&lt;</span><span class="bd-code-keyword">div</span> <span class="bd-code-property">class</span>=<span class="bd-code-string">&quot;bd-card&quot;</span><span class="bd-code-tag">&gt;</span>…<span class="bd-code-tag">&lt;/</span><span class="bd-code-keyword">div</span><span class="bd-code-tag">&gt;</span></span></code></pre></div>
     </div>
     <div class="bd-card">
       <div class="head"><h3>In a single HTML file</h3><button class="copy" data-copy="#u2">Copy</button></div>
       <p>Pin the version when the file is made, so it never changes under it.</p>
-<pre id="u2">&lt;link rel=<span class="s">"stylesheet"</span>
-  href=<span class="s">"https://cdn.jsdelivr.net/npm/@petmakris/backdrop@<span class="ver">0.1.0</span>/dist/backdrop.min.css"</span>&gt;
-
-&lt;body class=<span class="s">"bd bd-dusk"</span>&gt;</pre>
+<pre id="u2" class="bd-code" data-lang="html"><code><span class="bd-code-line"><span class="bd-code-tag">&lt;</span><span class="bd-code-keyword">link</span> <span class="bd-code-property">rel</span>=<span class="bd-code-string">&quot;stylesheet&quot;</span></span>
+<span class="bd-code-line">  <span class="bd-code-property">href</span>=<span class="bd-code-string">&quot;https://cdn.jsdelivr.net/npm/@petmakris/backdrop@<span class="ver">0.4.0</span>/dist/backdrop.min.css&quot;</span><span class="bd-code-tag">&gt;</span></span>
+<span class="bd-code-line"></span>
+<span class="bd-code-line"><span class="bd-code-tag">&lt;</span><span class="bd-code-keyword">body</span> <span class="bd-code-property">class</span>=<span class="bd-code-string">&quot;bd bd-dusk&quot;</span><span class="bd-code-tag">&gt;</span></span></code></pre>
     </div>
     <div class="bd-card">
       <div class="head"><h3>In code and on phones</h3><button class="copy" data-copy="#u3">Copy</button></div>
       <p>The same values as JavaScript. React Native gets the ground without the grain.</p>
-<pre id="u3"><span class="k">import</span> { background, nativeGround } <span class="k">from</span> <span class="s">"@petmakris/backdrop"</span>;
-
-&lt;div style={{ background: background(<span class="s">"storm"</span>) }} /&gt;
-&lt;View style={nativeGround(<span class="s">"mist"</span>)} /&gt;</pre>
+<pre id="u3" class="bd-code" data-lang="tsx"><code><span class="bd-code-line"><span class="bd-code-control">import</span> { <span class="bd-code-property">background</span>, <span class="bd-code-property">nativeGround</span> } <span class="bd-code-control">from</span> <span class="bd-code-string">&quot;@petmakris/backdrop&quot;</span>;</span>
+<span class="bd-code-line"></span>
+<span class="bd-code-line"><span class="bd-code-tag">&lt;</span><span class="bd-code-keyword">div</span> <span class="bd-code-property">style</span>=<span class="bd-code-keyword">{</span>{ <span class="bd-code-property">background:</span> <span class="bd-code-function">background</span>(<span class="bd-code-string">&quot;storm&quot;</span>) }<span class="bd-code-keyword">}</span> <span class="bd-code-tag">/&gt;</span></span>
+<span class="bd-code-line"><span class="bd-code-tag">&lt;</span><span class="bd-code-type">View</span> <span class="bd-code-property">style</span>=<span class="bd-code-keyword">{</span><span class="bd-code-function">nativeGround</span>(<span class="bd-code-string">&quot;mist&quot;</span>)<span class="bd-code-keyword">}</span> <span class="bd-code-tag">/&gt;</span></span></code></pre>
     </div>
+    <div class="bd-card">
+      <div class="head"><h3>Highlight code</h3><button class="copy" data-copy="#u4">Copy</button></div>
+      <p>highlight() turns code into the classes of code.css. Shiki loads only when it runs.</p>
+<pre id="u4" class="bd-code" data-lang="js"><code><span class="bd-code-line"><span class="bd-code-control">import</span> { <span class="bd-code-property">highlight</span> } <span class="bd-code-control">from</span> <span class="bd-code-string">&quot;@petmakris/backdrop&quot;</span>;</span>
+<span class="bd-code-line"></span>
+<span class="bd-code-line"><span class="bd-code-property">el</span>.<span class="bd-code-property">innerHTML</span> = <span class="bd-code-control">await</span> <span class="bd-code-function">highlight</span>(<span class="bd-code-property">source</span>, <span class="bd-code-string">&quot;ts&quot;</span>, { <span class="bd-code-property">lines:</span> [<span class="bd-code-number">3</span>] });</span></code></pre>
+
+    </div>
+  </div>
+
+  <h2>Code on black</h2>
+  <div class="kinds" id="kinds"></div>
+  <div class="sample">
+<pre class="bd-code" data-lang="ts"><code><span class="bd-code-line"><span class="bd-code-comment">// Settle every open entry of a ledger.</span></span>
+<span class="bd-code-line"><span class="bd-code-control">import</span> { <span class="bd-code-property">Ledger</span>, <span class="bd-code-control">type</span> <span class="bd-code-property">Entry</span> } <span class="bd-code-control">from</span> <span class="bd-code-string">&quot;./ledger&quot;</span>;</span>
+<span class="bd-code-line"></span>
+<span class="bd-code-line"><span class="bd-code-keyword">const</span> <span class="bd-code-constant">MAX_ROWS</span> = <span class="bd-code-number">500</span>;</span>
+<span class="bd-code-line"></span>
+<span class="bd-code-line">@<span class="bd-code-property">logged</span></span>
+<span class="bd-code-line"><span class="bd-code-control">export</span> <span class="bd-code-keyword">async</span> <span class="bd-code-keyword">function</span> <span class="bd-code-function">settle</span>(<span class="bd-code-property">ledger</span>: <span class="bd-code-type">Ledger</span>, <span class="bd-code-property">bank</span> = <span class="bd-code-string">&quot;Northbank&quot;</span>): <span class="bd-code-type">Promise</span>&lt;<span class="bd-code-type">number</span>&gt; {</span>
+<span class="bd-code-line">  <span class="bd-code-keyword">const</span> <span class="bd-code-constant">open</span> = <span class="bd-code-property">ledger</span>.<span class="bd-code-property">entries</span>.<span class="bd-code-function">filter</span>((<span class="bd-code-property">e</span>: <span class="bd-code-type">Entry</span>) <span class="bd-code-keyword">=&gt;</span> !<span class="bd-code-property">e</span>.<span class="bd-code-property">settled</span> &amp;&amp;<span class="bd-code-regexp"> /</span><span class="bd-code-function">^</span><span class="bd-code-regexp">ABC-\d</span><span class="bd-code-escape">+</span><span class="bd-code-function">$</span><span class="bd-code-regexp">/</span>.<span class="bd-code-function">test</span>(<span class="bd-code-property">e</span>.<span class="bd-code-property">ref</span>));</span>
+<span class="bd-code-line bd-code-mark">  <span class="bd-code-control">for</span> (<span class="bd-code-keyword">const</span> <span class="bd-code-constant">entry</span> <span class="bd-code-keyword">of</span> <span class="bd-code-property">open</span>.<span class="bd-code-function">slice</span>(<span class="bd-code-number">0</span>, <span class="bd-code-constant">MAX_ROWS</span>)) {</span>
+<span class="bd-code-line">    <span class="bd-code-control">if</span> (<span class="bd-code-property">entry</span>.<span class="bd-code-property">amount</span> &lt;= <span class="bd-code-number">0</span>) <span class="bd-code-control">continue</span>;</span>
+<span class="bd-code-line">    <span class="bd-code-control">await</span> <span class="bd-code-property">ledger</span>.<span class="bd-code-function">post</span>({ ...<span class="bd-code-property">entry</span>, <span class="bd-code-property">bank</span>, <span class="bd-code-property">note:</span> <span class="bd-code-string">`settled</span><span class="bd-code-escape">\n</span><span class="bd-code-string">`</span> });</span>
+<span class="bd-code-line">  }</span>
+<span class="bd-code-line">  <span class="bd-code-control">return</span> <span class="bd-code-property">open</span>.<span class="bd-code-property">length</span>;</span>
+<span class="bd-code-line">}</span></code></pre>
   </div>
 
   <h2>Every class</h2>
   <div class="bd-card api">
     <table>
-      <tr><td><code>bd</code></td><td>The default look, mist, with its soft grain.</td></tr>
-      <tr><td><code>bd-slate</code> <code>bd-dusk</code> <code>bd-mist</code> …</td><td>A look by name. Ten of them, above.</td></tr>
-      <tr><td><code>bd-plain</code> <code>bd-whisper</code> <code>bd-soft</code> <code>bd-medium</code> <code>bd-strong</code></td><td>The grain's weight, over any look.</td></tr>
-      <tr><td><code>bd-above</code></td><td>Light from above: a soft pool of light at the top. Without it the ground is even, the look's own colour under the grain.</td></tr>
-      <tr><td><code>bd-themed</code></td><td>Turns into the look's dark partner when the page is dark: <code>data-theme="dark"</code>, or the system's dark scheme.</td></tr>
-      <tr><td><code>bd-scroll</code></td><td>Scrolls with the content. By default the backdrop stays fixed to the window.</td></tr>
-      <tr><td><code>bd-card</code></td><td>A card on the backdrop, with a hairline and a soft shadow in the look's colours.</td></tr>
-      <tr><td><code>bd-on</code> <code>bd-on-faint</code></td><td>Text set straight on the backdrop, readable on every look.</td></tr>
-      <tr><td><code>--bd-base</code> <code>--bd-top</code> <code>--bd-mid</code> <code>--bd-foot</code></td><td>The ground's colour and the light's three stops, to make a look of your own.</td></tr>
+      <tr><td><code class="bd-code-chip">bd</code></td><td>The default look, mist, with its soft grain.</td></tr>
+      <tr><td><code class="bd-code-chip">bd-slate</code> <code class="bd-code-chip">bd-dusk</code> <code class="bd-code-chip">bd-mist</code> …</td><td>A look by name. Ten of them, above.</td></tr>
+      <tr><td><code class="bd-code-chip">bd-plain</code> <code class="bd-code-chip">bd-whisper</code> <code class="bd-code-chip">bd-soft</code> <code class="bd-code-chip">bd-medium</code> <code class="bd-code-chip">bd-strong</code></td><td>The grain's weight, over any look.</td></tr>
+      <tr><td><code class="bd-code-chip">bd-above</code></td><td>Light from above: a soft pool of light at the top. Without it the ground is even, the look's own colour under the grain.</td></tr>
+      <tr><td><code class="bd-code-chip">bd-themed</code></td><td>Turns into the look's dark partner when the page is dark: <code class="bd-code-chip">data-theme="dark"</code>, or the system's dark scheme.</td></tr>
+      <tr><td><code class="bd-code-chip">bd-scroll</code></td><td>Scrolls with the content. By default the backdrop stays fixed to the window.</td></tr>
+      <tr><td><code class="bd-code-chip">bd-card</code></td><td>A card on the backdrop, with a hairline and a soft shadow in the look's colours.</td></tr>
+      <tr><td><code class="bd-code-chip">bd-on</code> <code class="bd-code-chip">bd-on-faint</code></td><td>Text set straight on the backdrop, readable on every look.</td></tr>
+      <tr><td><code class="bd-code-chip">bd-code</code> <code class="bd-code-chip">bd-code-chip</code></td><td>A block of code on black, and short code inside a card as a black chip. From <code class="bd-code-chip">code.css</code>.</td></tr>
+      <tr><td><code class="bd-code-chip">bd-code-keyword</code> <code class="bd-code-chip">bd-code-string</code> …</td><td>A word in the colour of its kind, one class for each kind above. <code class="bd-code-chip">bd-code-mark</code> marks a line.</td></tr>
+      <tr><td><code class="bd-code-chip">--bd-base</code> <code class="bd-code-chip">--bd-top</code> <code class="bd-code-chip">--bd-mid</code> <code class="bd-code-chip">--bd-foot</code></td><td>The ground's colour and the light's three stops, to make a look of your own.</td></tr>
     </table>
   </div>
 
   <footer>
-    <a href="https://www.npmjs.com/package/@petmakris/backdrop">npm</a>
     <a href="https://www.npmjs.com/package/@petmakris/backdrop">npm</a>
     <span>MIT</span>
     <span class="ver-line">v<span class="ver">0.1.0</span></span>
@@ -136,7 +171,7 @@
 </div>
 
 <script type="module">
-  import { LOOKS, STRENGTHS, VERSION } from "./dist/index.js";
+  import { LOOKS, STRENGTHS, VERSION, CODE_KINDS, CODE_PALETTE } from "./dist/index.js";
   const $ = (s) => document.querySelector(s);
   const state = { look: "mist", above: false, strength: null, themed: false };
   const COPY = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>`;
@@ -164,6 +199,12 @@
   $("#themes").insertAdjacentHTML("beforeend", `<button class="pill" data-themed="off">Off</button><button class="pill" data-themed="on">Show the dark partner</button>`);
   $("#tiles").innerHTML = Object.entries(LOOKS).map(([n, l]) =>
     `<button class="tile bd-${n} bd-scroll" data-look="${n}"><div><b>${n}</b><small>${l.about}</small></div><div class="bd-card"><code>bd-${n}</code></div></button>`).join("");
+
+  const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const css = (k) => k.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase());
+  $("#kinds").innerHTML = Object.entries(CODE_KINDS).map(([k, v]) =>
+    `<div class="kind bd-card" title="${esc(v.about)}"><code class="bd-code-chip"><span class="bd-code-${css(k)}">${esc(v.example)}</span></code>`
+    + `<span><i style="background:${CODE_PALETTE[k]}"></i>${css(k)}</span></div>`).join("");
 
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("button"); if (!b) return;

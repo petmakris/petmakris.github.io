@@ -18,3 +18,13 @@ export declare function light(look?: LookName, above?: boolean): string;
 export declare function background(look?: LookName, strength?: Strength, above?: boolean): string;
 export declare function nativeGround(look?: LookName, above?: boolean): { backgroundColor: string; experimental_backgroundImage?: string };
 export declare function cdn(version?: string, file?: string): string;
+
+export type CodeKind = "ink" | "keyword" | "control" | "type" | "string" | "function" | "property" | "number" | "constant" | "comment" | "regexp" | "escape" | "tag" | "label" | "invalid" | "list" | "regexpGroup" | "header";
+export declare const CODE_PALETTE: Record<CodeKind, string>;
+export declare const CODE_KINDS: Record<CodeKind, { dark: string; about: string; example: string }>;
+export declare const CODE_GROUND: string;
+export declare const CODE_THEME: { name: string; type: "dark"; fg: string; bg: string; colors: Record<string, string>;
+  tokenColors: { scope?: string | string[]; settings: { foreground?: string; fontStyle?: string } }[] };
+export declare function contrast(a: string, b: string): number;
+export declare function readable(colour: string, ground?: string, least?: number): string;
+export declare function highlight(text: string, lang?: string, options?: { lines?: (number | [number, number])[]; inline?: boolean }): Promise<string>;
