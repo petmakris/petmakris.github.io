@@ -15,7 +15,7 @@ const markdownHighlight = HighlightStyle.define([
     { tag: t.strikethrough, textDecoration: 'line-through' },
     { tag: t.link, color: 'var(--lm-accent)' },
     { tag: t.url, color: 'var(--lm-muted)', textDecoration: 'underline' },
-    { tag: t.monospace, color: 'var(--lm-mono)' },
+    { tag: t.monospace, class: 'cm-src-mono' },
     { tag: [t.quote, t.list], color: 'var(--lm-body)' },
     { tag: [t.contentSeparator, t.meta], color: 'var(--lm-muted)' },
 ]);
@@ -32,8 +32,14 @@ export function buildSourceDecorations(state, o = {}) {
             if (n.name === 'Blockquote') {
                 everyLine(n.from, n.to, `cm-src-bq cm-src-bq--${tone(doc.sliceString(n.from, Math.min(n.to, n.from + 160))) ?? 'plain'}`);
             }
-            else if (n.name === 'ATXHeading1' || n.name === 'ATXHeading2') {
-                out.push(Decoration.line({ class: 'cm-src-hline' }).range(doc.lineAt(n.from).from));
+            else if (/^(ATXHeading[1-6]|SetextHeading[12])$/.test(n.name)) {
+                everyLine(n.from, n.to, 'cm-src-h');
+                if (n.name === 'ATXHeading1' || n.name === 'ATXHeading2')
+                    out.push(Decoration.line({ class: 'cm-src-hline' }).range(doc.lineAt(n.from).from));
+            }
+            else if (n.name === 'FencedCode' || n.name === 'CodeBlock') {
+                everyLine(n.from, n.to, 'cm-src-code');
+                return false;
             }
             else if (n.name === 'Table') {
                 everyLine(n.from, n.to, 'cm-src-table');

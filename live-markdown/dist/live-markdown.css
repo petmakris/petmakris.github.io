@@ -1,3 +1,92 @@
+/* @petmakris/code-theme@0.1.0: code on a black ground in VS Code's Dark+ colours, each lifted until it reads at 7:1.
+   Generated from src/code.mjs by build.mjs. Use: <pre class="bd-code"> for a block of code, <code class="bd-code-chip"> for
+   short code inside a card, bd-code-<kind> on a word and bd-code-mark on a line. highlight() writes these classes. */
+
+:root {
+  --code-bg: #000000;
+  --code-ink: #d4d4d4;
+  --code-keyword: #569cd6;
+  --code-control: #c586c0;
+  --code-type: #4ec9b0;
+  --code-string: #ce9178;
+  --code-function: #dcdcaa;
+  --code-property: #9cdcfe;
+  --code-number: #b5cea8;
+  --code-constant: #4fc1ff;
+  --code-comment: #76a561;
+  --code-regexp: #e17979;
+  --code-escape: #d7ba7d;
+  --code-tag: #989898;
+  --code-label: #c8c8c8;
+  --code-invalid: #ff5f5f;
+  --code-list: #6796e6;
+  --code-regexp-group: #9092c1;
+  --code-header: #8888ff;
+  --code-font: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --code-edge: #2a2a2a;
+  --code-mark: #1a1a1a;
+  --code-mark-edge: #4daafc;
+}
+
+/* A block: black, its own hairline, scrolls sideways rather than wrapping. */
+.bd-code {
+  margin: 0;
+  padding: 12px 0;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  border: 1px solid var(--code-edge);
+  border-radius: 8px;
+  font: 13px/1.55 var(--code-font);
+  white-space: pre;
+  tab-size: 4;
+  overflow-x: auto;
+  color-scheme: dark;
+}
+.bd-code > code { display: block; min-width: max-content; font: inherit; color: inherit; background: none; padding: 0; border: 0; }
+/* A line as highlight() writes it: as wide as the widest line, so a marked line is marked to the edge. */
+.bd-code-line { display: inline-block; box-sizing: border-box; min-width: 100%; padding: 0 14px; }
+.bd-code > code:not(:has(.bd-code-line)) { padding: 0 14px; }
+.bd-code-line:empty::before { content: "\200b"; }
+.bd-code-mark { background: var(--code-mark); box-shadow: inset 3px 0 var(--code-mark-edge); }
+
+/* Short code inside a card: a black chip in the same colours. */
+.bd-code-chip {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font-family: var(--code-font);
+  font-size: .875em;
+  padding: .12em .4em;
+  border-radius: 4px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* One class for each kind of word. */
+.bd-code-ink { color: var(--code-ink); }
+.bd-code-keyword { color: var(--code-keyword); }
+.bd-code-control { color: var(--code-control); }
+.bd-code-type { color: var(--code-type); }
+.bd-code-string { color: var(--code-string); }
+.bd-code-function { color: var(--code-function); }
+.bd-code-property { color: var(--code-property); }
+.bd-code-number { color: var(--code-number); }
+.bd-code-constant { color: var(--code-constant); }
+.bd-code-comment { color: var(--code-comment); }
+.bd-code-regexp { color: var(--code-regexp); }
+.bd-code-escape { color: var(--code-escape); }
+.bd-code-tag { color: var(--code-tag); }
+.bd-code-label { color: var(--code-label); }
+.bd-code-invalid { color: var(--code-invalid); }
+.bd-code-list { color: var(--code-list); }
+.bd-code-regexp-group { color: var(--code-regexp-group); }
+.bd-code-header { color: var(--code-header); }
+.bd-code-italic { font-style: italic; }
+.bd-code-bold { font-weight: bold; }
+.bd-code-underline { text-decoration: underline; }
+.bd-code-strike { text-decoration: line-through; }
+
 /* @petmakris/live-markdown: the look of the live and the source view. Every colour and font is a variable,
    set on .lm: a page changes one with a rule on .lm. class="lm-dark" on an element around the editor sets the dark values. */
 :where(.lm, .lm-light) {
@@ -5,7 +94,6 @@
   --lm-line: #dfe3e8; --lm-wash: #f5f6f8; --lm-surface: #ffffff;
   --lm-accent: #2f5fe0; --lm-mono: #b02a6b;
   --lm-stop: #c62828; --lm-warn: #b25e00; --lm-ok: #1c7c3c; --lm-info: var(--lm-accent);
-  --lm-code-keyword: #9a2fb0; --lm-code-string: #1c7c3c; --lm-code-number: #a4500a; --lm-code-name: #2456c9; --lm-code-type: #0b6e7c;
 }
 :where(.lm-dark, .lm-dark .lm) {
   color-scheme: dark;
@@ -13,7 +101,6 @@
   --lm-line: #3a4049; --lm-wash: #262a31; --lm-surface: #1d2026;
   --lm-accent: #8fb0ff; --lm-mono: #f29ac4;
   --lm-stop: #ff8f87; --lm-warn: #f2b25c; --lm-ok: #7fd497;
-  --lm-code-keyword: #d9a2ea; --lm-code-string: #9bd8a8; --lm-code-number: #f0b47c; --lm-code-name: #9dbcff; --lm-code-type: #7fd0dc;
 }
 :where(.lm) {
   --lm-quote-font: "IBM Plex Sans", system-ui, sans-serif;
@@ -46,7 +133,9 @@
 .cm-lp-strong { font-weight: 650; color: var(--lm-text); }
 .cm-lp-em { font-style: italic; color: var(--lm-text); }
 .cm-lp-del { text-decoration: line-through; color: var(--lm-muted); }
-.cm-lp-code, .cm-lp-table code { font-family: var(--lm-font-mono); font-size: 0.86em; background: color-mix(in srgb, var(--lm-text) 7%, transparent); color: var(--lm-text); border-radius: 4px; padding: 1px 4px; }
+.cm-lp-code, .cm-lp-table code { font-family: var(--lm-font-mono); font-size: 0.86em; background: var(--code-bg); color: var(--code-ink); border-radius: 4px; padding: 1px 4px; }
+/* Code in a heading is plain monospace, not a chip. */
+.cm-lp-h .cm-lp-code { background: none; color: inherit; padding: 0; }
 .cm-lp-link { color: var(--lm-accent); font-weight: 500; text-decoration: underline transparent; text-underline-offset: 0.25em; transition: text-decoration-color 0.15s; }
 .cm-lp-link:hover { text-decoration-color: currentColor; }
 /* A title is a title first: its link shows as a fine dotted line. */
@@ -91,18 +180,19 @@
 @media (forced-colors: active) { .cm-lp-check { appearance: auto; } .cm-lp-check::before { display: none; } }
 .cm-lp-hrw { display: inline-block; width: 100%; vertical-align: middle; border-top: 1px solid var(--lm-line); }
 .cm-lp-img { max-width: 100%; border-radius: var(--lm-radius); vertical-align: top; }
-.cm-lp-tsrc, .cm-lp-pre { font-family: var(--lm-font-mono); font-size: 0.86em; background: var(--lm-wash); }
+.cm-lp-tsrc { font-family: var(--lm-font-mono); font-size: 0.86em; background: var(--lm-wash); }
+.cm-lp-pre, .cm-src-code { font-family: var(--lm-font-mono); font-size: 0.86em; background: var(--code-bg); color: var(--code-ink); }
 .lm--live .cm-lp-pre { padding: 0 14px; }
 .cm-lp-pre-first { border-radius: var(--lm-radius) var(--lm-radius) 0 0; }
 .cm-lp-pre-last { border-radius: 0 0 var(--lm-radius) var(--lm-radius); }
 .lm--live .cm-lp-pre-first:not(.cm-lp-pre-name) { padding-top: 8px; }
 .lm--live .cm-lp-pre-last:not(:has(.cm-lp-fence)) { padding-bottom: 8px; }
 .lm--live .cm-lp-pre-name { position: relative; font-size: 0.75em; color: transparent; line-height: 1.2; padding-top: 4px; }
-.lm--live .cm-lp-pre-on { color: var(--lm-muted); }
+.lm--live .cm-lp-pre-on { color: var(--code-label); }
 .lm--live .cm-lp-pre-name:not(.cm-lp-pre-on) * { color: transparent; }
 .lm--live .cm-lp-pre:has(.cm-lp-fence) { position: relative; min-height: 0.8em; }
 .lm--live .cm-lp-pre-last:has(.cm-lp-fence) { line-height: 1; }
-.cm-lp-fm { color: var(--lm-faint); }
+.cm-lp-fm { color: var(--code-comment); }
 .cm-lp-fence { position: absolute; white-space: pre; right: calc(100% + 6px); color: var(--lm-faint); opacity: 0; }
 .cm-lp-fence-on { opacity: 1; }
 .lm--live .cm-lp-hang { position: absolute; right: 100%; white-space: pre; font-weight: 400; color: var(--lm-faint); }
@@ -202,6 +292,8 @@ span.cm-lp-formula { display: inline-block; border-radius: 4px; }
 .lm--source .cm-focused .cm-activeLine { background: color-mix(in srgb, var(--lm-accent) 5%, transparent); }
 .lm--source .cm-focused .cm-activeLineGutter { background: color-mix(in srgb, var(--lm-accent) 12%, transparent); color: var(--lm-accent); }
 .lm .cm-foldPlaceholder { background: var(--lm-wash); border: 1px solid var(--lm-line); color: var(--lm-muted); border-radius: 4px; padding: 0 6px; }
+.cm-src-mono { background: var(--code-bg); color: var(--code-ink); border-radius: 4px; padding: 1px 4px; }
+.cm-src-h .cm-src-mono { background: none; color: inherit; padding: 0; }
 .cm-src-hline { background: var(--lm-wash); }
 .cm-src-bq { box-shadow: inset 3px 0 0 var(--lm-co); background: color-mix(in srgb, var(--lm-co) 6%, transparent); }
 .cm-src-table { background: color-mix(in srgb, var(--lm-mono) 3%, transparent); }
