@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Γρήγορες πράξεις</title>
+<link rel="icon" href="pics/rocket.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
+<link rel="stylesheet" href="backdrop.css">
+<style>
+  :root {
+    --ink: #1d2340;
+    --dim: #545b78;
+    --card: #ffffff;
+    --line: #dcdff0;
+    --blue: #2f5be0;
+    --green: #17924a;
+    --red: #d1323a;
+    --pink: #e84a8a;
+    --sun: #ffb72b;
+    --purple: #7a4ee0;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { font-family: Nunito, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); min-height: 100vh; overflow-x: hidden; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  img { user-select: none; -webkit-user-drag: none; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 22px 32px 40px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 52px; height: 52px; animation: float 3s ease-in-out infinite; }
+  h1 { font-size: 36px; font-weight: 900; margin: 0; letter-spacing: -0.01em; }
+  h1 span { color: var(--pink); }
+  .head-right { display: flex; align-items: center; gap: 12px; }
+  .conn { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--dim); margin-right: 8px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: #a3a8bd; }
+  .dot.on { background: var(--green); box-shadow: 0 0 0 4px rgba(23,146,74,.18); }
+  .nav { padding: 10px 18px; border-radius: 14px; border: 2px solid var(--line); background: #fff; font-size: 17px; font-weight: 800; }
+  .nav:hover { border-color: var(--blue); }
+  .card { background: var(--card); border-radius: 24px; box-shadow: 0 2px 0 rgba(29,35,64,.06), 0 10px 28px rgba(29,35,64,.08); }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* Home */
+  .home { display: grid; grid-template-columns: 1fr 340px; gap: 28px; align-items: start; }
+  .grade { margin-bottom: 24px; }
+  .grade h2 { font-size: 22px; font-weight: 900; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
+  .grade h2 i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+  .levels { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+  .level { position: relative; text-align: left; padding: 14px 16px; display: grid; grid-template-columns: 72px 1fr; column-gap: 14px; align-items: center; border: 3px solid transparent; transition: transform .15s; }
+  .level:hover { transform: translateY(-3px) rotate(-.4deg); border-color: var(--tint); }
+  .level .pic { position: relative; width: 72px; height: 72px; border-radius: 20px; background: var(--soft); display: grid; place-items: center; }
+  .level .pic img { width: 56px; height: 56px; }
+  .level .num { position: absolute; top: -8px; left: -8px; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 14px; background: var(--tint); color: #fff; font-weight: 900; font-size: 16px; display: grid; place-items: center; border: 3px solid #fff; }
+  .level .name { font-size: 18px; font-weight: 800; line-height: 1.2; }
+  .level .goal { font-size: 15px; font-weight: 700; color: var(--dim); margin-top: 3px; }
+  .stars { font-size: 19px; letter-spacing: 1px; color: #d4d7e3; margin-top: 2px; }
+  .stars .on { color: var(--sun); }
+  .level.next { border-color: var(--tint); }
+  .level.next .pic img { animation: hop 1.2s ease-in-out infinite; }
+  .level.next::after { content: "Επόμενο!"; position: absolute; top: -12px; right: 14px; background: var(--tint); color: #fff; font-size: 13px; font-weight: 900; padding: 3px 10px; border-radius: 10px; }
+  .phone { padding: 22px; position: sticky; top: 20px; }
+  .phone h2 { font-size: 21px; font-weight: 900; margin: 0 0 6px; }
+  .phone p { margin: 0 0 14px; color: var(--dim); font-size: 16px; font-weight: 600; line-height: 1.4; }
+  .phone img.qr { width: 100%; aspect-ratio: 1; image-rendering: pixelated; display: block; background: #fff; border-radius: 12px; }
+  .phone .addr { font-family: ui-monospace, "JetBrains Mono", monospace; font-size: 14px; color: var(--dim); margin-top: 10px; word-break: break-all; }
+  .toggle { display: flex; gap: 6px; margin-bottom: 14px; }
+  .toggle button { flex: 1; padding: 8px 10px; border-radius: 12px; border: 2px solid var(--line); background: #f4f5fb; font-size: 15px; font-weight: 800; }
+  .toggle button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  /* Intro and result */
+  .center { max-width: 760px; margin: 20px auto 0; padding: 34px 44px 40px; text-align: center; position: relative; }
+  .center .hero { width: 170px; height: 170px; margin: 0 auto 4px; display: block; animation: hop 1.4s ease-in-out infinite; }
+  .center .kicker { font-size: 19px; font-weight: 800; color: var(--dim); margin-bottom: 4px; }
+  .center h2 { font-size: 42px; font-weight: 900; margin: 0 0 12px; line-height: 1.15; }
+  .center .rule { font-size: 24px; font-weight: 700; margin-bottom: 28px; }
+  .center .rule b { color: var(--pink); }
+  .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn { padding: 16px 32px; font-size: 23px; font-weight: 900; border-radius: 18px; border: 3px solid var(--blue); background: #fff; color: var(--blue); box-shadow: 0 4px 0 #c9d3f5; transition: transform .1s; }
+  .btn:active { transform: translateY(3px); box-shadow: none; }
+  .btn.primary { background: var(--blue); color: #fff; box-shadow: 0 4px 0 #1d3c9e; }
+  .hint { margin-top: 18px; color: var(--dim); font-size: 17px; font-weight: 700; }
+  .result-pics { display: flex; justify-content: center; align-items: flex-end; gap: 6px; }
+  .result-pics img.hero { margin: 0; }
+  .result-pics img.trophy { width: 110px; height: 110px; animation: pop .6s .3s both; }
+  .big-stars { display: flex; justify-content: center; gap: 12px; margin: 6px 0 12px; }
+  .big-stars span { font-size: 70px; line-height: 1; color: #d4d7e3; }
+  .big-stars span.on { color: var(--sun); animation: pop .5s both; text-shadow: 0 4px 0 #e39a00; }
+  .big-stars span:nth-child(2) { animation-delay: .25s; }
+  .big-stars span:nth-child(3) { animation-delay: .5s; }
+  .review { margin: 18px auto 26px; max-width: 540px; text-align: left; background: #fff4f6; border-radius: 18px; padding: 14px 20px; }
+  .review h3 { font-size: 18px; margin: 0 0 8px; color: var(--red); font-weight: 900; }
+  .review ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+  .review li { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .review li s { color: var(--red); margin-left: 8px; font-size: 18px; font-weight: 700; }
+
+  /* Play */
+  .play { padding: 26px 36px 30px; position: relative; overflow: hidden; }
+  .top { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; margin-bottom: 8px; }
+  .top .who { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; color: var(--dim); }
+  .top .who img { width: 40px; height: 40px; }
+  .streak { justify-self: center; display: flex; align-items: center; gap: 6px; background: #fff1e0; color: #b4480b; font-weight: 900; font-size: 20px; padding: 4px 16px 4px 8px; border-radius: 20px; visibility: hidden; }
+  .streak img { width: 32px; height: 32px; }
+  .streak.on { visibility: visible; animation: pop .35s; }
+  .secs { font-variant-numeric: tabular-nums; font-weight: 900; font-size: 30px; background: #eef1fc; color: var(--blue); padding: 2px 16px; border-radius: 16px; min-width: 84px; text-align: center; }
+  .secs.low { color: #fff; background: var(--red); animation: pulse 1s infinite; }
+  .bar { height: 22px; border-radius: 11px; background: #e9ebf5; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 100%; border-radius: 11px; transform-origin: left; background: linear-gradient(90deg, #ff8a3d, #ffc83d 30%, #49c46b 70%, #2fb5c9); background-size: 100vw 100%; }
+  .problem-wrap { position: relative; }
+  .problem { text-align: center; font-size: clamp(80px, 12vw, 176px); font-weight: 900; font-variant-numeric: tabular-nums; margin: 56px 0 30px; line-height: 1; white-space: nowrap; }
+  .problem .op { color: var(--pink); }
+  .problem .ans { display: inline-block; min-width: 2.3ch; padding: .06em .18em; border-radius: .18em; border: .045em dashed #b9c3ef; background: #f3f6ff; color: var(--blue); text-align: center; }
+  .problem.right .ans { color: #fff; background: var(--green); border-color: var(--green); animation: pop .35s; }
+  .problem.wrong .ans { color: #fff; background: var(--red); border-color: var(--red); }
+  .problem.wrong { animation: shake .35s; }
+  .cheer { position: absolute; left: 50%; top: -38px; transform: translateX(-50%); font-size: 40px; font-weight: 900; color: var(--green); white-space: nowrap; opacity: 0; pointer-events: none; }
+  .cheer.show { animation: cheer 1s ease-out; }
+  .fix { text-align: center; font-size: 34px; min-height: 46px; color: var(--red); font-weight: 900; }
+  .track { position: relative; height: 120px; margin: 18px 6px 4px; }
+  .road { position: absolute; left: 0; right: 0; bottom: 18px; height: 30px; border-radius: 15px; background: #e9ebf5; }
+  .road i { position: absolute; top: 13px; left: 20px; right: 70px; border-top: 4px dashed #fff; }
+  .road b { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 15px; background: linear-gradient(90deg, #b9ecc9, #7fd89d); transition: width .5s; }
+  .flag { position: absolute; right: 0; bottom: 30px; width: 76px; height: 76px; }
+  .runner { position: absolute; bottom: 30px; left: 0; width: 84px; height: 84px; transition: left .5s cubic-bezier(.3,1.5,.6,1); }
+  .runner img { width: 100%; height: 100%; }
+  .runner.jump img { animation: jump .5s; }
+  .runner.sad img { animation: wobble .5s; }
+  .stop { margin-top: 18px; text-align: center; }
+  .stop button { background: none; border: none; color: var(--dim); font-size: 17px; font-weight: 700; text-decoration: underline; }
+
+  /* Progress */
+  .prog { padding: 26px 30px 30px; }
+  .prog h2 { margin: 0 0 4px; font-size: 28px; font-weight: 900; }
+  .prog .sub { margin: 0 0 18px; color: var(--dim); font-size: 16px; font-weight: 600; }
+  .levels-toggle { flex-wrap: wrap; }
+  .levels-toggle button { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; padding: 6px 12px 6px 8px; }
+  .levels-toggle button img { width: 26px; height: 26px; }
+  .chart { position: relative; margin: 8px 0 18px; }
+  .chart svg { display: block; width: 100%; height: 300px; overflow: visible; }
+  .chart .grid line { stroke: #e6e8f2; }
+  .chart .axis text { fill: var(--dim); font-size: 13px; font-family: Nunito, system-ui, sans-serif; font-weight: 700; }
+  .chart .line { fill: none; stroke: var(--blue); stroke-width: 2; }
+  .chart .pt { stroke: #fff; stroke-width: 2; }
+  .chart .pt.fail { fill: #fff; stroke: var(--blue); stroke-width: 2; }
+  .chart .hit { fill: transparent; }
+  .legend { display: flex; gap: 18px; color: var(--dim); font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; border: 2px solid var(--blue); }
+  .legend i.full { background: var(--blue); }
+  .tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 14px; font-weight: 600; box-shadow: 0 6px 18px rgba(29,35,64,.14); white-space: nowrap; display: none; }
+  .tip b { font-size: 16px; font-weight: 900; }
+  table.rounds { width: 100%; border-collapse: collapse; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  table.rounds th { text-align: right; font-weight: 800; color: var(--dim); padding: 8px 10px; border-bottom: 2px solid var(--line); }
+  table.rounds td { text-align: right; padding: 7px 10px; border-bottom: 1px solid #eef0f6; }
+  table.rounds th:first-child, table.rounds td:first-child { text-align: left; }
+  table.rounds td.fail { color: var(--red); }
+  .empty { color: var(--dim); font-size: 18px; font-weight: 700; padding: 30px 0; }
+
+  #confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 50; }
+
+  @keyframes float { 0%,100% { transform: translateY(0) rotate(-6deg) } 50% { transform: translateY(-6px) rotate(6deg) } }
+  @keyframes hop { 0%,100% { transform: translateY(0) } 40% { transform: translateY(-14px) scale(1.04, .97) } 60% { transform: translateY(0) scale(1.05, .94) } }
+  @keyframes jump { 0% { transform: translateY(0) } 35% { transform: translateY(-46px) rotate(-12deg) } 70% { transform: translateY(0) rotate(4deg) } 85% { transform: scale(1.12, .88) } 100% { transform: none } }
+  @keyframes wobble { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-14deg) } 75% { transform: rotate(14deg) } }
+  @keyframes shake { 0%,100% { transform: translateX(0) } 25% { transform: translateX(-16px) } 75% { transform: translateX(16px) } }
+  @keyframes pop { 0% { transform: scale(.3); opacity: 0 } 60% { transform: scale(1.2); opacity: 1 } 100% { transform: scale(1) } }
+  @keyframes pulse { 50% { transform: scale(1.08) } }
+  @keyframes cheer { 0% { opacity: 0; transform: translate(-50%, 20px) scale(.6) } 25% { opacity: 1; transform: translate(-50%, 0) scale(1.1) } 75% { opacity: 1; transform: translate(-50%, -10px) scale(1) } 100% { opacity: 0; transform: translate(-50%, -30px) } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  /* Alone: no phone, so the page has its own keypad and keeps the rounds in this browser */
+  .solo .conn, .solo .phone, .solo .hint { display: none; }
+  .solo .home { grid-template-columns: 1fr; }
+  .solo .problem { margin: 26px 0 14px; font-size: clamp(64px, 9vw, 128px); }
+  .solo .fix { min-height: 40px; font-size: 28px; }
+  .solo .track { height: 100px; margin-top: 10px; }
+  .keypad { display: none; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 420px; margin: 6px auto 0; }
+  .solo .keypad { display: grid; }
+  .keypad button { padding: 14px 0; font-size: 30px; font-weight: 900; border-radius: 16px; border: 2px solid var(--line); background: #fff; box-shadow: 0 3px 0 #dcdff0; touch-action: manipulation; }
+  .keypad button:active { transform: translateY(2px); box-shadow: none; }
+  .keypad .ok { background: var(--green); border-color: var(--green); color: #fff; box-shadow: 0 3px 0 #0e6a34; }
+  @media (max-width: 860px) { .home { grid-template-columns: 1fr; } .phone { position: static; } }
+</style>
+</head>
+<body class="bd bd-mist bd-soft">
+<canvas id="confetti"></canvas>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="pics/rocket.webp" alt=""><h1>Γρήγορες <span>πράξεις</span></h1></div>
+    <div class="head-right">
+      <div class="conn"><span class="dot" id="dot"></span><span id="connText">Το κινητό δεν έχει συνδεθεί</span></div>
+      <button class="nav" data-act="home">Επίπεδα</button>
+      <button class="nav" data-act="progress">Πρόοδος</button>
+    </div>
+  </header>
+
+  <section class="view active" id="home">
+    <div class="home">
+      <div id="grades"></div>
+      <aside class="card phone">
+        <h2>Το κινητό</h2>
+        <p>Σκάναρε τον κωδικό με την κάμερα του κινητού. Ανοίγει το πληκτρολόγιο για τις απαντήσεις.</p>
+        <div class="toggle" id="netToggle"></div>
+        <img class="qr" id="qr" alt="Κωδικός QR για το πληκτρολόγιο">
+        <div class="addr" id="addr"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="view" id="intro">
+    <div class="card center">
+      <img class="hero" id="introPic" alt="">
+      <div class="kicker" id="introKicker"></div>
+      <h2 id="introName"></h2>
+      <div class="rule" id="introRule"></div>
+      <div class="actions">
+        <button class="btn" data-act="home">Επίπεδα</button>
+        <button class="btn primary" data-act="start">Ξεκίνα</button>
+      </div>
+      <div class="hint">Ή πάτα «Ξεκίνα» στο κινητό.</div>
+    </div>
+  </section>
+
+  <section class="view" id="play">
+    <div class="card play">
+      <div class="top">
+        <span class="who"><img id="playPic" alt=""><span id="playLevel"></span></span>
+        <span class="streak" id="streak"><img src="pics/fire.webp" alt=""><span id="streakText"></span></span>
+        <span class="secs" id="secs"></span>
+      </div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="problem-wrap">
+        <div class="problem" id="problem"></div>
+        <div class="cheer" id="cheer"></div>
+      </div>
+      <div class="fix" id="fix"></div>
+      <div class="keypad" id="keypad"><button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key="back">⌫</button><button data-key="0">0</button><button data-key="ok" class="ok">✓</button></div>
+      <div class="track">
+        <div class="road"><b id="roadDone"></b><i></i></div>
+        <img class="flag" src="pics/flag-in-hole.webp" alt="">
+        <div class="runner" id="runner"><img id="runnerPic" alt=""></div>
+      </div>
+      <div class="stop"><button data-act="quit">Σταμάτα</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="progress">
+    <div class="card prog">
+      <h2>Πρόοδος</h2>
+      <p class="sub">Δευτερόλεπτα ανά σωστή πράξη, σε κάθε γύρο. Όσο πιο χαμηλά, τόσο πιο γρήγορα.</p>
+      <div class="toggle levels-toggle" id="progLevels"></div>
+      <div id="progBody"></div>
+    </div>
+  </section>
+
+  <section class="view" id="result">
+    <div class="card center">
+      <div class="result-pics" id="resPics"></div>
+      <div class="kicker" id="resKicker"></div>
+      <h2 id="resTitle"></h2>
+      <div class="big-stars" id="resStars"></div>
+      <div class="rule" id="resRule"></div>
+      <div class="review" id="review"></div>
+      <div class="actions" id="resActions"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+// ---------- Problems ----------
+const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = (...xs) => xs[Math.floor(Math.random() * xs.length)];
+const digits = n => String(n).split('').reverse().map(Number);
+function carries(a, b) { const x = digits(a), y = digits(b); let c = 0, any = false; for (let i = 0; i < Math.max(x.length, y.length); i++) { const s = (x[i] || 0) + (y[i] || 0) + c; c = s >= 10 ? 1 : 0; if (c) any = true; } return any; }
+function borrows(a, b) { const x = digits(a), y = digits(b); let c = 0, any = false; for (let i = 0; i < x.length; i++) { const d = (x[i] || 0) - (y[i] || 0) - c; c = d < 0 ? 1 : 0; if (c) any = true; } return any; }
+// make(gen, test): draw until test passes
+function make(gen, test) { for (let i = 0; i < 500; i++) { const p = gen(); if (test(p)) return p; } return gen(); }
+const add = (a, b) => ({ a, op: '+', b, ans: a + b });
+const sub = (a, b) => ({ a, op: '−', b, ans: a - b });
+
+const GRADES = [
+  { name: 'Β΄ Δημοτικού', levels: [
+    { name: 'Προσθέσεις ως το 10', goal: 10, time: 60, gen: () => make(() => add(r(1, 9), r(1, 9)), p => p.ans <= 10) },
+    { name: 'Αφαιρέσεις ως το 10', goal: 10, time: 60, gen: () => make(() => sub(r(2, 10), r(1, 9)), p => p.ans >= 0) },
+    { name: 'Ως το 20 χωρίς κρατούμενο', goal: 10, time: 75, gen: () => pick(
+        () => make(() => add(r(10, 18), r(1, 9)), p => !carries(p.a, p.b)),
+        () => make(() => sub(r(11, 19), r(1, 9)), p => !borrows(p.a, p.b)))() },
+    { name: 'Ως το 20 με κρατούμενο', goal: 10, time: 90, gen: () => pick(
+        () => make(() => add(r(2, 9), r(2, 9)), p => p.ans > 10),
+        () => make(() => sub(r(11, 18), r(2, 9)), p => borrows(p.a, p.b)))() },
+    { name: 'Δεκάδες ως το 100', goal: 10, time: 75, gen: () => pick(
+        () => make(() => add(10 * r(1, 9), 10 * r(1, 9)), p => p.ans <= 100),
+        () => make(() => sub(10 * r(2, 10), 10 * r(1, 9)), p => p.ans > 0))() },
+    { name: 'Διψήφιος και μονοψήφιος', goal: 10, time: 100, gen: () => pick(
+        () => make(() => add(r(11, 95), r(2, 9)), p => p.a % 10 && p.ans <= 100),
+        () => make(() => sub(r(11, 99), r(2, 9)), p => p.ans > 0))() },
+    { name: 'Διψήφιοι χωρίς κρατούμενο', goal: 10, time: 120, gen: () => pick(
+        () => make(() => add(r(11, 88), r(11, 88)), p => p.ans < 100 && !carries(p.a, p.b)),
+        () => make(() => sub(r(21, 99), r(11, 88)), p => p.ans > 0 && !borrows(p.a, p.b)))() },
+    { name: 'Διψήφιοι με κρατούμενο', goal: 10, time: 150, gen: () => pick(
+        () => make(() => add(r(12, 89), r(12, 89)), p => p.ans <= 100 && carries(p.a, p.b)),
+        () => make(() => sub(r(21, 99), r(12, 89)), p => p.ans > 0 && borrows(p.a, p.b)))() },
+  ]},
+  { name: 'Γ΄ Δημοτικού', levels: [
+    { name: 'Εκατοντάδες ως το 1000', goal: 10, time: 90, gen: () => pick(
+        () => make(() => add(100 * r(1, 8), 100 * r(1, 8)), p => p.ans <= 1000),
+        () => make(() => add(100 * r(1, 9) + 10 * r(1, 8), 10 * r(1, 8)), p => p.ans < 1000 && !carries(p.a, p.b)),
+        () => make(() => sub(100 * r(2, 10), 100 * r(1, 9)), p => p.ans > 0),
+        () => make(() => sub(100 * r(1, 9) + 10 * r(2, 9), 10 * r(1, 8)), p => !borrows(p.a, p.b)))() },
+    { name: 'Τριψήφιοι χωρίς κρατούμενο', goal: 8, time: 150, gen: () => pick(
+        () => make(() => add(r(101, 888), r(101, 888)), p => p.ans < 1000 && !carries(p.a, p.b)),
+        () => make(() => sub(r(201, 999), r(101, 888)), p => p.ans > 0 && !borrows(p.a, p.b)))() },
+    { name: 'Τριψήφιοι με κρατούμενο', goal: 8, time: 180, gen: () => pick(
+        () => make(() => add(r(102, 899), r(102, 899)), p => p.ans <= 1000 && carries(p.a, p.b)),
+        () => make(() => sub(r(201, 999), r(102, 899)), p => p.ans > 0 && borrows(p.a, p.b)))() },
+  ]},
+  { name: 'Δ΄ Δημοτικού', levels: [
+    { name: 'Ως το 10.000', goal: 6, time: 180, gen: () => pick(
+        () => make(() => add(r(1001, 8999), r(101, 8999)), p => p.ans <= 10000),
+        () => make(() => sub(r(2001, 9999), r(101, 8999)), p => p.ans > 0))() },
+  ]},
+];
+const LEVELS = GRADES.flatMap((g, gi) => g.levels.map(l => ({ ...l, grade: g.name })));
+LEVELS.forEach((l, i) => l.n = i + 1);
+// Each level has an animal friend: the picture in pics/, its name, and the name as an object ("help ... reach the flag").
+const FRIENDS = [
+  ['snail', 'Σαλιγκαράκι', 'το Σαλιγκαράκι'], ['turtle', 'Χελωνίτσα', 'τη Χελωνίτσα'], ['baby-chick', 'Κοτοπουλάκι', 'το Κοτοπουλάκι'],
+  ['frog', 'Βατραχάκι', 'το Βατραχάκι'], ['penguin', 'Πιγκουίνος', 'τον Πιγκουίνο'], ['rabbit', 'Κουνελάκι', 'το Κουνελάκι'],
+  ['fox', 'Αλεπουδίτσα', 'την Αλεπουδίτσα'], ['monkey', 'Μαϊμουδίτσα', 'τη Μαϊμουδίτσα'], ['owl', 'Κουκουβάγια', 'την Κουκουβάγια'],
+  ['lion', 'Λιοντάρι', 'το Λιοντάρι'], ['unicorn', 'Μονόκερος', 'τον Μονόκερο'], ['dragon', 'Δράκος', 'τον Δράκο'],
+];
+const TINTS = [['#e84a8a', '#ffe3ef'], ['#2f5be0', '#e3eaff'], ['#17924a', '#dcf5e5'], ['#7a4ee0', '#ece4ff'], ['#e2730d', '#ffecd9'], ['#0f8fa3', '#d9f3f6']];
+LEVELS.forEach((l, i) => { const f = FRIENDS[i]; l.pic = `pics/${f[0]}.webp`; l.friend = f[1]; l.friendAcc = f[2]; [l.tint, l.soft] = TINTS[i % TINTS.length]; });
+const GRADE_TINTS = ['#e84a8a', '#2f5be0', '#7a4ee0'];
+const CHEERS = ['Μπράβο!', 'Τέλεια!', 'Σούπερ!', 'Φοβερό!', 'Ωραία!', 'Ναι!', 'Καταπληκτικό!', 'Πολύ καλά!'];
+
+const fmt = n => n >= 10000 ? n.toLocaleString('el-GR') : String(n);
+const starsFor = left => left >= 0.4 ? 3 : left >= 0.2 ? 2 : 1;
+const starHTML = (n, of = 3) => Array.from({ length: of }, (_, i) => `<span class="${i < n ? 'on' : ''}">★</span>`).join('');
+
+// ---------- Record of rounds: on the server's computer, or in this browser when the page runs alone ----------
+// The page runs alone when no game server answers, as on the public website.
+let SOLO = false;
+const LOCAL = 'math:rounds';
+let rounds = [];
+const store = {};  // best stars per level
+async function loadRounds() {
+  rounds = SOLO ? JSON.parse(localStorage.getItem(LOCAL) || '[]') : await fetch('/results').then(r => r.json()).catch(() => []);
+  for (const k in store) delete store[k];
+  for (const x of rounds) if (x.stars > (store[x.level] || 0)) store[x.level] = x.stars;
+}
+
+// ---------- Confetti ----------
+const cv = document.getElementById('confetti'), cx = cv.getContext('2d');
+const COLORS = ['#e84a8a', '#ffb72b', '#2f5be0', '#17924a', '#7a4ee0', '#2fb5c9', '#ff8a3d'];
+let bits = [], raf = 0;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confetti(x, y, n = 60, spread = 1) {
+  if (still) return;
+  cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio;
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI / 2 + (Math.random() - .5) * Math.PI * spread, v = 6 + Math.random() * 10;
+    bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6.28, vr: (Math.random() - .5) * .4,
+      w: 8 + Math.random() * 8, h: 5 + Math.random() * 6, c: COLORS[i % COLORS.length], life: 0 });
+  }
+  if (!raf) raf = requestAnimationFrame(fly);
+}
+function rain() { for (let i = 0; i < 6; i++) setTimeout(() => confetti(innerWidth * (0.1 + 0.16 * i), innerHeight * 0.35, 50, 1.4), i * 120); }
+function fly() {
+  const d = devicePixelRatio;
+  cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, innerWidth, innerHeight);
+  bits = bits.filter(b => b.life < 160 && b.y < innerHeight + 40);
+  for (const b of bits) {
+    b.life++; b.vy += 0.32; b.vx *= 0.99; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+    cx.save(); cx.translate(b.x, b.y); cx.rotate(b.r); cx.fillStyle = b.c; cx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h * Math.abs(Math.cos(b.r * 2))); cx.restore();
+  }
+  raf = bits.length ? requestAnimationFrame(fly) : 0;
+  if (!raf) cx.clearRect(0, 0, innerWidth, innerHeight);
+}
+
+// ---------- State ----------
+const S = { view: 'home', level: null, problem: null, entry: '', correct: 0, streak: 0, wrong: [], answers: [], t0: 0, timer: null, locked: false, flash: '', cheer: '', result: null };
+const $ = id => document.getElementById(id);
+
+function show(view) {
+  S.view = view;
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === view));
+  if (view === 'home') renderHome();
+  if (view === 'progress') renderProgress();
+  push();
+}
+
+function renderHome() {
+  const nextN = (LEVELS.find(l => !store[l.n]) || {}).n;
+  $('grades').innerHTML = GRADES.map((g, gi) => `
+    <div class="grade"><h2><i style="background:${GRADE_TINTS[gi]}"></i>${g.name}</h2><div class="levels">${
+      g.levels.map(l => {
+        const L = LEVELS.find(x => x.name === l.name), st = store[L.n] || 0;
+        return `<button class="card level ${L.n === nextN ? 'next' : ''}" data-level="${L.n}" style="--tint:${L.tint};--soft:${L.soft}">
+          <span class="pic"><img src="${L.pic}" alt=""><span class="num">${L.n}</span></span>
+          <span><span class="name">${L.name}</span>
+          <div class="goal">${L.goal} σωστές σε ${L.time} δευτ.</div>
+          <div class="stars">${starHTML(st)}</div></span></button>`;
+      }).join('')}</div></div>`).join('');
+}
+
+function openLevel(n) {
+  S.level = LEVELS[n - 1];
+  $('introPic').src = S.level.pic;
+  $('introKicker').textContent = `${S.level.grade} · Επίπεδο ${S.level.n} · ${S.level.name}`;
+  $('introName').textContent = `Βοήθησε ${S.level.friendAcc} να φτάσει στη σημαία!`;
+  $('introRule').innerHTML = `Κάνε <b>${S.level.goal} σωστές πράξεις</b> σε <b>${S.level.time} δευτερόλεπτα</b>.`;
+  show('intro');
+}
+
+function start() {
+  S.correct = 0; S.streak = 0; S.wrong = []; S.answers = []; S.entry = ''; S.flash = ''; S.cheer = ''; S.locked = false; S.problem = null;
+  $('playLevel').textContent = `Επίπεδο ${S.level.n} · ${S.level.name}`;
+  $('playPic').src = $('runnerPic').src = S.level.pic;
+  $('streak').classList.remove('on');
+  moveRunner();
+  S.t0 = performance.now();
+  show('play');
+  next();
+  cancelAnimationFrame(S.timer);
+  const tick = () => {
+    const left = Math.max(0, S.level.time - (performance.now() - S.t0) / 1000), f = left / S.level.time;
+    $('secs').textContent = Math.ceil(left);
+    $('secs').classList.toggle('low', f < 0.2);
+    $('bar').style.transform = `scaleX(${f})`;
+    if (left <= 0) return finish(false);
+    S.timer = requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+function moveRunner() {
+  const f = S.level ? S.correct / S.level.goal : 0, track = $('runner').parentElement.clientWidth || 1000;
+  $('runner').style.left = `calc(${f} * (100% - 150px))`;
+  $('roadDone').style.width = `calc(${f} * (100% - 70px) + ${f ? 40 : 0}px)`;
+}
+function bump(cls) { const r = $('runner'); r.classList.remove('jump', 'sad'); void r.offsetWidth; r.classList.add(cls); }
+
+function next() {
+  let p;
+  do { p = S.level.gen(); } while (S.problem && p.a === S.problem.a && p.b === S.problem.b && p.op === S.problem.op);
+  S.problem = p; S.entry = ''; S.flash = ''; S.cheer = ''; S.locked = false; S.shownAt = performance.now();
+  $('fix').textContent = '';
+  drawProblem();
+  push();
+}
+
+function drawProblem() {
+  const p = S.problem, el = $('problem');
+  el.className = 'problem' + (S.flash ? ' ' + S.flash : '');
+  el.innerHTML = `${fmt(p.a)} <span class="op">${p.op}</span> ${fmt(p.b)} <span class="op">=</span> <span class="ans">${S.entry || '&nbsp;'}</span>`;
+}
+
+function answer() {
+  if (S.locked || !S.entry) return;
+  const p = S.problem, given = Number(S.entry);
+  S.locked = true;
+  S.answers.push({ q: `${p.a} ${p.op === '+' ? '+' : '-'} ${p.b}`, ans: p.ans, given, ms: Math.round(performance.now() - S.shownAt) });
+  if (given === p.ans) {
+    S.correct++; S.streak++; S.flash = 'right';
+    S.cheer = S.streak >= 5 && S.streak % 5 === 0 ? `${S.streak} στη σειρά!` : CHEERS[Math.floor(Math.random() * CHEERS.length)];
+    const c = $('cheer'); c.textContent = S.cheer; c.classList.remove('show'); void c.offsetWidth; c.classList.add('show');
+    if (S.streak >= 3) { $('streakText').textContent = `${S.streak} στη σειρά`; $('streak').classList.remove('on'); void $('streak').offsetWidth; $('streak').classList.add('on'); }
+    moveRunner(); bump('jump');
+    const b = document.querySelector('#problem .ans');
+    drawProblem(); push();
+    const box = document.querySelector('#problem .ans').getBoundingClientRect();
+    confetti(box.left + box.width / 2, box.top + box.height / 2, 45, 0.9);
+    if (S.correct >= S.level.goal) return setTimeout(() => finish(true), 600);
+    setTimeout(next, 650);
+  } else {
+    S.wrong.push({ ...p, given });
+    S.streak = 0; S.flash = 'wrong';
+    $('streak').classList.remove('on');
+    $('fix').textContent = `Ωχ! ${fmt(p.a)} ${p.op} ${fmt(p.b)} = ${fmt(p.ans)}`;
+    bump('sad');
+    drawProblem(); push();
+    setTimeout(next, 1800);
+  }
+}
+
+function finish(passed) {
+  cancelAnimationFrame(S.timer);
+  if (S.view !== 'play') return;
+  const L = S.level, left = Math.max(0, 1 - (performance.now() - S.t0) / 1000 / L.time);
+  const stars = passed ? starsFor(left) : 0;
+  if (stars > (store[L.n] || 0)) store[L.n] = stars;
+  const used = Math.min(L.time, (performance.now() - S.t0) / 1000);
+  const row = { level: L.n, name: L.name, goal: L.goal, limit: L.time, passed, stars, correct: S.correct, wrong: S.wrong.length,
+    seconds: Math.round(used * 10) / 10, answers: S.answers };
+  if (SOLO) { rounds.push({ ...row, at: new Date().toISOString() }); localStorage.setItem(LOCAL, JSON.stringify(rounds)); }
+  else fetch('/result', { method: 'POST', body: JSON.stringify(row) }).then(loadRounds).catch(() => {});
+  const nextL = LEVELS[L.n];
+  $('resPics').innerHTML = `<img class="hero" src="${L.pic}" alt="">` + (passed ? '<img class="trophy" src="pics/trophy.webp" alt="">' : '');
+  $('resKicker').textContent = `Επίπεδο ${L.n} · ${L.name}`;
+  $('resTitle').textContent = passed ? `${L.friend}: Τα καταφέραμε!` : 'Τελείωσε ο χρόνος!';
+  $('resStars').innerHTML = starHTML(stars);
+  $('resStars').style.display = passed ? '' : 'none';
+  $('resRule').textContent = passed
+    ? `${L.goal} σωστές με ${Math.round(left * L.time)} δευτερόλεπτα να περισσεύουν.`
+    : `${S.correct} από ${L.goal} σωστές. Πάμε ξανά;`;
+  $('review').innerHTML = S.wrong.length ? `<h3>Αυτές θέλουν ξανά ματιά</h3><ul>${
+    S.wrong.map(w => `<li>${fmt(w.a)} ${w.op} ${fmt(w.b)} = ${fmt(w.ans)}<s>${fmt(w.given)}</s></li>`).join('')}</ul>` : '';
+  $('review').style.display = S.wrong.length ? '' : 'none';
+  $('resActions').innerHTML = `<button class="btn" data-act="home">Επίπεδα</button>
+    <button class="btn ${passed && nextL ? '' : 'primary'}" data-act="again">Ξανά</button>
+    ${passed && nextL ? `<button class="btn primary" data-act="next">Επόμενο επίπεδο</button>` : ''}`;
+  S.result = { passed, stars, hasNext: !!(passed && nextL) };
+  show('result');
+  if (passed) rain();
+}
+
+function quit() { cancelAnimationFrame(S.timer); show('home'); }
+
+// ---------- Input ----------
+function key(k) {
+  if (S.view === 'play') {
+    if (S.locked) return;
+    if (/^[0-9]$/.test(k)) { if (S.entry.length < 5) S.entry = (S.entry === '0' ? '' : S.entry) + k; }
+    else if (k === 'back') S.entry = S.entry.slice(0, -1);
+    else if (k === 'ok') return answer();
+    drawProblem(); push();
+  } else if (k === 'start' && S.view === 'intro') start();
+  else if (k === 'again' && S.view === 'result') start();
+  else if (k === 'next' && S.view === 'result' && S.result.hasNext) openLevel(S.level.n + 1);
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.key) return key(b.dataset.key);
+  if (b.dataset.level) return openLevel(Number(b.dataset.level));
+  const a = b.dataset.act;
+  if (a === 'home') { cancelAnimationFrame(S.timer); show('home'); }
+  else if (a === 'start' || a === 'again') start();
+  else if (a === 'next') openLevel(S.level.n + 1);
+  else if (a === 'quit') quit();
+  else if (a === 'progress') { cancelAnimationFrame(S.timer); show('progress'); }
+});
+document.addEventListener('keydown', e => {
+  if (S.view !== 'play') return;
+  if (/^[0-9]$/.test(e.key)) key(e.key);
+  else if (e.key === 'Backspace') key('back');
+  else if (e.key === 'Enter') key('ok');
+  else return;
+  e.preventDefault();
+});
+
+// ---------- Link to the phone ----------
+function push() {
+  const L = S.level;
+  const msg = { type: 'state', view: S.view, entry: S.entry, flash: S.flash, cheer: S.cheer, streak: S.streak,
+    hasNext: !!(S.result && S.result.hasNext),
+    label: L ? `Επίπεδο ${L.n}` : '', score: L ? `${S.correct}/${L.goal}` : '',
+    pic: L ? L.pic : '', friend: L ? L.friend : '', done: L ? S.correct / L.goal : 0 };
+  if (S.view === 'result' && S.result) { msg.passed = S.result.passed; msg.stars = S.result.stars; }
+  if (S.view === 'play' && S.problem) {
+    const p = S.problem;
+    msg.q = `${fmt(p.a)} ${p.op} ${fmt(p.b)}`;
+    msg.fix = S.flash === 'wrong' ? fmt(p.ans) : '';
+    msg.left = Math.max(0, L.time - (performance.now() - S.t0) / 1000);
+    msg.limit = L.time;
+  }
+  if (!SOLO) fetch('/send?role=screen', { method: 'POST', body: JSON.stringify(msg) }).catch(() => {});
+}
+function listen() {
+const es = new EventSource('/events?role=screen');
+es.onmessage = e => {
+  const m = JSON.parse(e.data);
+  if (m.type === 'peers') {
+    $('dot').classList.toggle('on', m.pads > 0);
+    $('connText').textContent = m.pads > 0 ? 'Το κινητό είναι συνδεδεμένο' : 'Το κινητό δεν έχει συνδεθεί';
+    push();
+  } else if (m.type === 'key') key(m.key);
+};
+}
+
+async function setupPhoneLink(info) {
+  const opts = [];
+  if (info.lan) opts.push({ name: 'Wi-Fi σπιτιού', url: info.lan + '/pad' });
+  if (!/^(localhost|127\.|\d+\.\d+\.\d+\.\d+)/.test(location.hostname)) opts.push({ name: 'Tailscale', url: location.origin + '/pad' });
+  const choose = i => {
+    $('qr').src = '/qr.svg?text=' + encodeURIComponent(opts[i].url);
+    $('addr').textContent = opts[i].url;
+    [...$('netToggle').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+  };
+  $('netToggle').innerHTML = opts.length > 1 ? opts.map((o, i) => `<button data-net="${i}">${o.name}</button>`).join('') : '';
+  $('netToggle').onclick = e => { const b = e.target.closest('[data-net]'); if (b) choose(Number(b.dataset.net)); };
+  if (opts.length) choose(0);
+}
+
+// ---------- Progress page ----------
+let progLevel = null;
+const dateFmt = new Intl.DateTimeFormat('el-GR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const dec = v => v.toLocaleString('el-GR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const perCorrect = x => x.correct ? x.seconds / x.correct : null;
+async function renderProgress() {
+  await loadRounds();
+  const played = [...new Set(rounds.map(x => x.level))].sort((a, b) => a - b);
+  if (!played.length) {
+    $('progLevels').innerHTML = '';
+    $('progBody').innerHTML = '<div class="empty">Δεν υπάρχει ακόμα κανένας γύρος. Κάθε γύρος που τελειώνει γράφεται εδώ.</div>';
+    return;
+  }
+  if (!played.includes(progLevel)) progLevel = played[played.length - 1];
+  $('progLevels').innerHTML = played.map(n => `<button data-prog="${n}" aria-pressed="${n === progLevel}" title="${LEVELS[n - 1].name}"><img src="${LEVELS[n - 1].pic}" alt="">${n}</button>`).join('');
+  const rows = rounds.filter(x => x.level === progLevel);
+  const L = LEVELS[progLevel - 1];
+  $('progBody').innerHTML = `
+    <h3 style="margin:6px 0 10px;font-size:21px;font-weight:900">Επίπεδο ${L.n} · ${L.name}</h3>
+    <div class="legend"><span><i class="full"></i>Πέρασε</span><span><i></i>Τελείωσε ο χρόνος</span></div>
+    <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+    <table class="rounds"><thead><tr><th>Πότε</th><th>Χρόνος</th><th>Σωστές</th><th>Λάθη</th><th>Δευτ. ανά σωστή</th><th>Αστέρια</th></tr></thead>
+    <tbody>${rows.slice().reverse().map(x => `<tr><td>${dateFmt.format(new Date(x.at))}</td><td>${x.seconds.toFixed(0)} / ${x.limit} δ.</td>
+      <td class="${x.passed ? '' : 'fail'}">${x.correct} / ${x.goal}</td><td>${x.wrong}</td>
+      <td>${perCorrect(x) == null ? '–' : dec(perCorrect(x))}</td><td class="stars">${starHTML(x.stars)}</td></tr>`).join('')}</tbody></table>`;
+  drawChart(rows.filter(x => perCorrect(x) != null));
+}
+function drawChart(rows) {
+  const box = $('chart'), W = box.clientWidth, H = 300, m = { l: 44, r: 16, t: 12, b: 34 };
+  if (!rows.length) { box.insertAdjacentHTML('beforeend', '<div class="empty">Κανένας γύρος με σωστή απάντηση ακόμα.</div>'); return; }
+  const ys = rows.map(perCorrect), maxY = Math.max(...ys) * 1.15 || 1;
+  const step = maxY > 20 ? 10 : maxY > 8 ? 5 : maxY > 4 ? 2 : 1;
+  const top = Math.ceil(maxY / step) * step;
+  const x = i => rows.length === 1 ? m.l + (W - m.l - m.r) / 2 : m.l + i * (W - m.l - m.r) / (rows.length - 1);
+  const y = v => m.t + (1 - v / top) * (H - m.t - m.b);
+  let grid = '';
+  for (let v = 0; v <= top; v += step) grid += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/><text class="ylab" x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  const every = Math.max(1, Math.ceil(rows.length / 8));
+  const xl = rows.map((r, i) => i % every ? '' : `<text x="${x(i)}" y="${H - 10}" text-anchor="middle">${new Date(r.at).toLocaleDateString('el-GR', { day: 'numeric', month: 'short' })}</text>`).join('');
+  const path = rows.map((r, i) => `${i ? 'L' : 'M'}${x(i)},${y(ys[i])}`).join('');
+  const pts = rows.map((r, i) => `<circle class="pt ${r.passed ? '' : 'fail'}" cx="${x(i)}" cy="${y(ys[i])}" r="${r.passed ? 6 : 5}" fill="${r.passed ? 'var(--blue)' : '#fff'}"/>`).join('');
+  const hits = rows.map((r, i) => `<circle class="hit" data-i="${i}" cx="${x(i)}" cy="${y(ys[i])}" r="16"/>`).join('');
+  box.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Δευτερόλεπτα ανά σωστή πράξη ανά γύρο">
+    <g class="grid axis">${grid}</g><g class="axis">${xl}</g><path class="line" d="${path}"/>${pts}${hits}</svg>`);
+  const tip = $('tip');
+  box.querySelector('svg').addEventListener('mousemove', e => {
+    const h = e.target.closest('.hit');
+    if (!h) { tip.style.display = 'none'; return; }
+    const r = rows[h.dataset.i];
+    tip.innerHTML = `<b>${dec(ys[h.dataset.i])} δευτ.</b> ανά σωστή<br>${dateFmt.format(new Date(r.at))}<br>${r.correct}/${r.goal} σωστές, ${r.wrong} λάθη, ${r.seconds.toFixed(0)} δ.`;
+    tip.style.display = 'block';
+    tip.style.left = Math.min(W - tip.offsetWidth, Math.max(0, x(h.dataset.i) - tip.offsetWidth / 2)) + 'px';
+    tip.style.top = (y(ys[h.dataset.i]) - tip.offsetHeight - 14) + 'px';
+  });
+  box.querySelector('svg').addEventListener('mouseleave', () => tip.style.display = 'none');
+}
+$('progLevels').addEventListener('click', e => { const b = e.target.closest('[data-prog]'); if (b) { progLevel = Number(b.dataset.prog); renderProgress(); } });
+(async () => {
+  const info = await fetch('/info').then(r => r.ok ? r.json() : null).catch(() => null);
+  SOLO = !info;
+  document.body.classList.toggle('solo', SOLO);
+  if (!SOLO) { listen(); setupPhoneLink(info); }
+  await loadRounds(); renderHome();
+})();
+</script>
+</body>
+</html>
