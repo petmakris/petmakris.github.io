@@ -25,6 +25,7 @@
   #board svg { display:block; width:100%; height:100%; user-select:none; }
   svg text { font-family:inherit; }
   .axis-label { font-size:16px; font-weight:700; fill:var(--ink); }
+  .axis-unit { font-weight:500; fill:#5a6270; font-size:14px; }
   .tick { font-size:12.5px; fill:#3d444f; font-variant-numeric:tabular-nums; }
   .axis { stroke:#2a3038; stroke-width:1.8; }
   .tickmark { stroke:#2a3038; stroke-width:1.4; }
@@ -394,24 +395,24 @@ const ICONS = {"apple": "data:image/webp;base64,UklGRgYcAABXRUJQVlA4WAoAAAAwAAAA
 
 const TXT = {
   el: {
-    ybtn: { smell:"↑ Μυρωδιά", health:"↑ Υγεία εντέρου", speed:"↑ Ταχύτητα" },
-    yaxis: { smell:"Μυρωδιά", health:"Όφελος για το έντερο", speed:"Πόσο γρήγορα ξεκινά" },
-    xaxis: "Ποσότητα αερίων",
+    ybtn: { smell:"↑ Βρώμα", health:"↑ Χαρά εντέρου", speed:"↑ Εκτόξευση" },
+    yaxis: { smell:["Βρώμα","ντεσιλάχανα (dΛ)","cabbage"], health:["Χαρά εντέρου","ντεσιμπρόκολα (dΜπ)","broccoli"], speed:["Ταχύτητα εκτόξευσης","Μαχ Σόδας","soda"] },
+    xaxis: ["Πορδική ώση","ντεσιφασόλια (dΦ)","beans"],
     quads: {
       smell:  ["Αθόρυβο αλλά θανατηφόρο", "Εκκένωση χώρου", "Ασφαλές για ραντεβού", "Θόρυβος χωρίς μυρωδιά"],
       health: ["Ήρωες του εντέρου", "Αξίζει τον κόπο", "Ακίνδυνο γέμισμα", "Πόνος χωρίς κέρδος"],
       speed:  ["Ούτε ψίθυρος", "Άμεση μετάνοια", "Τίποτα δεν συμβαίνει", "Νυχτερινή βάρδια"] },
-    tip: (f) => `αέρια ${f.g}, μυρωδιά ${f.s}, έντερο ${f.h}, ταχύτητα ${f.v}`,
+    tip: (f) => `ώση ${f.g} dΦ, βρώμα ${f.s} dΛ, χαρά εντέρου ${f.h} dΜπ, εκτόξευση ${f.v} Μαχ Σόδας`,
   },
   en: {
-    ybtn: { smell:"↑ Smell", health:"↑ Gut health", speed:"↑ Speed" },
-    yaxis: { smell:"Smell", health:"Good for the gut", speed:"How fast it starts" },
-    xaxis: "Gas volume",
+    ybtn: { smell:"↑ Stink", health:"↑ Gut joy", speed:"↑ Launch speed" },
+    yaxis: { smell:["Stink","decicabbages (dC)","cabbage"], health:["Gut joy","decibroccolis (dBr)","broccoli"], speed:["Launch speed","Mach Soda","soda"] },
+    xaxis: ["Fart thrust","decibeans (dB)","beans"],
     quads: {
       smell:  ["Silent but deadly", "Clear the room", "Date-night safe", "Loud but harmless"],
       health: ["Gut heroes", "Worth it", "Harmless filler", "All pain, no gain"],
       speed:  ["Barely a whisper", "Instant regret", "Nothing happens", "Night shift"] },
-    tip: (f) => `gas ${f.g}, smell ${f.s}, gut ${f.h}, speed ${f.v}`,
+    tip: (f) => `thrust ${f.g} dB, stink ${f.s} dC, gut joy ${f.h} dBr, launch ${f.v} Mach Soda`,
   },
 };
 
@@ -475,8 +476,25 @@ const plotG = el("g",{"clip-path":"url(#plot)"},svg);
 const quadG = el("g",{},plotG), dotG = el("g",{},plotG), fxG = el("g",{},plotG);
 const xAxis = el("line",{class:"axis","marker-end":"url(#arrow)"},svg);
 const yAxis = el("line",{class:"axis","marker-end":"url(#arrow)"},svg);
-const xLabel = el("text",{"text-anchor":"end",class:"axis-label"},svg);
-const yLabel = el("text",{"text-anchor":"start",class:"axis-label"},svg);
+// an axis title: the name, its made-up unit, and the food the unit is named after
+function axisTitle() {
+  const g = el("g",{},svg);
+  const t = el("text",{class:"axis-label"},g);
+  const n = el("tspan",{},t), u = el("tspan",{class:"axis-unit",dx:"8"},t);
+  const im = el("image",{width:26,height:26},g);
+  return { g, set([name,unit,icon], x, y, alignEnd) {
+    n.textContent = name; u.textContent = unit; im.setAttribute("href", ICONS[icon]);
+    const w = t.getComputedTextLength(), x0 = alignEnd ? x - w - 42 : x;
+    t.setAttribute("x", x0); t.setAttribute("y", y);
+    im.setAttribute("x", x0 + w + 14); im.setAttribute("y", y - 19);
+  }};
+}
+const xLabel = axisTitle(), yLabel = axisTitle();
+function axisTitles() {
+  if (!W) return;
+  xLabel.set(T_().xaxis, W-R+30, H-B+52, true);
+  yLabel.set(T_().yaxis[yKey], L+14, T-26, false);
+}
 
 const jit = (s,n) => { let h=0; for (const ch of s) h=(h*31+ch.charCodeAt(0))|0; return ((h>>n)&15)/15-.5; };
 const X = v => L + view.tx + ((v-LO)/(HI-LO))*PW*view.k;
@@ -567,8 +585,7 @@ function resize() {
   Object.entries({x:L,y:T,width:PW,height:PH}).forEach(([k,v])=>clipRect.setAttribute(k,v));
   Object.entries({x1:L,y1:H-B,x2:W-R+30,y2:H-B}).forEach(([k,v])=>xAxis.setAttribute(k,v));
   Object.entries({x1:L,y1:H-B,x2:L,y2:T-34}).forEach(([k,v])=>yAxis.setAttribute(k,v));
-  xLabel.setAttribute("x",W-R+30); xLabel.setAttribute("y",H-B+52);
-  yLabel.setAttribute("x",L+14); yLabel.setAttribute("y",T-26);
+  axisTitles();
   render();
 }
 
@@ -578,7 +595,7 @@ function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("on", b.dataset.l===lang));
   document.querySelectorAll("#yaxis button").forEach(b=>b.textContent = t.ybtn[b.dataset.y]);
-  xLabel.textContent = t.xaxis; yLabel.textContent = t.yaxis[yKey];
+  axisTitles();
   for (const p of pts) {
     p.t.textContent = nm(p.f);
     p.tip.textContent = `${nm(p.f)}: ` + t.tip({g:Math.round(p.f.gas), s:Math.round(p.f.smell), h:p.f.health, v:p.f.speed});
@@ -609,7 +626,7 @@ document.querySelectorAll("#lang button").forEach(b => b.onclick = () => {
 });
 document.querySelectorAll("#yaxis button").forEach(b => b.onclick = () => {
   document.querySelectorAll("#yaxis button").forEach(x=>x.classList.toggle("on",x===b));
-  yKey = b.dataset.y; yLabel.textContent = T_().yaxis[yKey];
+  yKey = b.dataset.y; axisTitles();
   svg.classList.add("anim"); render(); setTimeout(()=>svg.classList.remove("anim"), 600);
 });
 new ResizeObserver(resize).observe(board);
