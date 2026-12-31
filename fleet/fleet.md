@@ -210,7 +210,7 @@ reported and the rest still happen. The page sends only names: a profile, a logi
 
 | Fact | Source |
 |---|---|
-| Running, state, pid, folder, exact id | `claude agents --json` for the default account, merged by `sessionId` |
+| Running, state, pid, folder, exact id | `claude agents --json` for `~/.claude` and every `~/.claude-*` folder that holds a `settings.json` or `.claude.json`, merged by `sessionId` |
 | A session's last turns | its transcript, read by plain code (`fleet tail`) |
 | Its tab | Ghostty's terminals and `ps` |
 
