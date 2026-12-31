@@ -113,6 +113,9 @@ settings in `$FLEET_HOME/profiles.json`:
  "jobs": ["@work"], "job_profile": "job", "scan": ["~/projects"], "scan_depth": 2}
 ```
 
+A command may also name the MCP servers it adds with `--mcp-config`: `"servers": ["notes-next"]` (31 December
+2026). Those servers are on in every folder that command starts in, and no other start has them.
+
 Two optional keys more: `"prefer": {"office": "@work"}` names the start command to recommend for a profile's folders
 (the answer and every fix text put it first, and each start line says why it was chosen), and
 `"hints": {"browser-a": "a browser with nothing signed in"}` gives one plain line for a plugin, server or connector by
