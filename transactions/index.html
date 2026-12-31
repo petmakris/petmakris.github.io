@@ -3,11 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="1fcce7ba1b12">
+<meta name="build" content="c0e5f491d5d9">
 <meta name="theme-color" content="#1565c0">
 <title>Transaction playground</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231565c0'/%3E%3Ctext x='32' y='42' font-family='Roboto,sans-serif' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3ETx%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* @petmakris/code-theme@0.1.0: code on a black ground in VS Code's Dark+ colours, each lifted until it reads at 7:1.
+   Generated from src/code.mjs by build.mjs. Use: <pre class="bd-code"> for a block of code, <code class="bd-code-chip"> for
+   short code inside a card, bd-code-<kind> on a word and bd-code-mark on a line. highlight() writes these classes. */
+
+:root {
+  --code-bg: #000000;
+  --code-ink: #d4d4d4;
+  --code-keyword: #569cd6;
+  --code-control: #c586c0;
+  --code-type: #4ec9b0;
+  --code-string: #ce9178;
+  --code-function: #dcdcaa;
+  --code-property: #9cdcfe;
+  --code-number: #b5cea8;
+  --code-constant: #4fc1ff;
+  --code-comment: #76a561;
+  --code-regexp: #e17979;
+  --code-escape: #d7ba7d;
+  --code-tag: #989898;
+  --code-label: #c8c8c8;
+  --code-invalid: #ff5f5f;
+  --code-list: #6796e6;
+  --code-regexp-group: #9092c1;
+  --code-header: #8888ff;
+  --code-font: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --code-edge: #2a2a2a;
+  --code-mark: #1a1a1a;
+  --code-mark-edge: #4daafc;
+}
+
+/* A block: black, its own hairline, scrolls sideways rather than wrapping. */
+.bd-code {
+  margin: 0;
+  padding: 12px 0;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  border: 1px solid var(--code-edge);
+  border-radius: 8px;
+  font: 13px/1.55 var(--code-font);
+  white-space: pre;
+  tab-size: 4;
+  overflow-x: auto;
+  color-scheme: dark;
+}
+.bd-code > code { display: block; min-width: max-content; font: inherit; color: inherit; background: none; padding: 0; border: 0; }
+/* A line as highlight() writes it: as wide as the widest line, so a marked line is marked to the edge. */
+.bd-code-line { display: inline-block; box-sizing: border-box; min-width: 100%; padding: 0 14px; }
+.bd-code > code:not(:has(.bd-code-line)) { padding: 0 14px; }
+.bd-code-line:empty::before { content: "\200b"; }
+.bd-code-mark { background: var(--code-mark); box-shadow: inset 3px 0 var(--code-mark-edge); }
+
+/* Short code inside a card: a black chip in the same colours. */
+.bd-code-chip {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font-family: var(--code-font);
+  font-size: .875em;
+  padding: .12em .4em;
+  border-radius: 4px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* One class for each kind of word. */
+.bd-code-ink { color: var(--code-ink); }
+.bd-code-keyword { color: var(--code-keyword); }
+.bd-code-control { color: var(--code-control); }
+.bd-code-type { color: var(--code-type); }
+.bd-code-string { color: var(--code-string); }
+.bd-code-function { color: var(--code-function); }
+.bd-code-property { color: var(--code-property); }
+.bd-code-number { color: var(--code-number); }
+.bd-code-constant { color: var(--code-constant); }
+.bd-code-comment { color: var(--code-comment); }
+.bd-code-regexp { color: var(--code-regexp); }
+.bd-code-escape { color: var(--code-escape); }
+.bd-code-tag { color: var(--code-tag); }
+.bd-code-label { color: var(--code-label); }
+.bd-code-invalid { color: var(--code-invalid); }
+.bd-code-list { color: var(--code-list); }
+.bd-code-regexp-group { color: var(--code-regexp-group); }
+.bd-code-header { color: var(--code-header); }
+.bd-code-italic { font-style: italic; }
+.bd-code-bold { font-weight: bold; }
+.bd-code-underline { text-decoration: underline; }
+.bd-code-strike { text-decoration: line-through; }
+
+</style>
 <style>
   :root {
     --primary: #1565c0; --primary-dark: #0d47a1;
@@ -19,7 +110,6 @@
     --t-internal-bg:#f8ecdd; --t-hot-bg:#f8e6ea; --t-good-bg:#e2f0e8;
     --t-edge-bg:#e4edf5; --t-service-bg:#dff0ed; --t-cheap-bg:#eef0f4;
     --rail-a:.16;
-    --code-bg: #fbfcfd; --kw: #7c3aed; --ann: #b45309; --str: #0f766e; --cm: #6b7280; --ty: #1d4ed8;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 Roboto, system-ui, sans-serif; }
@@ -40,16 +130,14 @@
   .card-head { padding: 10px 16px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text2); }
   .card-head .file { font-family: "Roboto Mono", monospace; color: var(--text-strong); font-weight: 500; font-size: 13px; }
   .card-head .role { margin-left: auto; }
-  pre.code { margin: 0; padding: 14px 18px; background: var(--code-bg); font: 13px/1.75 "Roboto Mono", ui-monospace, monospace; color: var(--text); overflow-x: auto; }
-  .kw { color: var(--kw); font-weight: 500; } .ann { color: var(--ann); } .str { color: var(--str); } .cm { color: var(--cm); font-style: italic; } .ty { color: var(--ty); }
-  .tg { display: inline-block; border: 1px solid #9aa3ad; border-bottom: 2px solid var(--primary); border-radius: 4px; padding: 0 22px 0 6px; background: #fff; cursor: pointer; position: relative; line-height: 1.45; }
+  pre.bd-code.code { padding: 14px 18px; border: 0; border-radius: 0; font: 13px/1.75 "Roboto Mono", ui-monospace, monospace; }
+  .tg { color: var(--text); display: inline-block; border: 1px solid #9aa3ad; border-bottom: 2px solid var(--primary); border-radius: 4px; padding: 0 22px 0 6px; background: #fff; cursor: pointer; position: relative; line-height: 1.45; }
   .tg::after { content: ""; position: absolute; right: 7px; top: 45%; border: 4px solid transparent; border-top-color: var(--primary); }
   .tg.off { color: var(--text-dim); border-bottom-color: #c5cbd3; text-decoration: line-through; }
   .tg.changed { background: #fff7e6; border-bottom-color: var(--warn); }
   .lineno { display: inline-block; width: 2.2em; color: #a0a8b3; user-select: none; }
   .dim { color: #8a93a0; }
   .gutter-note { display: inline-block; margin-left: 18px; color: var(--text-dim); font-size: 12px; font-style: italic; }
-  .yaml .k { color: var(--ty); }
   .actions { display: flex; gap: 12px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--line); background: #fff; }
   .btn { display: inline-block; background: var(--primary); color: #fff; border-radius: 4px; padding: 8px 16px; font-weight: 500; font-size: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
   .btn.outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); box-shadow: none; }
@@ -791,7 +879,7 @@ function renderSequence(spec){
   const TOKEN = /(\/\/[^\n]*|#[^\n]*)|(@\w+(?:\([^)\n]*\))?)|\b(public|private|protected|class|return|new|final|void|int|throw|throws|static)\b|\b([A-Z][A-Za-z]+)\b/g;
   function highlight(text) {
     return esc(text).replace(TOKEN, (m, cm, ann, kw, ty) => {
-      const cls = cm ? 'cm' : ann ? 'ann' : kw ? 'kw' : 'ty';
+      const cls = cm ? 'bd-code-comment' : ann ? 'bd-code-function' : kw ? 'bd-code-keyword' : 'bd-code-type';
       return `<span class="${cls}">${m}</span>`;
     });
   }
@@ -1544,7 +1632,7 @@ load:
   function renderLeft() {
     const s = state.scenario;
     const askOut = $('ask-out') ? $('ask-out').innerHTML : '';
-    $('left').innerHTML = s.files.map(f => `<div class="card"><div class="card-head"><span class="file">${esc(f.name)}</span><span>${esc(f.role || '')}</span></div><pre class="code">${P.renderCode(f, s, state.values, state.changed)}</pre></div>`).join('') +
+    $('left').innerHTML = s.files.map(f => `<div class="card"><div class="card-head"><span class="file">${esc(f.name)}</span><span>${esc(f.role || '')}</span></div><pre class="bd-code code">${P.renderCode(f, s, state.values, state.changed)}</pre></div>`).join('') +
       `<div class="card"><div class="actions"><span class="btn" id="run">Run</span><span class="btn outline" id="ask">Ask Claude to explain this run</span>` +
       (state.changed.size ? `<span class="diffchip">${state.changed.size} change${state.changed.size > 1 ? 's' : ''} since last run</span>` : '') + `</div><div id="ask-out">${askOut}</div></div>`;
     $('left').querySelectorAll('.tg').forEach(el => { el.onclick = () => edit(el); el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); edit(el); } }; });
