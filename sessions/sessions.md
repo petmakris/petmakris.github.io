@@ -21,12 +21,12 @@ Nothing polls: the hook runs on each prompt, and a read happens when someone ask
 1. In Claude Code: `/plugin marketplace add petmakris/toolhouse-plugins`, then `/plugin install sessions@toolhouse`.
 2. Still in Claude Code: `! sessions install`. Claude Code puts a plugin's `bin` on `PATH` only inside its sessions, so a
    plain terminal has no `sessions` until this runs. It writes a small `sessions` into `~/.local/bin` (`SESSIONS_BIN_DIR`) that
-   remembers where the plugin is, adds that folder to `PATH` in `~/.zshrc` or `~/.bashrc` (`SESSIONS_RC`) when a new
+   remembers where the plugin is, adds that folder to `PATH` in `~/.zshrc`, or for bash in `~/.bashrc` and the file a login shell reads (`~/.bash_profile`, else `~/.bash_login`, else `~/.profile`; `SESSIONS_RC` names one file instead) when a new
    login shell lacks it, and makes `$SESSIONS_HOME` private. After a plugin update, the next prompt in any session points
    the command at the new version (the prompt hook, `sessions_doctor.follow_update`); a command whose plugin folder is
    gone asks `claude plugin list --json` where it went and remembers that. It is never pointed at an older version and
    never overwrites another program named `sessions`.
-3. Open a new terminal. `sessions doctor` checks Python 3.9+, `claude`, the plugin, the command, `PATH`, `$SESSIONS_HOME`
+3. Open a new terminal. `sessions doctor` (its `PATH` line starts the user's shell as a login shell and is `FAIL` when `sessions` there is another program) checks Python 3.9+, `claude`, the plugin, the command, `PATH`, `$SESSIONS_HOME`
    and Ghostty, one line each (`ok`, `fix`, `warn`, `FAIL`), and changes nothing. Exit 0 when nothing is `fix` or
    `FAIL`.
 
@@ -62,7 +62,7 @@ with one line on stderr, 2 bad arguments.
 | `sessions_name.py`, `hooks/name.sh` | The UserPromptSubmit hook that names sessions, and `sessions name`. |
 | `sessions_page.py`, `ui/` | The local page: Sessions, Profiles, Compare logins and Skills views; `sessions profile`. |
 | `sessions_profiles.py`, `ui/grid.js` | Launch profiles: each folder's `.claude-launch`, each profile's `.args` and `.json`, saving a profile. |
-| `sessions_start.py` | Where to start: what every start command and profile gives, joined (`/api/start`, the CLI). |
+| `sessions_start.py` | Where to start: what every start command and profile gives, joined (`/api/start`). |
 | `sessions_skills.py`, `sessions_skills_ctl.py`, `ui/skills.js` | The skills tree and its cost per account, and the switches, edits, undo and commit the Skills view makes. |
 | `sessions_accounts.py`, `ui/accounts.js` | Compare logins: the grid of plugins, MCP servers and skills per login, and the fix menu of a cell. |
 | `sessions_cleanup.py` | The fixes a cell offers: hide a server in a profile, remove a login's entry (kept for add back through the API), the suggestions. |
@@ -75,26 +75,21 @@ December 2026 the owner had them back: they are how one sees which profile each 
 account lacks. They came back for this computer only. Nothing in them asks another computer, and the question about a
 row (a headless model call) stayed out.
 
-**Profiles** (`GET /api/start`, `GET /api/profiles`, `POST /api/profiles/folder`, `POST /api/profiles/save`). Since
-12 December 2026 (0.7.0) the tab opens on one screen that answers where to start, because the owner kept landing in
-a session with the wrong tools and the old screen, a list of folders per profile, did not say why. The rule it
-shows: the start command picks the login and may add plugin folders; the folder picks the profile, which adds some
-tools and turns others off. The server works that rule out once (`sessions_start.build`, served at `/api/start`) for
-every start command and every profile, and the page only shows the answer. From top to bottom:
+**Profiles** (`GET /api/profiles`, `POST /api/profiles/folder`, `POST /api/profiles/save`). Since 1 January 2027
+(0.13.0) the tab is one grid: the tools down the side, grouped as Skills, Connectors and Plugins, and the profiles
+across the top, the job profile last. A cell shows what the profile does with the tool: adds it (solid), leaves it to
+the login (pale) or turns it off (ring). A click moves the cell to its next state; Save sends one
+`POST /api/profiles/save` per changed profile, and Undo drops what is not saved. Under each profile's name are its
+folders, one chip each (a folder whose own `.claude-launch` names the profile). A chip opens a menu of the other
+profiles and "none"; a pick moves the folder at once (`POST /api/profiles/folder`). The + under a profile lists the
+folders with no profile, busiest first. The job profile (`job_profile`, below) shows a "jobs" chip for background
+jobs and the folders set to it, and has no +. Above the grid, "N folders with none" counts the folders whose sessions
+get everything the login has. The menus move by the arrow keys, Home and End; Escape closes one and gives the focus
+back to its button, and after a move the focus is on the folder's chip where it is now.
 
-1. the rule, in one line made from the configured commands;
-2. **What do you need?** Tick tools and get one line to paste (`cd <folder> && <command>`), with the other starts
-   that work, or the closest start and why each missing tool is missing. Nothing is ticked when the page opens;
-3. **Check a folder.** One folder list (most used first, a filter that puts the exact name first) and a start
-   command, or a background job and its login, give the sum (the login has, the command adds, the profile adds, the
-   profile turns off) and every missing tool, grouped by reason, each with its fix;
-4. **Your profiles.** One card per profile with what it adds and turns off and its whole folder tree. Each folder
-   row has one "Move to" menu; "Add a folder" takes a listed folder or a typed path. A move is staged: the bar at
-   the bottom says what the folder will gain and lose with its new profile's preferred command (else the first), and nothing is written before Save
-   (one `POST /api/profiles/folder` per folder). "Edit this profile's switches" opens the switches editor
-   described below;
-5. the start commands with one sentence each, then the folders without a profile, then the tools that no start
-   command and profile can turn on.
+`GET /api/start` (`sessions_start.build`) works out, for every start command and every profile, which tools a
+session gets, with one word per form of a tool that says why it is on or off. No screen of the page shows that
+answer since 0.13.0; the start commands, `prefer` and `hints` below feed it.
 
 One tool is one row: a plugin, a local MCP server and a claude.ai connector of one name are forms of it, and a
 result says which form is on. The start commands, the logins background jobs run on, the job profile and the folders
@@ -109,15 +104,14 @@ settings in `$SESSIONS_HOME/profiles.json`:
 A command may also name the MCP servers it adds with `--mcp-config`: `"servers": ["notes-next"]` (31 December
 2026). Those servers are on in every folder that command starts in, and no other start has them.
 
-Two optional keys more: `"prefer": {"office": "@work"}` names the start command to recommend for a profile's folders
-(the answer and every fix text put it first, and each start line says why it was chosen), and
-`"hints": {"browser-a": "a browser with nothing signed in"}` gives one plain line for a plugin, server or connector by
-its name, shown in its chip. A fix text names only a start that was checked to give the tool. A folder without a
-profile is suggested one when the listed folders below it that have a profile all use one, when a folder beside it whose name starts
-with the same word does, or when its name holds a profile's name; the suggestion is a staged move like any other. A
-folder with six or more folders inside that hold nothing further starts closed, as one row. The switches of a profile
-also list a plugin the login has installed but switched off once any profile names it: such a plugin is on only
-where the profile's own `enabledPlugins` says `true`, and its switch writes exactly that.
+Two optional keys more: `"prefer": {"office": "@work"}` names the start command to recommend for a profile's folders,
+and `"hints": {"browser-a": "a browser with nothing signed in"}` gives one plain line for a plugin, server or connector
+by its name. Both are parts of the `/api/start` answer: each profile carries its `prefer`, and each form of a tool
+its `hint`. Each folder without a profile in that answer carries a `suggest`, a profile with the reason for it. A
+folder is suggested a profile when the listed folders below it that have a profile all use one, when a folder beside
+it whose name starts with the same word does, or when its name holds a profile's name. The grid also lists a plugin
+the login has installed but switched off once any profile names it: such a plugin is on only where the profile's own
+`enabledPlugins` says `true`, and its cell writes exactly that.
 
 Reading every login takes seconds, so `/api/start` keeps that part for ten minutes; "Read again" (`?refresh=1`)
 reads it now. A profile's settings file is read for `permissions.deny`, `deniedMcpServers`,
@@ -131,9 +125,13 @@ profile is the nearest `.claude-launch` up from it. A file that holds one `profi
 and `root` lines around it, is standard; any other file is shown as hand-written and is never rewritten. A profile is
 `<root>/claude/profiles/<name>.args` (plugin folders, one `--settings` file) and its `<name>.json` (MCP servers denied,
 plugins off). It belongs to folders, not to a login: the start command picks the login, the folder picks the profile,
-and the profile's switches apply whatever login the session uses. A save rewrites those two files, commits only them and pushes when the repository has a remote. The
+and the profile's switches apply whatever login the session uses. A profile that never had a locked plugin folder can still save other changes; removing a locked folder the profile has is refused. A Save that holds several profiles posts each one: a refused profile is named in the message and stays staged, the others are saved. A save rewrites those two files, commits only them and pushes when the repository has a remote; the page says so in red when the push failed. A plugin the login already has on has two states, from the login and off; only a plugin the login has off can be added. A folder with a hand-written or inherited `.claude-launch` is listed above the grid as set by hand, and its chip does not move. The
 roots and the locked plugin folders are set in `$SESSIONS_HOME/profiles.json`; without that file the view says how to
-write it:
+write it. A file that is there but is not a JSON object is named with its error instead (`notConfigured` of
+`GET /api/profiles`, the one line `sessions profile` prints), so a typo is never reported as "not set up". A folder
+the person cannot write is refused in one line (409 on `POST /api/profiles/folder`, exit 1 for `sessions profile
+set`). `GET /api/profiles` also gives `jobProfile`: the profile `job_profile` names, else a profile called `job`, else
+empty.
 
 ```json
 {"roots": ["~/projects/my-env"], "roots_file": "~/.more-roots", "default_dirs": ["~/projects/my-env/claude"],
@@ -143,7 +141,8 @@ write it:
 **Skills** (`GET /api/skills`, `POST /api/skills/op`). The tree is computer > source > skill > file > section > rule.
 Sources: `claude plugin list --json`, the plugin folders the launch profiles name, and the account's own skills
 folder. Each skill shows when it is read (every session, name only, typed only, off) and its cost in tokens per
-session for the account and launch profile picked. A change is staged, previewed (`op: preview`, with what it does to
+session for the account and launch profile picked; a source the launch profile does not load, and its skills, say
+"Not in launch <name>" and cost nothing. A change is staged, previewed (`op: preview`, with what it does to
 every session) and only then written (`op: apply` with the preview's token). It can switch a plugin for an account
 (`enabledPlugins`), set a skill's mode (`skillOverrides`, or `disable-model-invocation` in a writable SKILL.md), edit
 a description or a skill file, set a plugin setting, undo the last change and commit an edited file. An installed
@@ -178,7 +177,7 @@ the one sentence the tab shows. On a phone the tab bar scrolls sideways and neve
 
 The accounts are read at once, one thread each; `claude mcp list` checks every server's health, so a read takes a
 few seconds. Only a server's name and status are kept, never its command, address, arguments, environment or
-headers. A cell is `unknown` when that account's command failed. When `~/.claude` has both `~/.claude/.claude.json`
+headers. A cell is `unknown` when that account's command failed: its tooltip and the login's column head say so and that Read again may help. The last reading shows with a line that gives its age, and a failed live read keeps that line, with the error, through every filter click. When `~/.claude` has both `~/.claude/.claude.json`
 and `~/.claude.json`, the view reads the first; the answer's `notes` say so, and the page does not show them.
 
 **Clean-ups** (`sessions_cleanup.py`, `POST /api/accounts/save`; 0.8.0, 12 December 2026). A "needs sign-in" or "failed"
@@ -201,7 +200,9 @@ command line would show its token to `ps`.
 `sessions_cleanup.suggest` still derives suggestions on every read (sign-ins, hides for a profile's preferred login,
 entries that fail everywhere); the page uses them only for the recommended badge and its tooltip. Every change waits
 in the bar: its count, one line per change, Show or Hide for the list, Revert and Save. A staged cell takes its change
-back when pressed again. Nothing is written before Save. Each change in a Save stands alone, so a refused one is
+back when pressed again. A hide marks, staged and after Save, the cells of the logins the profile reaches. A profile
+reaches the login its preferred start command uses. A profile that names no login reaches every login that no profile
+prefers. In a cell's menu a staged hide is ticked, and picking it again takes it back. Nothing is written before Save. Each change in a Save stands alone, so a refused one is
 reported and the rest still happen. The page sends only names: a profile, a login, a server.
 
     "cleanup": {"keep": {"office": {"names": ["claude.ai Calendar"], "why": "work may need it"}}}
@@ -234,7 +235,7 @@ UserPromptSubmit hook (`hooks/name.sh`, `sessions_name.py`) does three things, a
    work moves. A name the user gave is never touched.
 
 The hook counts prompts in the same file, so it never reads the transcript. Background and headless sessions are
-never asked. `SESSIONS_NO_NAME=1` turns the naming off; the same hook still keeps the `sessions` command on the newest plugin. The old index's naming hook (claude-annotate, 24 November 2026) went with
+never asked. `SESSIONS_NO_NAME=1` turns the naming off, and `sessions name` then says so and stores nothing; the same hook still keeps the `sessions` command on the newest plugin. The old index's naming hook (claude-annotate, 24 November 2026) went with
 the index on 9 December; this is its smaller successor.
 
 ## Step in
@@ -258,6 +259,9 @@ session.
 | In no list | Exit 1: "no running session" |
 | `agents --json` did not answer | Exit 1: "cannot read the session list"; never guesses |
 | Not macOS, or no Ghostty, or `--print` | Prints the attach line, exit 0 |
+
+The page's Open says which of these it did: the tab it opened, the tab it focused, or the attach line to run by hand.
+The button is busy until the server answers, so a second press sends no second open.
 
 ## Gates (9 December 2026)
 
