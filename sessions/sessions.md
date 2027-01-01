@@ -61,8 +61,8 @@ with one line on stderr, 2 bad arguments.
 | `sessions_tab.py` | `open(target)`: resolve, dedupe by tty, open a Ghostty tab. |
 | `sessions_name.py`, `hooks/name.sh` | The UserPromptSubmit hook that names sessions, and `sessions name`. |
 | `sessions_page.py`, `ui/` | The local page: Sessions, Profiles, Compare logins and Skills views; `sessions profile`. |
-| `sessions_profiles.py`, `ui/profiles.js` | Launch profiles: each folder's `.claude-launch`, each profile's `.args` and `.json`, saving a profile. |
-| `sessions_start.py`, `ui/start.js` | Where to start: what every start command and profile gives, joined; the Profiles tab's first screen. |
+| `sessions_profiles.py`, `ui/grid.js` | Launch profiles: each folder's `.claude-launch`, each profile's `.args` and `.json`, saving a profile. |
+| `sessions_start.py` | Where to start: what every start command and profile gives, joined (`/api/start`, the CLI). |
 | `sessions_skills.py`, `sessions_skills_ctl.py`, `ui/skills.js` | The skills tree and its cost per account, and the switches, edits, undo and commit the Skills view makes. |
 | `sessions_accounts.py`, `ui/accounts.js` | Compare logins: the grid of plugins, MCP servers and skills per login, and the fix menu of a cell. |
 | `sessions_cleanup.py` | The fixes a cell offers: hide a server in a profile, remove a login's entry (kept for add back through the API), the suggestions. |
@@ -131,7 +131,7 @@ profile is the nearest `.claude-launch` up from it. A file that holds one `profi
 and `root` lines around it, is standard; any other file is shown as hand-written and is never rewritten. A profile is
 `<root>/claude/profiles/<name>.args` (plugin folders, one `--settings` file) and its `<name>.json` (MCP servers denied,
 plugins off). It belongs to folders, not to a login: the start command picks the login, the folder picks the profile,
-and the profile's switches apply whatever login the session uses. The Profiles tab says so above the profile cards. A save rewrites those two files, commits only them and pushes when the repository has a remote. The
+and the profile's switches apply whatever login the session uses. A save rewrites those two files, commits only them and pushes when the repository has a remote. The
 roots and the locked plugin folders are set in `$SESSIONS_HOME/profiles.json`; without that file the view says how to
 write it:
 
