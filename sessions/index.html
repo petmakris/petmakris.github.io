@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>sessions: the Claude Code sessions of one computer</title>
+<style>
+:root{--line:#d3d8e0;--text:#15181e;--dim:#4a566b;--accent:#1d5fd1;--code:#0b0f14;--ink:#d4d4d4;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:#fff;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
+main{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:34px;margin:0 0 8px}
+h2{font-size:22px;margin:36px 0 8px}
+a{color:var(--accent)}
+code,pre{font-family:ui-monospace,"JetBrains Mono",SFMono-Regular,Menlo,monospace}
+pre{background:var(--code);color:var(--ink);border-radius:10px;padding:12px 14px;font-size:14px;overflow-x:auto;white-space:pre-wrap}
+p code,li code,td code{background:var(--code);color:var(--ink);border-radius:5px;padding:0 5px;font-size:.9em}
+table{border-collapse:collapse;width:100%}
+td{border-top:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top}
+td:first-child{white-space:nowrap}
+.dim{color:var(--dim)}
+</style>
+</head>
+<body>
+<main>
+<h1>sessions</h1>
+<p class="dim">A Claude Code plugin for the sessions of one computer: the live list, a name for every session, a Ghostty tab into any one, and a local page for launch profiles, logins and skills.</p>
+
+<h2>Install</h2>
+<pre>/plugin marketplace add petmakris/toolhouse-plugins
+/plugin install sessions@toolhouse
+! sessions install
+# any time after, in a terminal
+$ sessions doctor</pre>
+<p>Claude Code puts a plugin's commands on <code>PATH</code> only inside its sessions. <code>sessions install</code> writes a small <code>sessions</code> into <code>~/.local/bin</code> and adds that folder to the shell's <code>PATH</code>. <code>sessions doctor</code> checks the setup and changes nothing.</p>
+
+<h2>The live list</h2>
+<pre>$ sessions sessions
+4d6e6f33 bg   working  bg       api-fix      /home/me/work/api
+5e7f5a44 bg   idle     bg       ui-form      /home/me/work/ui
+9a01c7de cli  waiting  terminal notes        /home/me/notes</pre>
+<p>The list is what <code>claude agents --json</code> answers at that moment. Nothing is stored and nothing leaves the computer.</p>
+
+<h2>Step in</h2>
+<pre>$ sessions open 4d6e6f33
+opened api-fix
+$ sessions open 4d6e6f33
+focused api-fix</pre>
+<p>The Ghostty tab runs <code>claude attach</code> with the session's exact id, which adds a viewer; the background session stays the only writer. A tab that already attaches the session is focused instead of opening a second one.</p>
+
+<h2>Names</h2>
+<p>A prompt hook asks an unnamed interactive session to run <code>sessions name "&lt;3 to 6 words&gt;"</code>, and hands the name to Claude Code at the next prompt, so <code>/resume</code> can find the session again. A name given with <code>/rename</code> is never changed. <code>SESSIONS_NO_NAME=1</code> turns the naming off.</p>
+
+<h2>The page</h2>
+<pre>$ sessions ui url</pre>
+<p><code>sessions ui</code> serves a loopback page; <code>sessions ui url</code> prints its sign-in link. Views: <b>Sessions</b> (the live list, with Open and Stop), <b>Profiles</b> (which tools a start command gives, and which launch profile each folder gets), <b>Compare logins</b> (the plugins, MCP servers and skills of every login side by side) and <b>Skills</b> (every skill each account loads, with switches per account).</p>
+
+<h2>Every verb</h2>
+<table>
+<tr><td><code>sessions sessions [--json]</code></td><td>the live list</td></tr>
+<tr><td><code>sessions open ID [--print]</code></td><td>a Ghostty tab into the session</td></tr>
+<tr><td><code>sessions stop ID</code></td><td>stop a background session</td></tr>
+<tr><td><code>sessions tail ID [--turns N]</code></td><td>the last turns of its transcript</td></tr>
+<tr><td><code>sessions name WORDS</code></td><td>name this session</td></tr>
+<tr><td><code>sessions ui [url]</code></td><td>serve the page, or print its sign-in link</td></tr>
+<tr><td><code>sessions profile ls|show|set</code></td><td>the launch profile of each folder</td></tr>
+<tr><td><code>sessions doctor | install</code></td><td>check, and fix, the setup</td></tr>
+</table>
+<p class="dim">ID is the exact 8-hex id from <code>sessions sessions</code>. Exit codes: 0 done, 1 refused with one line, 2 bad arguments. The design is in <a href="sessions.md">sessions.md</a>.</p>
+</main>
+</body>
+</html>
